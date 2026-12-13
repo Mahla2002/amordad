@@ -1,0 +1,5001 @@
+{
+ "status": "Compiled from published floras and horticultural references; not yet field-verified.",
+ "species": [
+  {
+   "id": "parrotia-persica",
+   "scientificName": "Parrotia persica",
+   "family": "Hamamelidaceae",
+   "names": {
+    "fa": "انجیلی",
+    "en": "Persian ironwood"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 12.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    5.5,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland and mid-elevation Hyrcanian forests from Gilan to Golestan.",
+    "fa": "جنگل‌های جلگه‌ای و میان‌بند هیرکانی از گیلان تا گلستان."
+   },
+   "notes": {
+    "en": "Endemic to the Hyrcanian region, with spectacular red and gold autumn colour.",
+    "fa": "بومی‌زاد هیرکانی با رنگ پاییزی سرخ و طلایی چشمگیر."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "quercus-castaneifolia",
+   "scientificName": "Quercus castaneifolia",
+   "family": "Fagaceae",
+   "names": {
+    "fa": "بلندمازو",
+    "en": "Chestnut-leaved oak"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 30.0,
+   "canopyDiameterM": 18.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    5.5,
+    7.5
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland and mid-elevation Hyrcanian forests up to about 1,800 m.",
+    "fa": "جنگل‌های هیرکانی جلگه‌ای و میان‌بند تا ارتفاع حدود ۱۸۰۰ متر."
+   },
+   "notes": {
+    "en": "A majestic, long-lived oak and one of the main trees of the Caspian forests.",
+    "fa": "بلوطی باشکوه و دیرزی و از درختان اصلی جنگل‌های خزری."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "zelkova-carpinifolia",
+   "scientificName": "Zelkova carpinifolia",
+   "family": "Ulmaceae",
+   "names": {
+    "fa": "آزاد",
+    "en": "Caucasian zelkova"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 25.0,
+   "canopyDiameterM": 14.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 120,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland Hyrcanian forests and Arasbaran.",
+    "fa": "جنگل‌های جلگه‌ای هیرکانی و ارسباران."
+   },
+   "notes": {
+    "en": "Hard, durable wood; a relict of the Tertiary forests.",
+    "fa": "چوبی سخت و بادوام؛ از بازماندگان جنگل‌های دوران سوم."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "carpinus-betulus",
+   "scientificName": "Carpinus betulus",
+   "family": "Betulaceae",
+   "names": {
+    "fa": "ممرز",
+    "en": "European hornbeam"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 20.0,
+   "canopyDiameterM": 12.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    5.5,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Throughout the Hyrcanian forests, often with oak and beech.",
+    "fa": "سراسر جنگل‌های هیرکانی، اغلب همراه بلوط و راش."
+   },
+   "notes": {
+    "en": "Shade-tolerant and good for dense hedges and screens.",
+    "fa": "سایه‌پسند و مناسب پرچین‌ها و دیواره‌های سبز انبوه."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "fagus-orientalis",
+   "scientificName": "Fagus orientalis",
+   "family": "Fagaceae",
+   "names": {
+    "fa": "راش",
+    "en": "Oriental beech"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 35.0,
+   "canopyDiameterM": 20.0,
+   "growthRate": "slow",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -25,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    5.0,
+    7.0
+   ],
+   "minSoilDepthCm": 120,
+   "shadeValue": "high",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mid- and high-elevation Hyrcanian forests, roughly 700–2,200 m.",
+    "fa": "جنگل‌های میان‌بند و بالابند هیرکانی، حدود ۷۰۰ تا ۲۲۰۰ متر."
+   },
+   "notes": {
+    "en": "Needs cool, humid conditions; unsuitable outside the Caspian mountains.",
+    "fa": "به شرایط خنک و مرطوب نیاز دارد و بیرون از کوهستان‌های خزری مناسب نیست."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "alnus-subcordata",
+   "scientificName": "Alnus subcordata",
+   "family": "Betulaceae",
+   "names": {
+    "fa": "توسکای قشلاقی",
+    "en": "Caucasian alder"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 25.0,
+   "canopyDiameterM": 12.0,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    5.0,
+    7.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "furrow"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Moist lowland Hyrcanian forests and stream banks.",
+    "fa": "جنگل‌های مرطوب جلگه‌ای هیرکانی و کنارهٔ نهرها."
+   },
+   "notes": {
+    "en": "Fast-growing and nitrogen-fixing; ideal for restoring wet sites.",
+    "fa": "تندرشد و تثبیت‌کنندهٔ نیتروژن؛ مناسب احیای زمین‌های مرطوب."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "acer-velutinum",
+   "scientificName": "Acer velutinum",
+   "family": "Sapindaceae",
+   "names": {
+    "fa": "پلت",
+    "en": "Velvet maple"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 30.0,
+   "canopyDiameterM": 15.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    5.5,
+    7.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland and mid-elevation Hyrcanian forests.",
+    "fa": "جنگل‌های جلگه‌ای و میان‌بند هیرکانی."
+   },
+   "notes": {
+    "en": "Broad crown giving deep shade; valuable timber.",
+    "fa": "تاج پهن با سایهٔ عمیق؛ چوب ارزشمند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "pterocarya-fraxinifolia",
+   "scientificName": "Pterocarya fraxinifolia",
+   "family": "Juglandaceae",
+   "names": {
+    "fa": "لرگ",
+    "en": "Caucasian wingnut"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 25.0,
+   "canopyDiameterM": 15.0,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "furrow"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "River banks and wet lowlands of the Caspian region; scattered in the Zagros.",
+    "fa": "کرانهٔ رودها و زمین‌های مرطوب خزری؛ به‌صورت پراکنده در زاگرس."
+   },
+   "notes": {
+    "en": "A riparian tree for river restoration, not for dry sites.",
+    "fa": "درختی کناررودی برای احیای رودخانه‌ها، نه زمین‌های خشک."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "gleditsia-caspica",
+   "scientificName": "Gleditsia caspica",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "لیلکی",
+    "en": "Caspian locust"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 12.0,
+   "canopyDiameterM": 10.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland forests of Gilan and Mazandaran.",
+    "fa": "جنگل‌های جلگه‌ای گیلان و مازندران."
+   },
+   "notes": {
+    "en": "Very thorny; useful as a living barrier.",
+    "fa": "بسیار خاردار؛ مناسب پرچین زنده."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "albizia-julibrissin",
+   "scientificName": "Albizia julibrissin",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "شب‌خسب (ابریشم)",
+    "en": "Persian silk tree"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -15,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Native to the Caspian lowlands; widely planted in Iranian cities.",
+    "fa": "بومی جلگه‌های خزری؛ در شهرهای ایران بسیار کاشته می‌شود."
+   },
+   "notes": {
+    "en": "Pink powder-puff flowers; fixes nitrogen.",
+    "fa": "گل‌های صورتی پرزمانند؛ تثبیت‌کنندهٔ نیتروژن."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "diospyros-lotus",
+   "scientificName": "Diospyros lotus",
+   "family": "Ebenaceae",
+   "names": {
+    "fa": "خرمندی",
+    "en": "Date-plum"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 15.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland Hyrcanian forests.",
+    "fa": "جنگل‌های جلگه‌ای هیرکانی."
+   },
+   "notes": {
+    "en": "Small edible fruits loved by wildlife.",
+    "fa": "میوه‌های کوچک خوراکی، محبوب جانوران."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "taxus-baccata",
+   "scientificName": "Taxus baccata",
+   "family": "Taxaceae",
+   "names": {
+    "fa": "سرخدار",
+    "en": "English yew"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 12.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    5.5,
+    8.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Scattered in mid- and high-elevation Hyrcanian forests; protected.",
+    "fa": "پراکنده در جنگل‌های میان‌بند و بالابند هیرکانی؛ حفاظت‌شده."
+   },
+   "notes": {
+    "en": "Endangered in Iran. All parts except the red aril are poisonous.",
+    "fa": "در ایران در معرض خطر است. همهٔ اندام‌ها جز پوشش سرخ دانه سمی‌اند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "buxus-hyrcana",
+   "scientificName": "Buxus hyrcana",
+   "family": "Buxaceae",
+   "names": {
+    "fa": "شمشاد خزری",
+    "en": "Hyrcanian box"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -15,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lowland Hyrcanian forests in shade.",
+    "fa": "جنگل‌های جلگه‌ای هیرکانی در سایه."
+   },
+   "notes": {
+    "en": "Wild stands have been hit hard by box blight since 2012; buy disease-free stock.",
+    "fa": "رویشگاه‌های طبیعی از سال ۲۰۱۲ به‌شدت گرفتار بیماری سوختگی شمشاد شده‌اند؛ نهال سالم تهیه کنید."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "ilex-spinigera",
+   "scientificName": "Ilex spinigera",
+   "family": "Aquifoliaceae",
+   "names": {
+    "fa": "خاس",
+    "en": "Hyrcanian holly"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -15,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    5.0,
+    7.0
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Understory of humid Hyrcanian forests.",
+    "fa": "زیراشکوب جنگل‌های مرطوب هیرکانی."
+   },
+   "notes": {
+    "en": "Glossy evergreen leaves and red berries in winter.",
+    "fa": "برگ‌های براق همیشه‌سبز و میوه‌های سرخ زمستانه."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "danae-racemosa",
+   "scientificName": "Danae racemosa",
+   "family": "Asparagaceae",
+   "names": {
+    "fa": "همیشک",
+    "en": "Alexandrian laurel"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 1.0,
+   "canopyDiameterM": 1.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -15,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    5.5,
+    7.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Shady forest floors of the Hyrcanian region.",
+    "fa": "کف سایه‌دار جنگل‌های هیرکانی."
+   },
+   "notes": {
+    "en": "A graceful evergreen for deep shade under trees.",
+    "fa": "همیشه‌سبزی زیبا برای سایهٔ عمیق زیر درختان."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "ruscus-hyrcanus",
+   "scientificName": "Ruscus hyrcanus",
+   "family": "Asparagaceae",
+   "names": {
+    "fa": "کوله‌خاس",
+    "en": "Hyrcanian butcher's broom"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 1.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -15,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 25,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hyrcanian forest understory.",
+    "fa": "زیراشکوب جنگل‌های هیرکانی."
+   },
+   "notes": {
+    "en": "Tough evergreen groundcover for dry shade.",
+    "fa": "پوشش زمینی همیشه‌سبز و مقاوم برای سایهٔ خشک."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "mespilus-germanica",
+   "scientificName": "Mespilus germanica",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "ازگیل",
+    "en": "Medlar"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hyrcanian and Arasbaran forest edges.",
+    "fa": "حاشیهٔ جنگل‌های هیرکانی و ارسباران."
+   },
+   "notes": {
+    "en": "Edible fruit after bletting; white spring flowers.",
+    "fa": "میوهٔ خوراکی پس از رسیدن کامل؛ گل‌های سفید بهاره."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "prunus-divaricata",
+   "scientificName": "Prunus divaricata",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "آلوچه",
+    "en": "Cherry plum"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian",
+    "highlands",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "micro_catchment",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Forest edges in the Hyrcanian region, Arasbaran and northern Zagros.",
+    "fa": "حاشیهٔ جنگل‌های هیرکانی، ارسباران و زاگرس شمالی."
+   },
+   "notes": {
+    "en": "Early white blossom and edible plums; good hedgerow tree.",
+    "fa": "شکوفهٔ سفید زودرس و آلوچهٔ خوراکی؛ مناسب پرچین."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "quercus-brantii",
+   "scientificName": "Quercus brantii",
+   "family": "Fagaceae",
+   "names": {
+    "fa": "بلوط ایرانی",
+    "en": "Persian oak (Brant's oak)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 15.0,
+   "canopyDiameterM": 12.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "The dominant tree of the Zagros forests, roughly 800–2,500 m.",
+    "fa": "درخت غالب جنگل‌های زاگرس، حدود ۸۰۰ تا ۲۵۰۰ متر."
+   },
+   "notes": {
+    "en": "Iran's most widespread oak; deep roots, very drought tolerant once established.",
+    "fa": "گسترده‌ترین بلوط ایران؛ ریشهٔ عمیق و پس از استقرار بسیار مقاوم به خشکی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "quercus-infectoria",
+   "scientificName": "Quercus infectoria",
+   "family": "Fagaceae",
+   "names": {
+    "fa": "مازودار",
+    "en": "Aleppo oak"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 70,
+   "shadeValue": "high",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Northern and central Zagros, often with Persian oak.",
+    "fa": "زاگرس شمالی و میانی، اغلب همراه بلوط ایرانی."
+   },
+   "notes": {
+    "en": "Its galls (mazu) have been used for tanning and dyes for centuries.",
+    "fa": "گال‌های آن (مازو) قرن‌ها در دباغی و رنگرزی به کار رفته است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "quercus-libani",
+   "scientificName": "Quercus libani",
+   "family": "Fagaceae",
+   "names": {
+    "fa": "ویول",
+    "en": "Lebanon oak"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 12.0,
+   "canopyDiameterM": 9.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 70,
+   "shadeValue": "high",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Cooler, wetter northern Zagros (Kurdistan, West Azerbaijan).",
+    "fa": "زاگرس شمالی خنک‌تر و مرطوب‌تر (کردستان، آذربایجان غربی)."
+   },
+   "notes": {
+    "en": "Hardier to cold than Persian oak.",
+    "fa": "در برابر سرما از بلوط ایرانی مقاوم‌تر است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "pistacia-atlantica",
+   "scientificName": "Pistacia atlantica",
+   "family": "Anacardiaceae",
+   "names": {
+    "fa": "بنه",
+    "en": "Persian turpentine tree (wild pistachio)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "highlands",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "clayey",
+    "sandy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "high",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Zagros, central and eastern mountains, from 600 to 2,500 m.",
+    "fa": "زاگرس، کوهستان‌های مرکزی و شرقی، از ۶۰۰ تا ۲۵۰۰ متر."
+   },
+   "notes": {
+    "en": "Can live for centuries; used as a hardy rootstock for pistachio.",
+    "fa": "می‌تواند قرن‌ها زنده بماند؛ پایهٔ مقاوم برای پسته."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "pistacia-khinjuk",
+   "scientificName": "Pistacia khinjuk",
+   "family": "Anacardiaceae",
+   "names": {
+    "fa": "کسور",
+    "en": "Khinjuk pistachio"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Rocky slopes of the Zagros and southern and eastern mountains.",
+    "fa": "دامنه‌های سنگلاخی زاگرس و کوهستان‌های جنوبی و شرقی."
+   },
+   "notes": {
+    "en": "Thrives in shallow, rocky soil where little else grows.",
+    "fa": "در خاک کم‌عمق و سنگلاخی که گیاهان کمی در آن می‌رویند شاداب است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "acer-monspessulanum",
+   "scientificName": "Acer monspessulanum",
+   "family": "Sapindaceae",
+   "names": {
+    "fa": "کیکم",
+    "en": "Montpellier maple"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "high",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Zagros (subsp. cinerascens), Alborz and Kopet Dagh (subsp. turcomanicum).",
+    "fa": "زاگرس (زیرگونهٔ cinerascens)، البرز و کپه‌داغ (زیرگونهٔ turcomanicum)."
+   },
+   "notes": {
+    "en": "A compact, drought-hardy maple for small gardens.",
+    "fa": "افرایی جمع‌وجور و مقاوم به خشکی برای باغچه‌های کوچک."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "celtis-caucasica",
+   "scientificName": "Celtis caucasica",
+   "family": "Cannabaceae",
+   "names": {
+    "fa": "داغداغان",
+    "en": "Caucasian hackberry"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "zagros",
+    "highlands",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 12.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey",
+    "rocky"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "deep_pipe"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Widespread on dry slopes from the Alborz and Zagros to Khorasan.",
+    "fa": "گسترده در دامنه‌های خشک از البرز و زاگرس تا خراسان."
+   },
+   "notes": {
+    "en": "The classic shade tree of Tehran streets; deep roots and very tough.",
+    "fa": "درخت سایه‌دار شاخص خیابان‌های تهران؛ ریشهٔ عمیق و بسیار مقاوم."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "amygdalus-scoparia",
+   "scientificName": "Amygdalus scoparia",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "بادامک (بادام کوهی)",
+    "en": "Broom almond"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "sandy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Dry slopes of the Zagros and central and southern mountains.",
+    "fa": "دامنه‌های خشک زاگرس و کوهستان‌های مرکزی و جنوبی."
+   },
+   "notes": {
+    "en": "Nearly leafless green twigs reduce water loss; excellent for slope stabilisation.",
+    "fa": "شاخه‌های سبز و تقریباً بی‌برگ تبخیر را کم می‌کند؛ عالی برای تثبیت شیب‌ها."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "amygdalus-lycioides",
+   "scientificName": "Amygdalus lycioides",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "تنگرس",
+    "en": "Wild spiny almond"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 2.0,
+   "canopyDiameterM": 2.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Rocky steppe slopes across the plateau and Zagros.",
+    "fa": "دامنه‌های سنگلاخی استپی در فلات و زاگرس."
+   },
+   "notes": {
+    "en": "Spiny, compact shrub that controls erosion.",
+    "fa": "درختچه‌ای خاردار و جمع‌وجور که فرسایش را مهار می‌کند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "cerasus-mahaleb",
+   "scientificName": "Cerasus mahaleb",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "محلب",
+    "en": "Mahaleb cherry"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Zagros and Alborz woodlands.",
+    "fa": "جنگل‌های تُنُک زاگرس و البرز."
+   },
+   "notes": {
+    "en": "Fragrant white flowers; seeds used as a spice (mahlab).",
+    "fa": "گل‌های سفید معطر؛ هستهٔ آن به‌عنوان ادویه (محلب) مصرف می‌شود."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "pyrus-glabra",
+   "scientificName": "Pyrus glabra",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "انچوچک",
+    "en": "Persian wild pear"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Southern and central Zagros, often with Persian oak.",
+    "fa": "زاگرس جنوبی و میانی، اغلب همراه بلوط ایرانی."
+   },
+   "notes": {
+    "en": "Endemic to Iran; a drought-hardy rootstock for pears.",
+    "fa": "بومی‌زاد ایران؛ پایهٔ مقاوم به خشکی برای گلابی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "crataegus-azarolus",
+   "scientificName": "Crataegus azarolus",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "زالزالک",
+    "en": "Azarole hawthorn"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Zagros, Alborz and northeastern mountains.",
+    "fa": "زاگرس، البرز و کوهستان‌های شمال‌شرق."
+   },
+   "notes": {
+    "en": "Edible fruit and excellent habitat for birds.",
+    "fa": "میوهٔ خوراکی و زیستگاه عالی برای پرندگان."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "fraxinus-rotundifolia",
+   "scientificName": "Fraxinus angustifolia subsp. syriaca",
+   "family": "Oleaceae",
+   "names": {
+    "fa": "زبان‌گنجشک",
+    "en": "Syrian ash"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 15.0,
+   "canopyDiameterM": 9.0,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin",
+    "furrow"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Valleys and watercourses of the Zagros and central Iran.",
+    "fa": "دره‌ها و آبراهه‌های زاگرس و ایران مرکزی."
+   },
+   "notes": {
+    "en": "A fast-growing shade tree; needs regular summer water.",
+    "fa": "درخت سایه‌دار تندرشد؛ در تابستان آب منظم می‌خواهد."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "juglans-regia",
+   "scientificName": "Juglans regia",
+   "family": "Juglandaceae",
+   "names": {
+    "fa": "گردو",
+    "en": "Persian walnut"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "highlands",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 20.0,
+   "canopyDiameterM": 15.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild and old cultivated stands in the Zagros, Alborz and Arasbaran.",
+    "fa": "رویشگاه‌های وحشی و کهن‌کاشت در زاگرس، البرز و ارسباران."
+   },
+   "notes": {
+    "en": "Needs deep soil and reliable summer water; juglone from its roots inhibits some plants.",
+    "fa": "خاک عمیق و آب مطمئن تابستانه می‌خواهد؛ ترشحات ریشه رشد برخی گیاهان را مهار می‌کند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "lonicera-nummulariifolia",
+   "scientificName": "Lonicera nummulariifolia",
+   "family": "Caprifoliaceae",
+   "names": {
+    "fa": "شن",
+    "en": "Round-leaved honeysuckle"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Zagros and Alborz woodlands.",
+    "fa": "جنگل‌های تُنُک زاگرس و البرز."
+   },
+   "notes": {
+    "en": "Small tree-like shrub with fragrant flowers.",
+    "fa": "درختچه‌ای درخت‌مانند با گل‌های معطر."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "ficus-johannis",
+   "scientificName": "Ficus johannis",
+   "family": "Moraceae",
+   "names": {
+    "fa": "انجیر کوهی",
+    "en": "Wild fig"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -12,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Rocky slopes of the Zagros and southern Iran.",
+    "fa": "دامنه‌های سنگلاخی زاگرس و جنوب ایران."
+   },
+   "notes": {
+    "en": "Grows from rock crevices; small edible figs.",
+    "fa": "از شکاف سنگ‌ها می‌روید؛ انجیرهای کوچک خوراکی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "rhus-coriaria",
+   "scientificName": "Rhus coriaria",
+   "family": "Anacardiaceae",
+   "names": {
+    "fa": "سماق",
+    "en": "Sumac"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "highlands",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy",
+    "sandy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Zagros, Alborz and Arasbaran slopes.",
+    "fa": "دامنه‌های زاگرس، البرز و ارسباران."
+   },
+   "notes": {
+    "en": "Spice crop with brilliant red autumn colour.",
+    "fa": "محصول ادویه‌ای با رنگ پاییزی سرخ درخشان."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "astragalus-gossypinus",
+   "scientificName": "Astragalus gossypinus",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "گون سفید",
+    "en": "Tragacanth milk-vetch"
+   },
+   "form": "groundcover",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "central",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 0.6,
+   "canopyDiameterM": 1.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mountain steppes of the Zagros and central Iran.",
+    "fa": "استپ‌های کوهستانی زاگرس و ایران مرکزی."
+   },
+   "notes": {
+    "en": "Cushion plant that holds soil on slopes; source of gum tragacanth.",
+    "fa": "گیاه بالشتکی که خاک شیب‌ها را نگه می‌دارد؛ منبع کتیرا."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "platanus-orientalis",
+   "scientificName": "Platanus orientalis",
+   "family": "Platanaceae",
+   "names": {
+    "fa": "چنار",
+    "en": "Oriental plane"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "hyrcanian",
+    "central"
+   ],
+   "status": "heritage",
+   "matureHeightM": 25.0,
+   "canopyDiameterM": 15.0,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "furrow"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild along Zagros and Alborz streams; planted for centuries in Persian gardens.",
+    "fa": "وحشی در کنار نهرهای زاگرس و البرز؛ قرن‌ها در باغ‌های ایرانی کاشته شده."
+   },
+   "notes": {
+    "en": "A heritage tree of Persian gardens, but very thirsty: plant only beside reliable water.",
+    "fa": "درخت میراثی باغ ایرانی ولی بسیار پرآب؛ فقط کنار آب مطمئن بکارید."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "salix-alba",
+   "scientificName": "Salix alba",
+   "family": "Salicaceae",
+   "names": {
+    "fa": "بید سفید",
+    "en": "White willow"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "zagros",
+    "hyrcanian",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 15.0,
+   "canopyDiameterM": 10.0,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "furrow"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Riverbanks throughout northern and western Iran.",
+    "fa": "کرانهٔ رودها در سراسر شمال و غرب ایران."
+   },
+   "notes": {
+    "en": "For riverbanks and wet ground only.",
+    "fa": "تنها برای کرانهٔ رودها و زمین‌های مرطوب."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "vitex-agnus-castus",
+   "scientificName": "Vitex agnus-castus",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "پنج‌انگشت",
+    "en": "Chaste tree"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "zagros",
+    "khuzestan",
+    "gulf",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -15,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Dry riverbeds of the Zagros, southern and central Iran.",
+    "fa": "بستر رودهای فصلی زاگرس، جنوب و مرکز ایران."
+   },
+   "notes": {
+    "en": "Long summer display of lilac flowers; loved by bees.",
+    "fa": "نمایش طولانی گل‌های بنفش در تابستان؛ محبوب زنبورها."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "nerium-oleander",
+   "scientificName": "Nerium oleander",
+   "family": "Apocynaceae",
+   "names": {
+    "fa": "خرزهره",
+    "en": "Oleander"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "zagros",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -10,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Seasonal streams of the southern Zagros and the south.",
+    "fa": "رودهای فصلی زاگرس جنوبی و جنوب ایران."
+   },
+   "notes": {
+    "en": "Very hardy evergreen, but all parts are poisonous; avoid near children and livestock.",
+    "fa": "همیشه‌سبز بسیار مقاوم، ولی همهٔ اندام‌ها سمی است؛ دور از کودکان و دام بکارید."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "juniperus-polycarpos",
+   "scientificName": "Juniperus excelsa subsp. polycarpos",
+   "family": "Cupressaceae",
+   "names": {
+    "fa": "ارس",
+    "en": "Persian juniper"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Alborz, Kopet Dagh and high mountains of the plateau, 1,000–3,000 m.",
+    "fa": "البرز، کپه‌داغ و کوهستان‌های بلند فلات، ۱۰۰۰ تا ۳۰۰۰ متر."
+   },
+   "notes": {
+    "en": "Very slow-growing and long-lived; regeneration in the wild is poor.",
+    "fa": "بسیار کندرشد و دیرزی؛ زادآوری طبیعی آن ضعیف است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "quercus-macranthera",
+   "scientificName": "Quercus macranthera",
+   "family": "Fagaceae",
+   "names": {
+    "fa": "بلوط اوری",
+    "en": "Caucasian oak"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 20.0,
+   "canopyDiameterM": 12.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "High Hyrcanian forests and Arasbaran.",
+    "fa": "جنگل‌های بالابند هیرکانی و ارسباران."
+   },
+   "notes": {
+    "en": "Withstands severe cold and wind at the tree line.",
+    "fa": "سرما و باد شدید حد بالای جنگل را تحمل می‌کند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "carpinus-orientalis",
+   "scientificName": "Carpinus orientalis",
+   "family": "Betulaceae",
+   "names": {
+    "fa": "کچف",
+    "en": "Oriental hornbeam"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Dry forest edges in Arasbaran and the Hyrcanian region.",
+    "fa": "حاشیهٔ خشک جنگل‌های ارسباران و هیرکانی."
+   },
+   "notes": {
+    "en": "Small tree for dry, rocky slopes.",
+    "fa": "درختی کوچک برای دامنه‌های خشک و سنگلاخی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "cornus-mas",
+   "scientificName": "Cornus mas",
+   "family": "Cornaceae",
+   "names": {
+    "fa": "زغال‌اخته",
+    "en": "Cornelian cherry"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Arasbaran and Hyrcanian forests.",
+    "fa": "جنگل‌های ارسباران و هیرکانی."
+   },
+   "notes": {
+    "en": "Yellow flowers in late winter; tart edible fruit.",
+    "fa": "گل‌های زرد در اواخر زمستان؛ میوهٔ ترش خوراکی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "berberis-integerrima",
+   "scientificName": "Berberis integerrima",
+   "family": "Berberidaceae",
+   "names": {
+    "fa": "زرشک",
+    "en": "Persian barberry"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "deserts",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "micro_catchment"
+   ],
+   "crop": "barberry",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mountains across Iran; the seedless 'Bidaneh' is cultivated in South Khorasan.",
+    "fa": "کوهستان‌های سراسر ایران؛ رقم بی‌دانه در خراسان جنوبی کشت می‌شود."
+   },
+   "notes": {
+    "en": "Edible berries and a dense, spiny hedge.",
+    "fa": "میوهٔ خوراکی و پرچینی انبوه و خاردار."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "ahmadi2021",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "rosa-canina",
+   "scientificName": "Rosa canina",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "نسترن کوهی",
+    "en": "Dog rose"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "micro_catchment"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Forest edges and mountain slopes in the north and west.",
+    "fa": "حاشیهٔ جنگل و دامنهٔ کوهستان‌ها در شمال و غرب."
+   },
+   "notes": {
+    "en": "Rose hips rich in vitamin C; good wildlife hedge.",
+    "fa": "میوهٔ سرشار از ویتامین C؛ پرچین مناسب حیات‌وحش."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "hippophae-rhamnoides",
+   "scientificName": "Hippophae rhamnoides",
+   "family": "Elaeagnaceae",
+   "names": {
+    "fa": "سنجد تلخ (سنجد دریایی)",
+    "en": "Sea buckthorn"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -35,
+   "heatTolerance": "medium",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.5,
+    9.0
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "micro_catchment"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Gravel riverbeds of the Alborz and northwestern mountains.",
+    "fa": "بستر شنی رودهای البرز و کوهستان‌های شمال‌غرب."
+   },
+   "notes": {
+    "en": "Nitrogen-fixing, salt-tolerant and excellent for erosion control.",
+    "fa": "تثبیت‌کنندهٔ نیتروژن، مقاوم به شوری و عالی برای مهار فرسایش."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "elaeagnus-angustifolia",
+   "scientificName": "Elaeagnus angustifolia",
+   "family": "Elaeagnaceae",
+   "names": {
+    "fa": "سنجد",
+    "en": "Russian olive (oleaster)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "deserts",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 7.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -30,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    9.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Across the plateau, river valleys and oases.",
+    "fa": "سراسر فلات، دره‌های رود و واحه‌ها."
+   },
+   "notes": {
+    "en": "Very salt and wind tolerant and nitrogen-fixing; fragrant flowers.",
+    "fa": "بسیار مقاوم به شوری و باد و تثبیت‌کنندهٔ نیتروژن؛ گل‌های معطر."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "thymus-kotschyanus",
+   "scientificName": "Thymus kotschyanus",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "آویشن کوهی",
+    "en": "Kotschy thyme"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 0.2,
+   "canopyDiameterM": 0.4,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "loamy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 15,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mountain steppes of the Alborz, Zagros and northwest.",
+    "fa": "استپ‌های کوهستانی البرز، زاگرس و شمال‌غرب."
+   },
+   "notes": {
+    "en": "Fragrant lawn alternative for small, sunny areas.",
+    "fa": "جایگزین معطر چمن برای سطوح کوچک و آفتابی."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "teucrium-polium",
+   "scientificName": "Teucrium polium",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "کلپوره",
+    "en": "Felty germander"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "central",
+    "zagros",
+    "highlands",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 0.3,
+   "canopyDiameterM": 0.5,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 15,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Dry slopes throughout Iran.",
+    "fa": "دامنه‌های خشک در سراسر ایران."
+   },
+   "notes": {
+    "en": "Silvery, aromatic and almost maintenance-free.",
+    "fa": "نقره‌ای، معطر و تقریباً بی‌نیاز از نگهداری."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "achillea-millefolium",
+   "scientificName": "Achillea millefolium",
+   "family": "Asteraceae",
+   "names": {
+    "fa": "بومادران",
+    "en": "Yarrow"
+   },
+   "form": "groundcover",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "native",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 0.5,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 20,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Meadows and steppes of northern and western Iran.",
+    "fa": "چمنزارها و استپ‌های شمال و غرب ایران."
+   },
+   "notes": {
+    "en": "Spreading perennial that tolerates light foot traffic.",
+    "fa": "چندساله‌ای گسترده که رفت‌وآمد سبک را تحمل می‌کند."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "salvia-nemorosa",
+   "scientificName": "Salvia nemorosa",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "مریم‌گلی",
+    "en": "Woodland sage"
+   },
+   "form": "groundcover",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 0.5,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 20,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Steppes and field margins across northern and western Iran.",
+    "fa": "استپ‌ها و حاشیهٔ کشتزارها در شمال و غرب ایران."
+   },
+   "notes": {
+    "en": "Long-flowering pollinator plant.",
+    "fa": "گیاهی پرگل و جذاب برای گرده‌افشان‌ها."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "perovskia-abrotanoides",
+   "scientificName": "Perovskia abrotanoides",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "برازمبل",
+    "en": "Caspian Russian sage"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 1.0,
+   "canopyDiameterM": 1.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Dry slopes of the Alborz, Khorasan and central mountains.",
+    "fa": "دامنه‌های خشک البرز، خراسان و کوهستان‌های مرکزی."
+   },
+   "notes": {
+    "en": "Blue-violet flowers all summer; very drought hardy.",
+    "fa": "گل‌های آبی-بنفش در تمام تابستان؛ بسیار مقاوم به خشکی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "artemisia-sieberi",
+   "scientificName": "Artemisia sieberi",
+   "family": "Asteraceae",
+   "names": {
+    "fa": "درمنه دشتی",
+    "en": "Sieber wormwood"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "central",
+    "deserts",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 0.6,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    8.7
+   ],
+   "minSoilDepthCm": 20,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "The dominant shrub of Iran's steppes.",
+    "fa": "بوتهٔ غالب استپ‌های ایران."
+   },
+   "notes": {
+    "en": "Aromatic silvery cover for large dry areas.",
+    "fa": "پوششی نقره‌ای و معطر برای سطوح بزرگ و خشک."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "cupressus-sempervirens",
+   "scientificName": "Cupressus sempervirens var. horizontalis",
+   "family": "Cupressaceae",
+   "names": {
+    "fa": "سرو",
+    "en": "Mediterranean cypress"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "central",
+    "hyrcanian",
+    "zagros"
+   ],
+   "status": "heritage",
+   "matureHeightM": 20.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -15,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "deep_pipe"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild in the Alborz (Golestan, Mazandaran); planted for millennia across Iran.",
+    "fa": "وحشی در البرز (گلستان، مازندران)؛ هزاران سال در سراسر ایران کاشته شده."
+   },
+   "notes": {
+    "en": "Symbol of Persian gardens; the 4,000-year-old Sarv-e Abarkuh is one.",
+    "fa": "نماد باغ ایرانی؛ سرو ابرکوه با حدود ۴۰۰۰ سال عمر از این گونه است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "ulmus-minor",
+   "scientificName": "Ulmus minor",
+   "family": "Ulmaceae",
+   "names": {
+    "fa": "نارون",
+    "en": "Field elm"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "hyrcanian",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 15.0,
+   "canopyDiameterM": 10.0,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Valleys of the Alborz and Zagros; long planted in towns.",
+    "fa": "دره‌های البرز و زاگرس؛ از دیرباز در شهرها کاشته می‌شود."
+   },
+   "notes": {
+    "en": "Traditional shade tree; susceptible to Dutch elm disease.",
+    "fa": "درخت سایه‌دار سنتی؛ حساس به بیماری مرگ نارون."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "ziziphus-jujuba",
+   "scientificName": "Ziziphus jujuba",
+   "family": "Rhamnaceae",
+   "names": {
+    "fa": "عناب",
+    "en": "Jujube"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "deserts"
+   ],
+   "status": "heritage",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Cultivated for centuries in South Khorasan and central Iran.",
+    "fa": "قرن‌ها در خراسان جنوبی و ایران مرکزی کاشته شده است."
+   },
+   "notes": {
+    "en": "Edible fruit; very heat hardy and suckers freely.",
+    "fa": "میوهٔ خوراکی؛ بسیار مقاوم به گرما و پاجوش‌ده."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "punica-granatum",
+   "scientificName": "Punica granatum",
+   "family": "Lythraceae",
+   "names": {
+    "fa": "انار",
+    "en": "Pomegranate"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "zagros",
+    "hyrcanian",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -15,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "pomegranate",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild in the Alborz and Zagros; cultivated across Iran (Saveh, Yazd, Kerman, Fars).",
+    "fa": "وحشی در البرز و زاگرس؛ کشت در سراسر ایران (ساوه، یزد، کرمان، فارس)."
+   },
+   "notes": {
+    "en": "Iran is one of its homelands; fruit and flowers both ornamental.",
+    "fa": "ایران از خاستگاه‌های انار است؛ میوه و گل هر دو زینتی‌اند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "pomegranate2025",
+    "sagheb2014"
+   ],
+   "confidence": "high",
+   "verified": false
+  },
+  {
+   "id": "ficus-carica",
+   "scientificName": "Ficus carica",
+   "family": "Moraceae",
+   "names": {
+    "fa": "انجیر",
+    "en": "Fig"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "zagros",
+    "deserts"
+   ],
+   "status": "heritage",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -12,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "rainfed",
+    "micro_catchment",
+    "drip"
+   ],
+   "crop": "fig",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild in southern Zagros; famous rainfed orchards of Estahban (Fars).",
+    "fa": "وحشی در زاگرس جنوبی؛ باغ‌های دیم مشهور استهبان (فارس)."
+   },
+   "notes": {
+    "en": "Broad leaves give dense summer shade.",
+    "fa": "برگ‌های پهن سایهٔ انبوه تابستانه می‌دهند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "giahsfig",
+    "sagheb2014"
+   ],
+   "confidence": "high",
+   "verified": false
+  },
+  {
+   "id": "prunus-dulcis",
+   "scientificName": "Prunus dulcis (Amygdalus communis)",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "بادام",
+    "en": "Almond"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "zagros",
+    "highlands"
+   ],
+   "status": "heritage",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "almond",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild relatives across the plateau; cultivated in Chaharmahal, Fars, Azerbaijan and Khorasan.",
+    "fa": "خویشاوندان وحشی در سراسر فلات؛ کشت در چهارمحال، فارس، آذربایجان و خراسان."
+   },
+   "notes": {
+    "en": "Blooms very early, so late frosts can destroy the crop.",
+    "fa": "بسیار زود گل می‌دهد و سرمای دیررس می‌تواند محصول را از بین ببرد."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "faostat",
+    "sagheb2014"
+   ],
+   "confidence": "high",
+   "verified": false
+  },
+  {
+   "id": "pistacia-vera",
+   "scientificName": "Pistacia vera",
+   "family": "Anacardiaceae",
+   "names": {
+    "fa": "پسته",
+    "en": "Pistachio"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": "pistachio",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild forests near Sarakhs (Khorasan); main orchards in Kerman, Yazd and Khorasan.",
+    "fa": "جنگل‌های وحشی سرخس (خراسان)؛ باغ‌های اصلی در کرمان، یزد و خراسان."
+   },
+   "notes": {
+    "en": "Tolerates salty water better than most fruit trees; needs hot summers.",
+    "fa": "شوری آب را بیش از بیشتر درختان میوه تحمل می‌کند؛ تابستان گرم می‌خواهد."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "mousavifazl"
+   ],
+   "confidence": "high",
+   "verified": false
+  },
+  {
+   "id": "morus-alba",
+   "scientificName": "Morus alba",
+   "family": "Moraceae",
+   "names": {
+    "fa": "توت",
+    "en": "White mulberry"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "hyrcanian"
+   ],
+   "status": "naturalized",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Naturalised across Iran over many centuries (silk culture).",
+    "fa": "طی قرن‌ها (پرورش ابریشم) در سراسر ایران خودرو شده است."
+   },
+   "notes": {
+    "en": "Very dense shade; choose fruitless forms near paving.",
+    "fa": "سایهٔ بسیار انبوه؛ کنار سنگفرش، پایه‌های بی‌میوه را برگزینید."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "cercis-griffithii",
+   "scientificName": "Cercis griffithii",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "ارغوان",
+    "en": "Persian redbud"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "micro_catchment"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mountains of Khorasan and eastern Iran.",
+    "fa": "کوهستان‌های خراسان و شرق ایران."
+   },
+   "notes": {
+    "en": "Magenta blossom before the leaves in spring.",
+    "fa": "شکوفه‌های ارغوانی پیش از برگ در بهار."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "haloxylon-aphyllum",
+   "scientificName": "Haloxylon aphyllum",
+   "family": "Amaranthaceae",
+   "names": {
+    "fa": "تاغ",
+    "en": "Black saxaul"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -30,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy"
+   ],
+   "phRange": [
+    7.0,
+    9.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "low",
+   "irrigation": [
+    "deep_pipe",
+    "subsurface_drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Sand dunes and salt flats of the central and eastern deserts.",
+    "fa": "تپه‌های ماسه‌ای و پهنه‌های شور بیابان‌های مرکزی و شرقی."
+   },
+   "notes": {
+    "en": "The key species for fixing moving sand in Iran's desert programmes.",
+    "fa": "گونهٔ اصلی تثبیت ریگ روان در طرح‌های بیابان‌زدایی ایران."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "calligonum-comosum",
+   "scientificName": "Calligonum comosum",
+   "family": "Polygonaceae",
+   "names": {
+    "fa": "اسکنبیل",
+    "en": "Calligonum"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 2.0,
+   "canopyDiameterM": 2.0,
+   "growthRate": "fast",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "deep_pipe",
+    "subsurface_drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Sand dunes of the central and eastern deserts.",
+    "fa": "تپه‌های ماسه‌ای بیابان‌های مرکزی و شرقی."
+   },
+   "notes": {
+    "en": "Sand stabiliser with decorative winged fruits.",
+    "fa": "تثبیت‌کنندهٔ ماسه با میوه‌های بالدار زینتی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "tamarix-ramosissima",
+   "scientificName": "Tamarix ramosissima",
+   "family": "Tamaricaceae",
+   "names": {
+    "fa": "گز",
+    "en": "Saltcedar"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "deserts",
+    "khuzestan"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -30,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Salty river valleys and playas across Iran.",
+    "fa": "دره‌های رود شور و کفه‌ها در سراسر ایران."
+   },
+   "notes": {
+    "en": "Grows where soil is too salty for most plants; a strong windbreak.",
+    "fa": "در خاک‌های بسیار شور که بیشتر گیاهان نمی‌رویند رشد می‌کند؛ بادشکنی قوی."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "tamarix-aphylla",
+   "scientificName": "Tamarix aphylla",
+   "family": "Tamaricaceae",
+   "names": {
+    "fa": "شورگز",
+    "en": "Athel tamarisk"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -7,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "deep_pipe"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hot southern and southeastern lowlands.",
+    "fa": "دشت‌های گرم جنوب و جنوب‌شرق."
+   },
+   "notes": {
+    "en": "Evergreen-looking windbreak for hot, salty sites; frost-tender.",
+    "fa": "بادشکن به‌ظاهر همیشه‌سبز برای مکان‌های گرم و شور؛ حساس به یخبندان."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "populus-euphratica",
+   "scientificName": "Populus euphratica",
+   "family": "Salicaceae",
+   "names": {
+    "fa": "پده",
+    "en": "Euphrates poplar"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "khuzestan",
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 12.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -30,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "high",
+   "irrigation": [
+    "basin",
+    "furrow"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Riverine forests of Khuzestan (Karkheh) and desert river valleys.",
+    "fa": "جنگل‌های کناررودی خوزستان (کرخه) و دره‌های رود بیابانی."
+   },
+   "notes": {
+    "en": "Needs access to groundwater; tolerates heat and salt remarkably well.",
+    "fa": "به آب زیرزمینی دسترس نیاز دارد؛ گرما و شوری را به‌خوبی تحمل می‌کند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "nitraria-schoberi",
+   "scientificName": "Nitraria schoberi",
+   "family": "Nitrariaceae",
+   "names": {
+    "fa": "قره‌داغ",
+    "en": "Nitre bush"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 1.5,
+   "canopyDiameterM": 2.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -30,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey"
+   ],
+   "phRange": [
+    7.5,
+    9.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Saline flats of the plateau and deserts.",
+    "fa": "پهنه‌های شور فلات و بیابان‌ها."
+   },
+   "notes": {
+    "en": "Holds saline soils and feeds birds with its berries.",
+    "fa": "خاک‌های شور را نگه می‌دارد و میوه‌اش خوراک پرندگان است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "zygophyllum-eurypterum",
+   "scientificName": "Zygophyllum eurypterum",
+   "family": "Zygophyllaceae",
+   "names": {
+    "fa": "قیچ",
+    "en": "Zygophyllum"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 1.5,
+   "canopyDiameterM": 1.5,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "rocky"
+   ],
+   "phRange": [
+    7.5,
+    9.0
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Gravel plains and foothills of the central and eastern deserts.",
+    "fa": "دشت‌های سنگریزه‌ای و کوهپایه‌های بیابان‌های مرکزی و شرقی."
+   },
+   "notes": {
+    "en": "One of the toughest desert shrubs in Iran.",
+    "fa": "از مقاوم‌ترین بوته‌های بیابانی ایران."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "pteropyrum-aucheri",
+   "scientificName": "Pteropyrum aucheri",
+   "family": "Polygonaceae",
+   "names": {
+    "fa": "پرند",
+    "en": "Pteropyrum"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central",
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 2.0,
+   "canopyDiameterM": 2.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -15,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "rocky"
+   ],
+   "phRange": [
+    7.5,
+    9.0
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wadis and gravel fans of southern and central Iran.",
+    "fa": "مسیل‌ها و مخروط‌افکنه‌های جنوب و مرکز ایران."
+   },
+   "notes": {
+    "en": "Pink winged fruits; stabilises dry watercourses.",
+    "fa": "میوه‌های بالدار صورتی؛ تثبیت‌کنندهٔ آبراهه‌های خشک."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "ephedra-major",
+   "scientificName": "Ephedra major",
+   "family": "Ephedraceae",
+   "names": {
+    "fa": "ریش‌بز",
+    "en": "Joint pine"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "central",
+    "highlands",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 1.0,
+   "canopyDiameterM": 1.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "rocky",
+    "sandy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Rocky slopes throughout the plateau.",
+    "fa": "دامنه‌های سنگلاخی در سراسر فلات."
+   },
+   "notes": {
+    "en": "Evergreen green stems, red berries.",
+    "fa": "ساقه‌های سبز همیشگی، میوه‌های سرخ."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "capparis-spinosa",
+   "scientificName": "Capparis spinosa",
+   "family": "Capparaceae",
+   "names": {
+    "fa": "کَبَر",
+    "en": "Caper"
+   },
+   "form": "groundcover",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "deserts",
+    "zagros",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 1.5,
+   "growthRate": "fast",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -15,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Dry, rocky ground throughout Iran.",
+    "fa": "زمین‌های خشک و سنگلاخی در سراسر ایران."
+   },
+   "notes": {
+    "en": "Spreading groundcover with large white flowers; edible buds.",
+    "fa": "پوشش زمینی گسترده با گل‌های درشت سفید؛ غنچه‌های خوراکی."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "lycium-ruthenicum",
+   "scientificName": "Lycium ruthenicum",
+   "family": "Solanaceae",
+   "names": {
+    "fa": "عوسج",
+    "en": "Black goji"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 1.5,
+   "canopyDiameterM": 2.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -30,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey"
+   ],
+   "phRange": [
+    7.5,
+    9.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Saline lowlands of central and eastern Iran.",
+    "fa": "زمین‌های پست و شور ایران مرکزی و شرقی."
+   },
+   "notes": {
+    "en": "Very salt-tolerant spiny hedge.",
+    "fa": "پرچین خاردار بسیار مقاوم به شوری."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "rosa-persica",
+   "scientificName": "Rosa persica",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "ورک",
+    "en": "Persian rose (wild)"
+   },
+   "form": "groundcover",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 0.4,
+   "canopyDiameterM": 0.8,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -25,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Steppe plains of the plateau and Khorasan.",
+    "fa": "دشت‌های استپی فلات و خراسان."
+   },
+   "notes": {
+    "en": "Yellow flowers with a red eye; spreads by runners.",
+    "fa": "گل‌های زرد با لکهٔ سرخ؛ با ساقهٔ زیرزمینی گسترش می‌یابد."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "prosopis-cineraria",
+   "scientificName": "Prosopis cineraria",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "کهور ایرانی",
+    "en": "Ghaf tree"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "gulf",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -3,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 200,
+   "shadeValue": "high",
+   "irrigation": [
+    "deep_pipe",
+    "subsurface_drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Coastal plains of Hormozgan and Baluchestan.",
+    "fa": "دشت‌های ساحلی هرمزگان و بلوچستان."
+   },
+   "notes": {
+    "en": "Roots reach very deep groundwater; a vital shade tree of the south.",
+    "fa": "ریشه به آب زیرزمینی بسیار عمیق می‌رسد؛ درخت سایه‌دار حیاتی جنوب."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "ziziphus-spina-christi",
+   "scientificName": "Ziziphus spina-christi",
+   "family": "Rhamnaceae",
+   "names": {
+    "fa": "کُنار",
+    "en": "Christ's thorn jujube"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "khuzestan",
+    "gulf",
+    "deserts",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 10.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -4,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "deep_pipe"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Southern Zagros foothills, Khuzestan, Fars, Bushehr, Hormozgan and Baluchestan.",
+    "fa": "کوهپایه‌های زاگرس جنوبی، خوزستان، فارس، بوشهر، هرمزگان و بلوچستان."
+   },
+   "notes": {
+    "en": "The beloved shade tree of the south; leaves used as traditional shampoo (sedr).",
+    "fa": "درخت سایه‌دار محبوب جنوب؛ برگ آن به‌عنوان سدر برای شست‌وشو به کار می‌رود."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "vachellia-tortilis",
+   "scientificName": "Vachellia tortilis",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "آکاسیای چتری",
+    "en": "Umbrella thorn acacia"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "gulf",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 8.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -2,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "high",
+   "irrigation": [
+    "deep_pipe",
+    "subsurface_drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hot plains of Hormozgan and Baluchestan.",
+    "fa": "دشت‌های گرم هرمزگان و بلوچستان."
+   },
+   "notes": {
+    "en": "Flat-topped crown casts wide, light shade.",
+    "fa": "تاج چتری سایه‌ای گسترده و سبک می‌اندازد."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "vachellia-oerfota",
+   "scientificName": "Vachellia oerfota",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "کرت",
+    "en": "Oerfota acacia"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "khuzestan",
+    "gulf",
+    "zagros"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -3,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Foothills of Khuzestan, Bushehr and southern Zagros.",
+    "fa": "کوهپایه‌های خوزستان، بوشهر و زاگرس جنوبی."
+   },
+   "notes": {
+    "en": "Hardy thorny shrub for hot, dry slopes.",
+    "fa": "درختچهٔ خاردار مقاوم برای دامنه‌های گرم و خشک."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "sagheb2014"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "moringa-peregrina",
+   "scientificName": "Moringa peregrina",
+   "family": "Moringaceae",
+   "names": {
+    "fa": "گز روغن",
+    "en": "Wild moringa"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": 0,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "rocky"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Rocky slopes of Baluchestan and Hormozgan.",
+    "fa": "دامنه‌های سنگلاخی بلوچستان و هرمزگان."
+   },
+   "notes": {
+    "en": "Rare in Iran; seeds yield a valuable oil.",
+    "fa": "در ایران کمیاب است؛ از دانه‌اش روغن ارزشمند به دست می‌آید."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "salvadora-persica",
+   "scientificName": "Salvadora persica",
+   "family": "Salvadoraceae",
+   "names": {
+    "fa": "مسواک",
+    "en": "Toothbrush tree"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": 0,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Coastal Baluchestan and Hormozgan.",
+    "fa": "سواحل بلوچستان و هرمزگان."
+   },
+   "notes": {
+    "en": "Twigs are the traditional miswak toothbrush.",
+    "fa": "شاخه‌هایش مسواک سنتی است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "calotropis-procera",
+   "scientificName": "Calotropis procera",
+   "family": "Apocynaceae",
+   "names": {
+    "fa": "استبرق",
+    "en": "Apple of Sodom"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "khuzestan",
+    "gulf",
+    "deserts"
+   ],
+   "status": "native",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 2.0,
+   "growthRate": "fast",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": 0,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy"
+   ],
+   "phRange": [
+    6.5,
+    9.0
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hot lowlands of the south and southeast.",
+    "fa": "دشت‌های گرم جنوب و جنوب‌شرق."
+   },
+   "notes": {
+    "en": "Grows in the poorest sand; milky sap is toxic.",
+    "fa": "در فقیرترین ماسه‌ها می‌روید؛ شیرابهٔ آن سمی است."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "phoenix-dactylifera",
+   "scientificName": "Phoenix dactylifera",
+   "family": "Arecaceae",
+   "names": {
+    "fa": "خرما",
+    "en": "Date palm"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "khuzestan",
+    "gulf",
+    "deserts"
+   ],
+   "status": "heritage",
+   "matureHeightM": 15.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -6,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.0
+   ],
+   "minSoilDepthCm": 150,
+   "shadeValue": "medium",
+   "irrigation": [
+    "basin",
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Ancient groves in Khuzestan, Bushehr, Hormozgan, Kerman (Bam, Jiroft) and Baluchestan.",
+    "fa": "نخلستان‌های کهن خوزستان، بوشهر، هرمزگان، کرمان (بم، جیرفت) و بلوچستان."
+   },
+   "notes": {
+    "en": "Iran is among the world's top date producers; needs hot summers and irrigation.",
+    "fa": "ایران از بزرگ‌ترین تولیدکنندگان خرمای جهان است؛ تابستان گرم و آبیاری می‌خواهد."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "aeluropus-lagopoides",
+   "scientificName": "Aeluropus lagopoides",
+   "family": "Poaceae",
+   "names": {
+    "fa": "چمن شور",
+    "en": "Mangrove grass"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "gulf",
+    "khuzestan",
+    "deserts",
+    "central"
+   ],
+   "status": "native",
+   "matureHeightM": 0.2,
+   "canopyDiameterM": 0.5,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -10,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    9.5
+   ],
+   "minSoilDepthCm": 15,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Salt marshes and saline flats from the Gulf coast to the central playas.",
+    "fa": "شورزارها و پهنه‌های شور از کرانهٔ خلیج فارس تا کفه‌های مرکزی."
+   },
+   "notes": {
+    "en": "A creeping salt grass, one of the few lawn-like covers for saline soil.",
+    "fa": "چمن شور خزنده؛ از معدود پوشش‌های چمن‌مانند برای خاک شور."
+   },
+   "sources": [
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  },
+  {
+   "id": "avicennia-marina",
+   "scientificName": "Avicennia marina",
+   "family": "Acanthaceae",
+   "names": {
+    "fa": "حرا",
+    "en": "Grey mangrove"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": 5,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "tidal"
+   ],
+   "crop": null,
+   "plannerEligible": false,
+   "distribution": {
+    "en": "Intertidal bays of Hormozgan, Bushehr and Sistan-Baluchestan (Qeshm, Khamir, Gwatr).",
+    "fa": "خورهای جزر و مدی هرمزگان، بوشهر و سیستان و بلوچستان (قشم، خمیر، گواتر)."
+   },
+   "notes": {
+    "en": "Protected. Grows only in seawater tidal zones; not for gardens.",
+    "fa": "حفاظت‌شده. تنها در منطقهٔ جزر و مدی آب دریا می‌روید؛ مناسب باغ نیست."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "medium",
+   "verified": false
+  },
+  {
+   "id": "rhizophora-mucronata",
+   "scientificName": "Rhizophora mucronata",
+   "family": "Rhizophoraceae",
+   "names": {
+    "fa": "چندل",
+    "en": "Red mangrove"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "gulf"
+   ],
+   "status": "native",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": 5,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "high",
+   "soilTextures": [
+    "clayey"
+   ],
+   "phRange": [
+    7.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "medium",
+   "irrigation": [
+    "tidal"
+   ],
+   "crop": null,
+   "plannerEligible": false,
+   "distribution": {
+    "en": "A few small stands in Sirik and Jask (Hormozgan).",
+    "fa": "چند رویشگاه کوچک در سیریک و جاسک (هرمزگان)."
+   },
+   "notes": {
+    "en": "Very rare in Iran. Tidal zones only; not for gardens.",
+    "fa": "در ایران بسیار کمیاب است. تنها در منطقهٔ جزر و مدی؛ مناسب باغ نیست."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols"
+   ],
+   "confidence": "low",
+   "verified": false
+  }
+ ]
+}

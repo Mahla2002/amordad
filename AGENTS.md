@@ -19,5 +19,6 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 ## Amordad project notes
 
 - Core logic lives in `src/lib` and is pure TypeScript with unit tests in `src/lib/__tests__` (`npm test`). Keep UI code out of it.
-- Species data is in `src/data/species-iran-central.json`; every user-facing string needs both `fa` and `en` in `src/lib/i18n.ts`.
+- Data lives in `src/data/*.json` (species, zones, soils, crops, irrigation, sources). Every user-facing string needs both `fa` and `en`, in `src/i18n/` or in the data's `{fa, en}` fields.
+- Pages live under `src/app/[lang]/`; `/` redirects to `/fa`.
 - MapLibre's worker is copied into `public/` by `scripts/copy-maplibre-worker.mjs` (runs before `dev` and `build`).

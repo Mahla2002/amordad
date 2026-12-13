@@ -69,6 +69,15 @@ function candidates(ring: XY[], step: number): Candidate[] {
   return out;
 }
 
+/** Area that each grid candidate stands for. */
+function cellArea(cands: Candidate[]): number {
+  if (cands.length < 2) return 1;
+  let d = Infinity;
+  const [x0, y0] = cands[0].xy;
+  for (let i = 1; i < Math.min(cands.length, 50); i++) d = Math.min(d, Math.hypot(cands[i].xy[0] - x0, cands[i].xy[1] - y0));
+  return Number.isFinite(d) && d > 0 ? d * d : 1;
+}
+
 const canopyArea = (s: Species) => Math.PI * (s.canopyDiameterM / 2) ** 2;
 
 function placeLayer(
@@ -80,6 +89,12 @@ function placeLayer(
 ): { xy: XY; species: Species }[] {
   const placed: { xy: XY; species: Species }[] = [];
   if (!species.length) return placed;
+  // Spread this layer's plants over the whole site instead of packing one corner:
+  // with discs on a near-hexagonal grid, cover ~ 1 / spread^2, so spread = sqrt(1 / target share).
+  const free = Math.max(1, cands.length);
+  const share = Math.min(1, targetAreaM2 / (free * cellArea(cands)));
+  const spread = Math.max(1, Math.sqrt(1 / Math.max(share, 0.05)));
+  const layer: { xy: XY; r: number }[] = [];
   let covered = 0;
   let turn = 0;
   // Prefer the sun-facing side, then points nearer the edge so planting frames the space.
@@ -91,11 +106,13 @@ function placeLayer(
     if (c.edge < Math.min(r * 0.5, 1.5)) continue;
     if (avoidUnder.some((o) => Math.hypot(o.xy[0] - c.xy[0], o.xy[1] - c.xy[1]) < o.r)) continue;
     if (occupied.some((o) => Math.hypot(o.xy[0] - c.xy[0], o.xy[1] - c.xy[1]) < (o.r + r) * 0.9)) continue;
+    if (layer.some((o) => Math.hypot(o.xy[0] - c.xy[0], o.xy[1] - c.xy[1]) < (o.r + r) * 0.9 * spread)) continue;
     placed.push({ xy: c.xy, species: sp });
-    occupied.push({ xy: c.xy, r });
+    layer.push({ xy: c.xy, r });
     covered += canopyArea(sp);
     turn++;
   }
+  occupied.push(...layer);
   return placed;
 }
 
@@ -115,7 +132,13 @@ export function wateringSchedule(
   });
 }
 
-export function buildBlueprint(site: SiteAssessment, palette: Species[]): Blueprint {
+/** Existing plants block space in the layout; pass their current canopy radius. */
+export interface Obstacle {
+  position: [number, number];
+  radiusM: number;
+}
+
+export function buildBlueprint(site: SiteAssessment, palette: Species[], obstacles: Obstacle[] = []): Blueprint {
   const proj = makeProjection(site.centroid);
   const ring = (site.boundary as Feature<Polygon>).geometry.coordinates[0].map((p) => proj.toXY(p as XY));
   const trees = palette.filter((s) => s.form === "tree");
@@ -124,13 +147,14 @@ export function buildBlueprint(site: SiteAssessment, palette: Species[]): Bluepr
   const minDiam = Math.min(...palette.filter((s) => s.form !== "groundcover").map((s) => s.canopyDiameterM), 4);
   const cands = candidates(ring, Math.max(0.5, minDiam / 2));
 
-  const treeTarget = (site.answers.goal === "shade" ? 0.5 : 0.35) * site.areaM2;
-  const occupied: { xy: XY; r: number }[] = [];
+  const treeTarget = (site.answers.goals.includes("greenery") || site.answers.goals.includes("air") ? 0.45 : 0.35) * site.areaM2;
+  const occupied: { xy: XY; r: number }[] = obstacles.map((o) => ({ xy: proj.toXY(o.position), r: o.radiusM }));
   const treePlaced = placeLayer(cands, trees, treeTarget, occupied, []);
   const treeDiscs = treePlaced.map((t) => ({ xy: t.xy, r: t.species.canopyDiameterM / 2 }));
   const shrubPlaced = placeLayer(cands, shrubs, 0.15 * site.areaM2, occupied, treeDiscs);
 
-  const placements: PlantPlacement[] = [...treePlaced, ...shrubPlaced].map((p) => ({
+  const placements: PlantPlacement[] = [...treePlaced, ...shrubPlaced].map((p, i) => ({
+    id: `p${i + 1}`,
     speciesId: p.species.id,
     position: proj.toLonLat(p.xy),
     canopyRadiusM: p.species.canopyDiameterM / 2,

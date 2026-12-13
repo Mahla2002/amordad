@@ -1,0 +1,82 @@
+{
+ "drip": {
+  "name": {
+   "en": "Drip irrigation",
+   "fa": "آبیاری قطره‌ای"
+  },
+  "text": {
+   "en": "Delivers water slowly at the root zone with minimal evaporation; the default for arid sites.",
+   "fa": "آب را آهسته و با کمترین تبخیر به ناحیهٔ ریشه می‌رساند؛ روش پیش‌فرض برای مناطق خشک."
+  }
+ },
+ "subsurface_drip": {
+  "name": {
+   "en": "Subsurface drip",
+   "fa": "قطره‌ای زیرسطحی"
+  },
+  "text": {
+   "en": "Drip lines buried 20–40 cm deep; almost no evaporation and suits sandy soil.",
+   "fa": "لوله‌های قطره‌ای در عمق ۲۰ تا ۴۰ سانتی‌متر؛ تبخیر تقریباً صفر و مناسب خاک شنی."
+  }
+ },
+ "deep_pipe": {
+  "name": {
+   "en": "Deep-pipe watering",
+   "fa": "آبیاری عمقی با لوله"
+  },
+  "text": {
+   "en": "A vertical perforated pipe beside each tree sends water 50–100 cm down, training roots to grow deep.",
+   "fa": "لولهٔ عمودی سوراخ‌دار کنار هر درخت آب را به عمق ۵۰ تا ۱۰۰ سانتی‌متر می‌برد و ریشه را به رشد عمقی وامی‌دارد."
+  }
+ },
+ "micro_catchment": {
+  "name": {
+   "en": "Rainwater micro-catchments",
+   "fa": "سامانه‌های سطوح آبگیر باران"
+  },
+  "text": {
+   "en": "Crescent bunds, pits or V-shaped basins collect runoff around each plant; traditional on Iranian slopes.",
+   "fa": "هلالی‌ها، چاله‌ها یا تشتک‌های V شکل رواناب را پای هر گیاه جمع می‌کنند؛ روشی سنتی در دامنه‌های ایران."
+  }
+ },
+ "basin": {
+  "name": {
+   "en": "Basin irrigation",
+   "fa": "آبیاری تشتکی"
+  },
+  "text": {
+   "en": "A ring of soil around the tree is filled with water; simple but loses more to evaporation.",
+   "fa": "پیرامون درخت تشتکی خاکی ساخته و پر از آب می‌شود؛ ساده ولی با تبخیر بیشتر."
+  }
+ },
+ "furrow": {
+  "name": {
+   "en": "Furrow irrigation",
+   "fa": "آبیاری جوی‌پشته‌ای"
+  },
+  "text": {
+   "en": "Water runs in furrows between rows; common in orchards on fertile river soils.",
+   "fa": "آب در جوی‌های میان ردیف‌ها جریان می‌یابد؛ رایج در باغ‌های خاک‌های حاصلخیز رودخانه‌ای."
+  }
+ },
+ "rainfed": {
+  "name": {
+   "en": "Rainfed (dryland)",
+   "fa": "دیم"
+  },
+  "text": {
+   "en": "No irrigation once established; relies on rain, sometimes helped by catchments.",
+   "fa": "پس از استقرار بدون آبیاری؛ متکی به باران و گاه همراه با سطوح آبگیر."
+  }
+ },
+ "tidal": {
+  "name": {
+   "en": "Tidal seawater",
+   "fa": "آب دریا (جزر و مد)"
+  },
+  "text": {
+   "en": "Watered by the tides only; applies to mangroves.",
+   "fa": "تنها با جزر و مد آبیاری می‌شود؛ ویژهٔ حرا و چندل."
+  }
+ }
+}

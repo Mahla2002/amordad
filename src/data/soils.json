@@ -1,0 +1,434 @@
+[
+ {
+  "id": "calcisols",
+  "wrb": "Calcisols",
+  "usda": "Aridisols (Calcids)",
+  "color": "#d9b27a",
+  "name": {
+   "en": "Calcisols (lime-rich soils)",
+   "fa": "کلسی‌سول‌ها (خاک‌های آهکی)"
+  },
+  "where": {
+   "en": "The most widespread soils of Iran: the central plateau, Zagros and Alborz foothills, alluvial fans of Fars, Kerman and Khorasan.",
+   "fa": "گسترده‌ترین خاک‌های ایران: فلات مرکزی، کوهپایه‌های زاگرس و البرز و مخروط‌افکنه‌های فارس، کرمان و خراسان."
+  },
+  "traits": {
+   "en": "A layer of accumulated lime (calcium carbonate), often hardened. Alkaline (pH 7.8–8.5), low in organic matter, and prone to surface crusting.",
+   "fa": "لایه‌ای از آهک (کربنات کلسیم) انباشته که گاه سخت شده است. قلیایی (pH ۷٫۸ تا ۸٫۵)، کم‌مادهٔ آلی و مستعد سله‌بستن سطحی."
+  },
+  "caution": {
+   "en": "High pH locks up iron and zinc, causing yellow leaves (chlorosis). A hard lime pan may need breaking before planting trees.",
+   "fa": "pH بالا آهن و روی را غیرقابل جذب می‌کند و برگ‌ها زرد می‌شوند. لایهٔ سخت آهکی ممکن است پیش از کاشت درخت نیاز به شکستن داشته باشد."
+  },
+  "vegetation": {
+   "en": "Drought-hardy deciduous trees, steppe shrubs and orchards of almond, pistachio, pomegranate and fig.",
+   "fa": "درختان خزان‌کنندهٔ مقاوم به خشکی، بوته‌های استپی و باغ‌های بادام، پسته، انار و انجیر."
+  },
+  "plants": [
+   "pistacia-atlantica",
+   "celtis-caucasica",
+   "amygdalus-scoparia",
+   "prunus-dulcis",
+   "punica-granatum",
+   "ficus-carica",
+   "juniperus-polycarpos",
+   "rhus-coriaria",
+   "perovskia-abrotanoides"
+  ],
+  "irrigation": [
+   "drip",
+   "micro_catchment",
+   "deep_pipe"
+  ]
+ },
+ {
+  "id": "gypsisols",
+  "wrb": "Gypsisols",
+  "usda": "Aridisols (Gypsids)",
+  "color": "#e8dcc0",
+  "name": {
+   "en": "Gypsisols (gypsum soils)",
+   "fa": "ژیپسی‌سول‌ها (خاک‌های گچی)"
+  },
+  "where": {
+   "en": "Central and eastern deserts: Qom, Semnan, Garmsar, Yazd, Kerman and the margins of the Dasht-e Kavir.",
+   "fa": "بیابان‌های مرکزی و شرقی: قم، سمنان، گرمسار، یزد، کرمان و حاشیهٔ دشت کویر."
+  },
+  "traits": {
+   "en": "Rich in gypsum (calcium sulphate). Low fertility and poor water holding; gypsum dissolves when flooded.",
+   "fa": "سرشار از گچ (سولفات کلسیم). حاصلخیزی کم و نگهداشت آب ضعیف؛ گچ در آبیاری غرقابی حل می‌شود."
+  },
+  "caution": {
+   "en": "Flood irrigation dissolves gypsum and makes the ground sink, cracking paths and walls. Use drip only.",
+   "fa": "آبیاری غرقابی گچ را حل می‌کند و زمین را نشست می‌دهد و مسیرها و دیوارها ترک برمی‌دارند. فقط آبیاری قطره‌ای به کار ببرید."
+  },
+  "vegetation": {
+   "en": "Specialist desert shrubs and very drought-hardy trees.",
+   "fa": "بوته‌های بیابانی ویژه و درختان بسیار مقاوم به خشکی."
+  },
+  "plants": [
+   "haloxylon-aphyllum",
+   "zygophyllum-eurypterum",
+   "tamarix-ramosissima",
+   "calligonum-comosum",
+   "nitraria-schoberi",
+   "pistacia-vera",
+   "artemisia-sieberi"
+  ],
+  "irrigation": [
+   "drip",
+   "subsurface_drip"
+  ]
+ },
+ {
+  "id": "solonchaks",
+  "wrb": "Solonchaks",
+  "usda": "Aridisols (Salids)",
+  "color": "#f1efe6",
+  "name": {
+   "en": "Solonchaks (saline soils)",
+   "fa": "سولونچاک‌ها (خاک‌های شور)"
+  },
+  "where": {
+   "en": "Salt flats (kavirs) of the plateau, lower Khuzestan, the Gulf coast, around Lake Urmia and the Sistan plain.",
+   "fa": "کفه‌های نمکی (کویرها) فلات، خوزستان پایین، کرانهٔ خلیج فارس، پیرامون دریاچهٔ ارومیه و دشت سیستان."
+  },
+  "traits": {
+   "en": "High concentrations of soluble salts, often with a white surface crust and a shallow, salty water table.",
+   "fa": "غلظت بالای نمک‌های محلول، اغلب با پوستهٔ سفید سطحی و سطح آب زیرزمینی شور و کم‌عمق."
+  },
+  "caution": {
+   "en": "Salt rises as water evaporates. Water deeply enough to push salt below the roots and make sure the site drains.",
+   "fa": "با تبخیر آب، نمک بالا می‌آید. آن‌قدر عمیق آبیاری کنید که نمک به زیر ریشه رانده شود و از زهکشی زمین مطمئن شوید."
+  },
+  "vegetation": {
+   "en": "Halophytes: tamarisk, saxaul, nitre bush, salt grasses and, on tidal coasts, mangroves.",
+   "fa": "گیاهان شورپسند: گز، تاغ، قره‌داغ، چمن‌های شور و در سواحل جزر و مدی، حرا."
+  },
+  "plants": [
+   "tamarix-ramosissima",
+   "tamarix-aphylla",
+   "haloxylon-aphyllum",
+   "nitraria-schoberi",
+   "lycium-ruthenicum",
+   "elaeagnus-angustifolia",
+   "aeluropus-lagopoides",
+   "avicennia-marina"
+  ],
+  "irrigation": [
+   "drip",
+   "basin"
+  ]
+ },
+ {
+  "id": "arenosols",
+  "wrb": "Arenosols",
+  "usda": "Entisols (Psamments)",
+  "color": "#ead39b",
+  "name": {
+   "en": "Arenosols (sandy soils)",
+   "fa": "آرنوسول‌ها (خاک‌های شنی)"
+  },
+  "where": {
+   "en": "Sand seas of the Lut and Kavir, the Sistan and Jazmurian plains and sandy coasts of Hormozgan and Baluchestan.",
+   "fa": "ریگ‌های لوت و کویر، دشت‌های سیستان و جازموریان و سواحل شنی هرمزگان و بلوچستان."
+  },
+  "traits": {
+   "en": "Deep, loose sand with very low water and nutrient holding. Easily moved by wind.",
+   "fa": "ماسهٔ عمیق و سست با نگهداشت بسیار کم آب و مواد غذایی. به‌آسانی با باد جابه‌جا می‌شود."
+  },
+  "caution": {
+   "en": "Water drains straight through. Water near the roots little and often, and plant windbreaks first.",
+   "fa": "آب به‌سرعت از خاک می‌گذرد. کم و پیوسته نزدیک ریشه آبیاری کنید و نخست بادشکن بکارید."
+  },
+  "vegetation": {
+   "en": "Deep-rooted sand stabilisers and desert trees.",
+   "fa": "تثبیت‌کننده‌های ماسه با ریشهٔ عمیق و درختان بیابانی."
+  },
+  "plants": [
+   "haloxylon-aphyllum",
+   "calligonum-comosum",
+   "prosopis-cineraria",
+   "tamarix-aphylla",
+   "calotropis-procera",
+   "vachellia-tortilis"
+  ],
+  "irrigation": [
+   "deep_pipe",
+   "subsurface_drip",
+   "drip"
+  ]
+ },
+ {
+  "id": "leptosols",
+  "wrb": "Leptosols",
+  "usda": "Entisols (Lithic Orthents)",
+  "color": "#b9a58a",
+  "name": {
+   "en": "Leptosols (shallow, stony soils)",
+   "fa": "لپتوسول‌ها (خاک‌های کم‌عمق و سنگلاخی)"
+  },
+  "where": {
+   "en": "Steep slopes of the Zagros, Alborz and the mountains of central and eastern Iran.",
+   "fa": "دامنه‌های پرشیب زاگرس، البرز و کوهستان‌های مرکز و شرق ایران."
+  },
+  "traits": {
+   "en": "Very shallow soil over hard rock or gravel; little room for roots or water storage.",
+   "fa": "خاک بسیار کم‌عمق روی سنگ سخت یا سنگریزه؛ جای کمی برای ریشه و ذخیرهٔ آب."
+  },
+  "caution": {
+   "en": "Erosion strips these soils quickly. Keep ground covered and harvest rainwater in pits or crescent-shaped bunds.",
+   "fa": "فرسایش این خاک‌ها را به‌سرعت می‌شوید. سطح زمین را پوشیده نگه دارید و آب باران را در چاله‌ها یا هلالی‌ها ذخیره کنید."
+  },
+  "vegetation": {
+   "en": "Oak and wild pistachio woodland, cushion plants and rock-loving shrubs.",
+   "fa": "جنگل‌های تُنُک بلوط و بنه، گیاهان بالشتکی و درختچه‌های سنگ‌دوست."
+  },
+  "plants": [
+   "quercus-brantii",
+   "pistacia-khinjuk",
+   "amygdalus-lycioides",
+   "juniperus-polycarpos",
+   "astragalus-gossypinus",
+   "ficus-johannis",
+   "rhus-coriaria"
+  ],
+  "irrigation": [
+   "micro_catchment",
+   "rainfed"
+  ]
+ },
+ {
+  "id": "regosols",
+  "wrb": "Regosols",
+  "usda": "Entisols (Orthents)",
+  "color": "#cdb48f",
+  "name": {
+   "en": "Regosols (young, weakly developed soils)",
+   "fa": "رگوسول‌ها (خاک‌های جوان و کم‌تحول)"
+  },
+  "where": {
+   "en": "Eroded piedmonts, alluvial fans and recent deposits around the plateau and the southern coast.",
+   "fa": "کوهپایه‌های فرسایش‌یافته، مخروط‌افکنه‌ها و رسوبات جوان پیرامون فلات و کرانه‌های جنوبی."
+  },
+  "traits": {
+   "en": "Loose, unstructured mineral soil with little horizon development and modest fertility.",
+   "fa": "خاک کانی سست و بی‌ساختمان با تکامل اندک افق‌ها و حاصلخیزی متوسط."
+  },
+  "caution": {
+   "en": "Add organic matter and mulch to build structure and keep moisture in.",
+   "fa": "برای ساختن ساختمان خاک و حفظ رطوبت، مادهٔ آلی و مالچ بیفزایید."
+  },
+  "vegetation": {
+   "en": "A wide range of drought-hardy trees and shrubs.",
+   "fa": "طیف گسترده‌ای از درختان و درختچه‌های مقاوم به خشکی."
+  },
+  "plants": [
+   "celtis-caucasica",
+   "elaeagnus-angustifolia",
+   "ziziphus-jujuba",
+   "punica-granatum",
+   "pteropyrum-aucheri",
+   "capparis-spinosa"
+  ],
+  "irrigation": [
+   "drip",
+   "basin"
+  ]
+ },
+ {
+  "id": "fluvisols",
+  "wrb": "Fluvisols",
+  "usda": "Entisols (Fluvents)",
+  "color": "#9fb48e",
+  "name": {
+   "en": "Fluvisols (river soils)",
+   "fa": "فلووی‌سول‌ها (خاک‌های رودخانه‌ای)"
+  },
+  "where": {
+   "en": "Floodplains and deltas: the Karun, Karkheh and Dez in Khuzestan, the Sefidrud delta, Zayandeh Rud and other river valleys.",
+   "fa": "دشت‌های سیلابی و دلتاها: کارون، کرخه و دز در خوزستان، دلتای سفیدرود، زاینده‌رود و دیگر دره‌های رود."
+  },
+  "traits": {
+   "en": "Layered river sediments, usually deep and fertile, sometimes with a high water table.",
+   "fa": "رسوبات لایه‌لایهٔ رودخانه‌ای، معمولاً عمیق و حاصلخیز و گاه با سطح آب زیرزمینی بالا."
+  },
+  "caution": {
+   "en": "In hot, dry areas a high water table can bring salt to the surface. Keep drainage working.",
+   "fa": "در مناطق گرم و خشک سطح بالای آب زیرزمینی می‌تواند نمک را به سطح بیاورد. زهکشی را فعال نگه دارید."
+  },
+  "vegetation": {
+   "en": "Riparian forest (poplar, willow, plane, ash), orchards and date palms.",
+   "fa": "جنگل کناررودی (پده، بید، چنار، زبان‌گنجشک)، باغ‌ها و نخلستان‌ها."
+  },
+  "plants": [
+   "populus-euphratica",
+   "salix-alba",
+   "platanus-orientalis",
+   "fraxinus-rotundifolia",
+   "phoenix-dactylifera",
+   "juglans-regia",
+   "alnus-subcordata"
+  ],
+  "irrigation": [
+   "drip",
+   "furrow",
+   "basin"
+  ]
+ },
+ {
+  "id": "cambisols",
+  "wrb": "Cambisols",
+  "usda": "Inceptisols",
+  "color": "#a88c6a",
+  "name": {
+   "en": "Cambisols (moderately developed soils)",
+   "fa": "کمبی‌سول‌ها (خاک‌های نیمه‌تحول‌یافته)"
+  },
+  "where": {
+   "en": "Foothills of the Hyrcanian region, valleys of the Zagros and the northwestern highlands.",
+   "fa": "کوهپایه‌های هیرکانی، دره‌های زاگرس و ارتفاعات شمال‌غرب."
+  },
+  "traits": {
+   "en": "Medium depth with developing structure and colour; generally good for plants.",
+   "fa": "عمق متوسط با ساختمان و رنگ در حال تکامل؛ معمولاً برای گیاهان مناسب."
+  },
+  "caution": {
+   "en": "On slopes, protect from erosion with groundcovers and contour planting.",
+   "fa": "در شیب‌ها با پوشش زمینی و کاشت در امتداد خطوط تراز از فرسایش جلوگیری کنید."
+  },
+  "vegetation": {
+   "en": "Mixed broadleaf woodland, fruit trees and hedgerows.",
+   "fa": "جنگل‌های آمیختهٔ پهن‌برگ، درختان میوه و پرچین‌ها."
+  },
+  "plants": [
+   "quercus-castaneifolia",
+   "carpinus-betulus",
+   "acer-monspessulanum",
+   "crataegus-azarolus",
+   "cornus-mas",
+   "prunus-divaricata",
+   "juglans-regia"
+  ],
+  "irrigation": [
+   "drip",
+   "rainfed"
+  ]
+ },
+ {
+  "id": "vertisols",
+  "wrb": "Vertisols",
+  "usda": "Vertisols",
+  "color": "#6f6352",
+  "name": {
+   "en": "Vertisols (cracking clay soils)",
+   "fa": "ورتی‌سول‌ها (خاک‌های رسی ترک‌دار)"
+  },
+  "where": {
+   "en": "Parts of the Khuzestan plain, the Moghan plain and valley floors of the Zagros.",
+   "fa": "بخش‌هایی از دشت خوزستان، دشت مغان و کف دره‌های زاگرس."
+  },
+  "traits": {
+   "en": "Heavy clays that swell when wet and open deep cracks when dry. Fertile but hard to work.",
+   "fa": "رس‌های سنگین که در رطوبت متورم می‌شوند و در خشکی ترک‌های عمیق برمی‌دارند. حاصلخیز ولی کار با آن دشوار است."
+  },
+  "caution": {
+   "en": "Waterlogging in winter and cracking in summer tear roots. Water little and often, and avoid flooding.",
+   "fa": "ماندابی زمستان و ترک‌خوردگی تابستان ریشه‌ها را پاره می‌کند. کم و پیوسته آبیاری کنید و از غرقاب پرهیز کنید."
+  },
+  "vegetation": {
+   "en": "Trees with strong roots that tolerate seasonal wetness and drought.",
+   "fa": "درختانی با ریشه‌های قوی که خیسی و خشکی فصلی را تحمل می‌کنند."
+  },
+  "plants": [
+   "ziziphus-spina-christi",
+   "populus-euphratica",
+   "quercus-brantii",
+   "celtis-caucasica",
+   "tamarix-ramosissima",
+   "gleditsia-caspica"
+  ],
+  "irrigation": [
+   "drip",
+   "basin"
+  ]
+ },
+ {
+  "id": "kastanozems",
+  "wrb": "Kastanozems",
+  "usda": "Mollisols (Xerolls, Ustolls)",
+  "color": "#7d5a3c",
+  "name": {
+   "en": "Kastanozems (steppe soils)",
+   "fa": "کاستانوزم‌ها (خاک‌های استپی)"
+  },
+  "where": {
+   "en": "Steppes of the northwest (Azerbaijan, Ardabil), loess lands of Golestan and northern Khorasan.",
+   "fa": "استپ‌های شمال‌غرب (آذربایجان، اردبیل)، زمین‌های لسی گلستان و خراسان شمالی."
+  },
+  "traits": {
+   "en": "Dark, chestnut-coloured topsoil rich in organic matter, with lime lower down.",
+   "fa": "خاک سطحی تیره و شاه‌بلوطی‌رنگ سرشار از مادهٔ آلی و آهک در لایه‌های پایین‌تر."
+  },
+  "caution": {
+   "en": "Loess variants erode very easily when bare; keep a permanent plant cover.",
+   "fa": "گونه‌های لسی در حالت برهنه به‌آسانی فرسایش می‌یابند؛ پوشش گیاهی دائمی حفظ کنید."
+  },
+  "vegetation": {
+   "en": "Steppe grasses and herbs, wild roses, hawthorn, and hardy fruit trees.",
+   "fa": "گندمیان و گیاهان علفی استپی، نسترن، زالزالک و درختان میوهٔ مقاوم."
+  },
+  "plants": [
+   "rosa-canina",
+   "crataegus-azarolus",
+   "prunus-divaricata",
+   "berberis-integerrima",
+   "achillea-millefolium",
+   "salvia-nemorosa",
+   "hippophae-rhamnoides"
+  ],
+  "irrigation": [
+   "drip",
+   "rainfed"
+  ]
+ },
+ {
+  "id": "luvisols",
+  "wrb": "Luvisols",
+  "usda": "Alfisols",
+  "color": "#8a6d4a",
+  "name": {
+   "en": "Luvisols (clay-enriched forest soils)",
+   "fa": "لووی‌سول‌ها (خاک‌های جنگلی با رس شسته‌شده)"
+  },
+  "where": {
+   "en": "Under the Hyrcanian forests of Gilan, Mazandaran and Golestan, and in Arasbaran.",
+   "fa": "زیر جنگل‌های هیرکانی گیلان، مازندران و گلستان و در ارسباران."
+  },
+  "traits": {
+   "en": "Clay washed down from the topsoil collects in a denser subsoil. Fertile, moist and slightly acidic to neutral.",
+   "fa": "رس شسته‌شده از خاک سطحی در لایهٔ زیرین متراکم‌تر انباشته می‌شود. حاصلخیز، مرطوب و اندکی اسیدی تا خنثی."
+  },
+  "caution": {
+   "en": "The dense subsoil can hold water after heavy rain; avoid compacting it with machinery.",
+   "fa": "لایهٔ زیرین متراکم پس از باران سنگین آب را نگه می‌دارد؛ با ماشین‌آلات آن را فشرده نکنید."
+  },
+  "vegetation": {
+   "en": "Hyrcanian broadleaf forest species.",
+   "fa": "گونه‌های جنگل پهن‌برگ هیرکانی."
+  },
+  "plants": [
+   "parrotia-persica",
+   "quercus-castaneifolia",
+   "zelkova-carpinifolia",
+   "acer-velutinum",
+   "carpinus-betulus",
+   "alnus-subcordata",
+   "diospyros-lotus"
+  ],
+  "irrigation": [
+   "rainfed",
+   "drip"
+  ]
+ }
+]

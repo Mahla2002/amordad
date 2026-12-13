@@ -1,15 +1,25 @@
 # Amordad · امرداد
 
-Amordad helps citizens, gardeners and city planners in arid and semi-arid regions plant **native, drought-resilient species** in the right place, so green spaces give more shade and cooling while using far less water.
+Amordad helps citizens, gardeners and planners across **Iran** plant **native, climate-resilient species** in the right place, so green spaces give more shade, cleaner air and food while using far less water. The site works in Persian (right to left, default) and English.
 
-The first version covers **Tehran and the central Iranian plateau** and works in Persian (right to left) and English.
+## Pages
 
-## How it works
+| Page | What it does |
+| --- | --- |
+| Home (`/fa`, `/en`) | Introduces Amordad in the palette and identity of the vision deck. |
+| Native plants (`/plants`) | Seven climate zones of Iran on a map. Each zone lists its native trees, shrubs and groundcovers with distribution, water needs (WUCOLS), irrigation methods, soil needs and tolerances. |
+| Soils (`/soils`) | Eleven WRB reference soil groups with USDA equivalents: where they occur in Iran, characteristics, suitable plants and irrigation. |
+| My land (`/my-land`) | Define land by drawing or by coordinates, add existing trees, choose goals, then get a site assessment, ranked species, a planting layout, an interactive low-poly 3D model with four seasons and a 50-year timeline, forecasts with uncertainty ranges, orchard yield ranges, and a watering schedule. Plans are saved in the browser. |
+| Contact (`/contact`) | Collaboration message and placeholder contact details. |
+| Sources and methods (`/sources`) | Every reference, formula and limitation. |
 
-1. **Define.** Draw your land boundary on the map.
-2. **Assess.** Amordad looks up the site's climate (last three years from Open-Meteo: temperatures, rainfall and reference evapotranspiration) and soil (ISRIC SoilGrids: clay, sand, pH). You add what data cannot see: soil depth, salinity, wind exposure and your goal (shade or water saving).
-3. **Recommend.** Every species in the open dataset is scored against the site with transparent rules. Species that cannot survive a hard limit (too little soil, too much salt, too thirsty for the climate) are excluded, and each pick lists its reasons.
-4. **Act.** A blueprint places trees on the sunny south and west sides, spaced by canopy size, fills gaps with shrubs, and estimates groundcover. A monthly watering schedule is derived from local evapotranspiration, and water use is compared with a lawn of the same size. The page prints cleanly or saves as PDF.
+## How My Land works
+
+1. **Assess.** Climate from Open-Meteo (ERA5), last five full years: monthly temperatures, rainfall, reference evapotranspiration and record extremes; Köppen-Geiger class computed from them. Soil from ISRIC SoilGrids: clay, sand and pH at 5 to 15 cm plus the most likely WRB group. The climate zone is the nearest reference city. If a service is down, long-term zone normals are used and the page says so.
+2. **Recommend.** Each species is checked against hard limits (record cold, heat, salinity, soil depth, pH, water in very arid sites) and scored for the chosen goals. Every reason is shown.
+3. **Lay out.** Trees and shrubs are spread over the site by canopy size, kept clear of existing trees.
+4. **Forecast.** Growth follows a Chapman-Richards curve with slow, likely and fast scenarios. Canopy cover, pollution removal (Nowak et al. 2006) and carbon uptake (Nowak et al. 2013) are given as ranges. Orchard yields only cover pistachio, pomegranate, almond, fig and barberry, scaled from published Iranian averages, and are labelled as estimates, never guarantees.
+5. **Water.** FAO-56: ET0 × plant factor × canopy area minus effective rain, compared with a lawn of the same size.
 
 ## Running locally
 
@@ -17,44 +27,31 @@ Requires Node.js 22 or newer.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm test         # unit tests for assessment, recommendations and blueprint
+npm run dev      # http://localhost:3000 (redirects to /fa)
+npm test         # unit tests for the science and planning logic
 npm run lint
 npm run build
 ```
 
-There is no backend or database yet. Climate and soil data are fetched directly from the browser, and the app can be hosted as a static Next.js site (for example on Vercel).
+There is no backend. Climate and soil data are fetched from the browser and plans live in `localStorage`, so the site can be hosted as a static Next.js app.
 
 ## Project layout
 
 | Path | What it holds |
 | --- | --- |
-| `src/data/species-iran-central.json` | The open species dataset |
-| `src/lib/assessment.ts` | Climate and soil lookups, with a Tehran fallback if a service is down |
-| `src/lib/recommend.ts` | Species scoring and palette selection |
-| `src/lib/blueprint.ts` | Plant placement and watering schedule |
-| `src/lib/i18n.ts` | Persian and English text |
-| `src/components/` | Map (MapLibre + Terra Draw) and the planner UI |
+| `src/app/[lang]/` | Pages, one tree per language (`fa`, `en`) |
+| `src/data/` | Species (86), zones, soils, irrigation methods, crops, sources, Iran outline |
+| `src/lib/` | Pure TypeScript logic: climate, assessment, recommendations, layout, forecasts, saved plans |
+| `src/i18n/` | All Persian and English text |
+| `src/components/` | Site chrome, plant and soil explorers, and the My Land map, 3D scene and results |
 
-## Contributing species data
+## Data status and limitations
 
-The dataset is a **first draft**: values were compiled from general knowledge and every entry has `"verified": false`. The most valuable contribution right now is review by botanists and local growers. To correct or add a species, edit the JSON file and open a pull request; `npm test` checks that every entry is well formed.
-
-Field notes:
-
-- `waterNeed` and `cropCoefficient` follow the WUCOLS bands (very low under 0.1, low 0.1 to 0.3, medium 0.4 to 0.6, high 0.7 to 0.9 of reference evapotranspiration).
-- Tolerances are `low`, `medium` or `high`. `minSoilDepthCm` is the rooting depth the plant needs to thrive.
+The plant and soil data were compiled from published floras, FAO and university sources listed on the Sources page. Every species has `"verified": false` until a botanist reviews it. Yield bounds around the published averages, and the use of US pollution-removal rates for Iran, are documented assumptions. Corrections are very welcome as pull requests; `npm test` checks the data is well formed.
 
 ## Data sources
 
-- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
+- Map tiles © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; Iran outline from Natural Earth
 - Climate: [Open-Meteo](https://open-meteo.com/) historical weather API (CC BY 4.0)
 - Soil: [ISRIC SoilGrids](https://soilgrids.org/) (CC BY 4.0)
-
-## Roadmap
-
-- Botanist review of the species dataset, and more regions
-- Accounts and saved projects (PostgreSQL + PostGIS)
-- Community editing and verification of species in the app
-- Municipal dashboard: urban heat maps from satellite land-surface temperature and prioritised planting zones
-- Impact tracking against the targets in the vision: 30% less water, 85% first-year survival, 1 to 3 °C cooler microclimates
+- Full reference list: `src/data/sources.json` and the Sources page
