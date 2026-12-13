@@ -1,0 +1,97 @@
+{
+ "pistachio": {
+  "species": "pistacia-vera",
+  "product": {
+   "en": "dried in-shell pistachios",
+   "fa": "پستهٔ خشک با پوست"
+  },
+  "likely": 1.76,
+  "low": 0.6,
+  "high": 3.5,
+  "firstBearing": 6,
+  "fullBearing": 15,
+  "sources": [
+   "mousavifazl"
+  ],
+  "note": {
+   "en": "Strong alternate bearing: heavy and light years alternate. Iran's average is held down by deficit irrigation and small, ageing orchards.",
+   "fa": "سال‌آوری شدید: سال‌های پربار و کم‌بار یک در میان می‌آیند. میانگین ایران به‌دلیل کم‌آبیاری و باغ‌های کوچک و فرسوده پایین است."
+  }
+ },
+ "pomegranate": {
+  "species": "punica-granatum",
+  "product": {
+   "en": "fresh fruit",
+   "fa": "میوهٔ تازه"
+  },
+  "likely": 14.0,
+  "low": 7.0,
+  "high": 30.0,
+  "firstBearing": 3,
+  "fullBearing": 7,
+  "sources": [
+   "pomegranate2025"
+  ],
+  "note": {
+   "en": "National average from about 96,000 ha; well-managed orchards produce far more.",
+   "fa": "میانگین کشوری از حدود ۹۶ هزار هکتار؛ باغ‌های با مدیریت خوب بسیار بیشتر تولید می‌کنند."
+  }
+ },
+ "almond": {
+  "species": "prunus-dulcis",
+  "product": {
+   "en": "in-shell almonds",
+   "fa": "بادام با پوست"
+  },
+  "likely": 2.25,
+  "low": 1.0,
+  "high": 4.0,
+  "firstBearing": 4,
+  "fullBearing": 8,
+  "sources": [
+   "faostat"
+  ],
+  "note": {
+   "en": "Late spring frosts can wipe out a year's crop; the range does not cover frost-loss years.",
+   "fa": "سرمای دیررس بهاره می‌تواند محصول یک سال را از بین ببرد؛ این بازه سال‌های سرمازده را دربر نمی‌گیرد."
+  }
+ },
+ "fig": {
+  "species": "ficus-carica",
+  "product": {
+   "en": "dried figs (rainfed)",
+   "fa": "انجیر خشک (دیم)"
+  },
+  "likely": 0.74,
+  "low": 0.4,
+  "high": 2.0,
+  "firstBearing": 3,
+  "fullBearing": 10,
+  "sources": [
+   "giahsfig"
+  ],
+  "note": {
+   "en": "Based on the rainfed Estahban system; irrigated orchards can yield more.",
+   "fa": "بر پایهٔ نظام دیم استهبان؛ باغ‌های آبی می‌توانند بیشتر تولید کنند."
+  }
+ },
+ "barberry": {
+  "species": "berberis-integerrima",
+  "product": {
+   "en": "dried barberries",
+   "fa": "زرشک خشک"
+  },
+  "likely": 1.16,
+  "low": 0.6,
+  "high": 2.5,
+  "firstBearing": 3,
+  "fullBearing": 7,
+  "sources": [
+   "ahmadi2021"
+  ],
+  "note": {
+   "en": "National average from about 19,000 ha, mostly in South Khorasan.",
+   "fa": "میانگین کشوری از حدود ۱۹ هزار هکتار، بیشتر در خراسان جنوبی."
+  }
+ }
+}

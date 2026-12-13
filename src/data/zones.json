@@ -1,0 +1,770 @@
+[
+ {
+  "id": "hyrcanian",
+  "color": "#2f6b3a",
+  "name": {
+   "en": "Caspian (Hyrcanian) humid zone",
+   "fa": "پهنهٔ مرطوب خزری (هیرکانی)"
+  },
+  "short": {
+   "en": "Caspian",
+   "fa": "خزری"
+  },
+  "phyto": {
+   "en": "Euro-Siberian region, Hyrcanian province",
+   "fa": "ناحیهٔ اروپا-سیبری، زیرناحیهٔ هیرکانی"
+  },
+  "koppen": [
+   "Cfa",
+   "Csa"
+  ],
+  "rainfall": [
+   550,
+   1800
+  ],
+  "summerHigh": [
+   28,
+   32
+  ],
+  "winterLow": [
+   0,
+   4
+  ],
+  "desc": {
+   "en": "A narrow, humid belt between the Caspian Sea and the northern slopes of the Alborz, home to the ancient Hyrcanian broadleaf forests, a UNESCO World Heritage site that survived the Ice Ages.",
+   "fa": "نواری باریک و مرطوب میان دریای خزر و دامنه‌های شمالی البرز؛ زیستگاه جنگل‌های پهن‌برگ کهن هیرکانی که از عصر یخبندان به جا مانده و در فهرست میراث جهانی یونسکو ثبت شده است."
+  },
+  "caution": {
+   "en": "Never clear native forest for planting. Many Hyrcanian trees need steady moisture and fail in the dry interior.",
+   "fa": "هرگز جنگل بومی را برای کاشت پاک نکنید. بسیاری از درختان هیرکانی به رطوبت پایدار نیاز دارند و در مناطق خشک داخلی موفق نیستند."
+  },
+  "soils": [
+   "luvisols",
+   "cambisols",
+   "fluvisols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Rasht",
+     "fa": "رشت"
+    },
+    "lat": 37.28,
+    "lon": 49.58
+   },
+   {
+    "name": {
+     "en": "Sari",
+     "fa": "ساری"
+    },
+    "lat": 36.56,
+    "lon": 53.06
+   },
+   {
+    "name": {
+     "en": "Gorgan",
+     "fa": "گرگان"
+    },
+    "lat": 36.84,
+    "lon": 54.43
+   },
+   {
+    "name": {
+     "en": "Ramsar",
+     "fa": "رامسر"
+    },
+    "lat": 36.9,
+    "lon": 50.66
+   },
+   {
+    "name": {
+     "en": "Astara",
+     "fa": "آستارا"
+    },
+    "lat": 38.43,
+    "lon": 48.87
+   },
+   {
+    "name": {
+     "en": "Amol",
+     "fa": "آمل"
+    },
+    "lat": 36.47,
+    "lon": 52.35
+   },
+   {
+    "name": {
+     "en": "Bandar Anzali",
+     "fa": "بندر انزلی"
+    },
+    "lat": 37.47,
+    "lon": 49.46
+   }
+  ]
+ },
+ {
+  "id": "zagros",
+  "color": "#6b8e3d",
+  "name": {
+   "en": "Zagros semi-arid mountains",
+   "fa": "کوهستان‌های نیمه‌خشک زاگرس"
+  },
+  "short": {
+   "en": "Zagros",
+   "fa": "زاگرس"
+  },
+  "phyto": {
+   "en": "Irano-Turanian region, Zagros province",
+   "fa": "ناحیهٔ ایرانی-تورانی، زیرناحیهٔ زاگرسی"
+  },
+  "koppen": [
+   "Csa",
+   "Dsa",
+   "BSk"
+  ],
+  "rainfall": [
+   400,
+   800
+  ],
+  "summerHigh": [
+   32,
+   38
+  ],
+  "winterLow": [
+   -6,
+   2
+  ],
+  "desc": {
+   "en": "The long mountain chain of western Iran, dominated by open oak woodlands of Persian oak with wild pistachio, almond, maple and hawthorn. Winters are wet and cold, summers long and dry.",
+   "fa": "رشته‌کوه بلند غرب ایران با جنگل‌های تُنُک بلوط ایرانی همراه با بنه، بادام وحشی، کیکم و زالزالک. زمستان‌ها مرطوب و سرد و تابستان‌ها طولانی و خشک است."
+  },
+  "caution": {
+   "en": "Oak decline from drought and pests is widespread. Favour mixed native plantings and protect existing old oaks.",
+   "fa": "زوال بلوط بر اثر خشکسالی و آفات گسترده است. کاشت آمیخته از گونه‌های بومی را ترجیح دهید و از بلوط‌های کهن موجود محافظت کنید."
+  },
+  "soils": [
+   "leptosols",
+   "calcisols",
+   "cambisols",
+   "vertisols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Khorramabad",
+     "fa": "خرم‌آباد"
+    },
+    "lat": 33.49,
+    "lon": 48.36
+   },
+   {
+    "name": {
+     "en": "Yasuj",
+     "fa": "یاسوج"
+    },
+    "lat": 30.67,
+    "lon": 51.59
+   },
+   {
+    "name": {
+     "en": "Ilam",
+     "fa": "ایلام"
+    },
+    "lat": 33.64,
+    "lon": 46.42
+   },
+   {
+    "name": {
+     "en": "Kermanshah",
+     "fa": "کرمانشاه"
+    },
+    "lat": 34.31,
+    "lon": 47.06
+   },
+   {
+    "name": {
+     "en": "Shahr-e Kord",
+     "fa": "شهرکرد"
+    },
+    "lat": 32.33,
+    "lon": 50.86
+   },
+   {
+    "name": {
+     "en": "Marivan",
+     "fa": "مریوان"
+    },
+    "lat": 35.52,
+    "lon": 46.18
+   },
+   {
+    "name": {
+     "en": "Sanandaj",
+     "fa": "سنندج"
+    },
+    "lat": 35.31,
+    "lon": 47.0
+   },
+   {
+    "name": {
+     "en": "Shiraz",
+     "fa": "شیراز"
+    },
+    "lat": 29.59,
+    "lon": 52.58
+   }
+  ]
+ },
+ {
+  "id": "highlands",
+  "color": "#5f8c7e",
+  "name": {
+   "en": "Cold highlands of the northwest and northeast",
+   "fa": "ارتفاعات سرد شمال‌غرب و شمال‌شرق"
+  },
+  "short": {
+   "en": "Cold highlands",
+   "fa": "ارتفاعات سرد"
+  },
+  "phyto": {
+   "en": "Irano-Turanian region (with Arasbaran forests)",
+   "fa": "ناحیهٔ ایرانی-تورانی (همراه با جنگل‌های ارسباران)"
+  },
+  "koppen": [
+   "Dsa",
+   "BSk",
+   "Dsb"
+  ],
+  "rainfall": [
+   250,
+   500
+  ],
+  "summerHigh": [
+   27,
+   32
+  ],
+  "winterLow": [
+   -10,
+   -3
+  ],
+  "desc": {
+   "en": "High plateaus and mountains of Azerbaijan, Kurdistan, Hamedan, the southern Alborz and northern Khorasan. Hard frosts and snowy winters favour hardy junipers, wild roses, cornelian cherry and steppe shrubs.",
+   "fa": "فلات‌ها و کوهستان‌های بلند آذربایجان، کردستان، همدان، دامنه‌های جنوبی البرز و خراسان شمالی. یخبندان‌های سخت و زمستان‌های برفی برای ارس، نسترن، زغال‌اخته و درختچه‌های استپی مناسب است."
+  },
+  "caution": {
+   "en": "Late spring frosts damage early-flowering trees. Check frost hardiness before choosing a species.",
+   "fa": "سرمای دیررس بهاره به درختان زودگل آسیب می‌زند. پیش از انتخاب، تحمل سرمای گونه را بررسی کنید."
+  },
+  "soils": [
+   "kastanozems",
+   "calcisols",
+   "cambisols",
+   "leptosols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Tabriz",
+     "fa": "تبریز"
+    },
+    "lat": 38.08,
+    "lon": 46.29
+   },
+   {
+    "name": {
+     "en": "Ardabil",
+     "fa": "اردبیل"
+    },
+    "lat": 38.25,
+    "lon": 48.29
+   },
+   {
+    "name": {
+     "en": "Urmia",
+     "fa": "ارومیه"
+    },
+    "lat": 37.55,
+    "lon": 45.07
+   },
+   {
+    "name": {
+     "en": "Zanjan",
+     "fa": "زنجان"
+    },
+    "lat": 36.67,
+    "lon": 48.48
+   },
+   {
+    "name": {
+     "en": "Hamedan",
+     "fa": "همدان"
+    },
+    "lat": 34.8,
+    "lon": 48.51
+   },
+   {
+    "name": {
+     "en": "Mashhad",
+     "fa": "مشهد"
+    },
+    "lat": 36.3,
+    "lon": 59.6
+   },
+   {
+    "name": {
+     "en": "Bojnurd",
+     "fa": "بجنورد"
+    },
+    "lat": 37.47,
+    "lon": 57.33
+   },
+   {
+    "name": {
+     "en": "Kaleybar",
+     "fa": "کلیبر"
+    },
+    "lat": 38.87,
+    "lon": 47.04
+   }
+  ]
+ },
+ {
+  "id": "central",
+  "color": "#d9a25a",
+  "name": {
+   "en": "Central plateau",
+   "fa": "فلات مرکزی"
+  },
+  "short": {
+   "en": "Central plateau",
+   "fa": "فلات مرکزی"
+  },
+  "phyto": {
+   "en": "Irano-Turanian region, central province",
+   "fa": "ناحیهٔ ایرانی-تورانی، زیرناحیهٔ مرکزی"
+  },
+  "koppen": [
+   "BSk",
+   "BWk"
+  ],
+  "rainfall": [
+   100,
+   250
+  ],
+  "summerHigh": [
+   34,
+   38
+  ],
+  "winterLow": [
+   -4,
+   1
+  ],
+  "desc": {
+   "en": "The semi-arid heart of Iran, from Tehran and Qazvin to Isfahan and Kashan. Long hot summers, cold winters and very little rain make drought-hardy natives such as wild pistachio, hackberry, almond and pomegranate the backbone of green spaces.",
+   "fa": "قلب نیمه‌خشک ایران، از تهران و قزوین تا اصفهان و کاشان. تابستان‌های طولانی و گرم، زمستان‌های سرد و بارش بسیار اندک، گونه‌های بومی مقاوم به خشکی مانند بنه، داغداغان، بادام و انار را ستون فضای سبز می‌سازد."
+  },
+  "caution": {
+   "en": "Groundwater is heavily over-drawn here. Avoid lawns and water-hungry species; group plants by water need.",
+   "fa": "برداشت آب زیرزمینی در این پهنه بسیار زیاد است. از چمن و گونه‌های پرآب پرهیز کنید و گیاهان را بر پایهٔ نیاز آبی گروه‌بندی کنید."
+  },
+  "soils": [
+   "calcisols",
+   "gypsisols",
+   "regosols",
+   "fluvisols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Tehran",
+     "fa": "تهران"
+    },
+    "lat": 35.69,
+    "lon": 51.39
+   },
+   {
+    "name": {
+     "en": "Isfahan",
+     "fa": "اصفهان"
+    },
+    "lat": 32.65,
+    "lon": 51.67
+   },
+   {
+    "name": {
+     "en": "Qom",
+     "fa": "قم"
+    },
+    "lat": 34.64,
+    "lon": 50.88
+   },
+   {
+    "name": {
+     "en": "Semnan",
+     "fa": "سمنان"
+    },
+    "lat": 35.58,
+    "lon": 53.39
+   },
+   {
+    "name": {
+     "en": "Kashan",
+     "fa": "کاشان"
+    },
+    "lat": 33.99,
+    "lon": 51.44
+   },
+   {
+    "name": {
+     "en": "Arak",
+     "fa": "اراک"
+    },
+    "lat": 34.09,
+    "lon": 49.69
+   },
+   {
+    "name": {
+     "en": "Karaj",
+     "fa": "کرج"
+    },
+    "lat": 35.84,
+    "lon": 50.94
+   },
+   {
+    "name": {
+     "en": "Qazvin",
+     "fa": "قزوین"
+    },
+    "lat": 36.27,
+    "lon": 50.0
+   }
+  ]
+ },
+ {
+  "id": "deserts",
+  "color": "#b5763c",
+  "name": {
+   "en": "Eastern and southeastern deserts",
+   "fa": "بیابان‌های شرق و جنوب‌شرق"
+  },
+  "short": {
+   "en": "Deserts",
+   "fa": "بیابان‌ها"
+  },
+  "phyto": {
+   "en": "Irano-Turanian region, desert province (with Saharo-Sindian elements in the southeast)",
+   "fa": "ناحیهٔ ایرانی-تورانی، زیرناحیهٔ بیابانی (با عناصر صحرا-سندی در جنوب‌شرق)"
+  },
+  "koppen": [
+   "BWk",
+   "BWh"
+  ],
+  "rainfall": [
+   40,
+   150
+  ],
+  "summerHigh": [
+   38,
+   44
+  ],
+  "winterLow": [
+   -3,
+   6
+  ],
+  "desc": {
+   "en": "The Dasht-e Kavir, Dasht-e Lut and the plains of Yazd, Kerman, Sistan and Baluchestan. Extreme heat, salt and wind leave room only for the toughest natives, such as saxaul, tamarisk, calligonum and the Euphrates poplar.",
+   "fa": "دشت کویر، دشت لوت و دشت‌های یزد، کرمان، سیستان و بلوچستان. گرمای شدید، شوری و باد تنها جای گونه‌های بومی بسیار مقاوم مانند تاغ، گز، اسکنبیل و پده را باقی می‌گذارد."
+  },
+  "caution": {
+   "en": "Sand drift and the 120-day winds of Sistan demand windbreaks. Establishment needs careful watering for the first two to three years.",
+   "fa": "ریگ روان و بادهای ۱۲۰ روزهٔ سیستان بادشکن لازم دارد. استقرار نهال‌ها تا دو یا سه سال نخست آبیاری دقیق می‌خواهد."
+  },
+  "soils": [
+   "gypsisols",
+   "solonchaks",
+   "arenosols",
+   "calcisols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Yazd",
+     "fa": "یزد"
+    },
+    "lat": 31.9,
+    "lon": 54.37
+   },
+   {
+    "name": {
+     "en": "Kerman",
+     "fa": "کرمان"
+    },
+    "lat": 30.28,
+    "lon": 57.08
+   },
+   {
+    "name": {
+     "en": "Zahedan",
+     "fa": "زاهدان"
+    },
+    "lat": 29.5,
+    "lon": 60.86
+   },
+   {
+    "name": {
+     "en": "Zabol",
+     "fa": "زابل"
+    },
+    "lat": 31.03,
+    "lon": 61.49
+   },
+   {
+    "name": {
+     "en": "Birjand",
+     "fa": "بیرجند"
+    },
+    "lat": 32.87,
+    "lon": 59.22
+   },
+   {
+    "name": {
+     "en": "Tabas",
+     "fa": "طبس"
+    },
+    "lat": 33.6,
+    "lon": 56.92
+   },
+   {
+    "name": {
+     "en": "Bam",
+     "fa": "بم"
+    },
+    "lat": 29.1,
+    "lon": 58.36
+   },
+   {
+    "name": {
+     "en": "Iranshahr",
+     "fa": "ایرانشهر"
+    },
+    "lat": 27.2,
+    "lon": 60.68
+   },
+   {
+    "name": {
+     "en": "Khur",
+     "fa": "خور"
+    },
+    "lat": 33.78,
+    "lon": 55.08
+   }
+  ]
+ },
+ {
+  "id": "khuzestan",
+  "color": "#c1653f",
+  "name": {
+   "en": "Khuzestan and southwestern plains",
+   "fa": "دشت‌های خوزستان و جنوب‌غرب"
+  },
+  "short": {
+   "en": "Khuzestan",
+   "fa": "خوزستان"
+  },
+  "phyto": {
+   "en": "Saharo-Sindian region, Mesopotamian province",
+   "fa": "ناحیهٔ صحرا-سندی، زیرناحیهٔ بین‌النهرینی"
+  },
+  "koppen": [
+   "BWh",
+   "BSh"
+  ],
+  "rainfall": [
+   150,
+   350
+  ],
+  "summerHigh": [
+   45,
+   48
+  ],
+  "winterLow": [
+   6,
+   10
+  ],
+  "desc": {
+   "en": "Hot lowland plains along the Karun, Karkheh and Dez rivers, among the hottest inhabited places on Earth in summer. Riverine poplar and tamarisk forests, Christ's thorn and date palm groves define the native landscape.",
+   "fa": "دشت‌های گرم و پست کنار کارون، کرخه و دز که در تابستان از داغ‌ترین مناطق مسکونی جهان‌اند. جنگل‌های کناررودی پده و گز، کنار و نخلستان‌ها چشم‌انداز بومی را می‌سازند."
+  },
+  "caution": {
+   "en": "Conocarpus, widely planted here, is non-native, very thirsty and its roots damage pipes and foundations. Prefer Christ's thorn, Euphrates poplar or tamarisk.",
+   "fa": "کنوکارپوس که در این منطقه زیاد کاشته شده غیربومی و پرآب است و ریشه‌اش به لوله‌ها و پی ساختمان آسیب می‌زند. کنار، پده یا گز را ترجیح دهید."
+  },
+  "soils": [
+   "fluvisols",
+   "solonchaks",
+   "vertisols",
+   "calcisols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Ahvaz",
+     "fa": "اهواز"
+    },
+    "lat": 31.32,
+    "lon": 48.67
+   },
+   {
+    "name": {
+     "en": "Dezful",
+     "fa": "دزفول"
+    },
+    "lat": 32.38,
+    "lon": 48.4
+   },
+   {
+    "name": {
+     "en": "Abadan",
+     "fa": "آبادان"
+    },
+    "lat": 30.34,
+    "lon": 48.3
+   },
+   {
+    "name": {
+     "en": "Susangerd",
+     "fa": "سوسنگرد"
+    },
+    "lat": 31.56,
+    "lon": 48.18
+   },
+   {
+    "name": {
+     "en": "Dehloran",
+     "fa": "دهلران"
+    },
+    "lat": 32.69,
+    "lon": 47.27
+   },
+   {
+    "name": {
+     "en": "Behbahan",
+     "fa": "بهبهان"
+    },
+    "lat": 30.6,
+    "lon": 50.24
+   },
+   {
+    "name": {
+     "en": "Shush",
+     "fa": "شوش"
+    },
+    "lat": 32.19,
+    "lon": 48.25
+   }
+  ]
+ },
+ {
+  "id": "gulf",
+  "color": "#3f7f8c",
+  "name": {
+   "en": "Persian Gulf and Oman Sea coast",
+   "fa": "کرانه‌های خلیج فارس و دریای عمان"
+  },
+  "short": {
+   "en": "Gulf coast",
+   "fa": "کرانهٔ خلیج فارس"
+  },
+  "phyto": {
+   "en": "Saharo-Sindian region, Persian Gulf–Oman (Khalijo-Omanian) province",
+   "fa": "ناحیهٔ صحرا-سندی، زیرناحیهٔ خلیج-عمانی"
+  },
+  "koppen": [
+   "BWh"
+  ],
+  "rainfall": [
+   80,
+   250
+  ],
+  "summerHigh": [
+   35,
+   40
+  ],
+  "winterLow": [
+   11,
+   18
+  ],
+  "desc": {
+   "en": "Hot, humid coasts from Bushehr to Chabahar, with frost-free winters. Mangrove forests of Hara line sheltered bays, while ghaf, Christ's thorn, umbrella acacia and the toothbrush tree grow inland.",
+   "fa": "کرانه‌های گرم و شرجی از بوشهر تا چابهار با زمستان‌های بدون یخبندان. جنگل‌های حرا در خورها و درختان کهور، کنار، آکاسیای چتری و مسواک در خشکی می‌رویند."
+  },
+  "caution": {
+   "en": "Mangroves are protected and grow only in the intertidal zone. Use salt- and humidity-tolerant species near the sea.",
+   "fa": "جنگل‌های حرا حفاظت‌شده‌اند و تنها در منطقهٔ جزر و مدی می‌رویند. نزدیک دریا گونه‌های مقاوم به شوری و رطوبت را به کار ببرید."
+  },
+  "soils": [
+   "solonchaks",
+   "arenosols",
+   "regosols",
+   "fluvisols"
+  ],
+  "cities": [
+   {
+    "name": {
+     "en": "Bushehr",
+     "fa": "بوشهر"
+    },
+    "lat": 28.97,
+    "lon": 50.84
+   },
+   {
+    "name": {
+     "en": "Bandar Abbas",
+     "fa": "بندرعباس"
+    },
+    "lat": 27.18,
+    "lon": 56.27
+   },
+   {
+    "name": {
+     "en": "Chabahar",
+     "fa": "چابهار"
+    },
+    "lat": 25.29,
+    "lon": 60.64
+   },
+   {
+    "name": {
+     "en": "Jask",
+     "fa": "جاسک"
+    },
+    "lat": 25.64,
+    "lon": 57.77
+   },
+   {
+    "name": {
+     "en": "Bandar Lengeh",
+     "fa": "بندر لنگه"
+    },
+    "lat": 26.56,
+    "lon": 54.88
+   },
+   {
+    "name": {
+     "en": "Kish",
+     "fa": "کیش"
+    },
+    "lat": 26.53,
+    "lon": 53.98
+   },
+   {
+    "name": {
+     "en": "Minab",
+     "fa": "میناب"
+    },
+    "lat": 27.15,
+    "lon": 57.08
+   }
+  ]
+ }
+]

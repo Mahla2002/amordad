@@ -1,5 +1,5 @@
 import type { Feature, Polygon } from "geojson";
-import { FALLBACK_TEHRAN_CLIMATE } from "../assessment";
+import { FALLBACK_CLIMATE } from "../assessment";
 import type { SiteAnswers, SiteAssessment } from "../types";
 
 /** Roughly a 40 m x 30 m garden in northern Tehran. */
@@ -18,15 +18,20 @@ export const garden: Feature<Polygon> = {
   },
 };
 
-export function site(answers: Partial<SiteAnswers> = {}): SiteAssessment {
+export function site(answers: Partial<SiteAnswers> = {}, extra: Partial<SiteAssessment> = {}): SiteAssessment {
   return {
     boundary: garden,
     centroid: [51.40022, 35.800135],
     areaM2: 1200,
     elevationM: 1300,
-    climate: FALLBACK_TEHRAN_CLIMATE,
-    soil: { clayPct: 25, sandPct: 40, ph: 7.9 },
-    answers: { soilDepth: "deep", salinity: "no", windExposure: "moderate", goal: "shade", ...answers },
+    climate: FALLBACK_CLIMATE.central,
+    absoluteMinC: -9,
+    absoluteMaxC: 42,
+    koppen: "BSk",
+    zone: "central",
+    soil: { clayPct: 25, sandPct: 40, ph: 7.9, wrbClass: "Calcisols", wrbProbability: 40 },
+    answers: { soilDepth: "deep", salinity: "no", windExposure: "moderate", goals: ["greenery"], ...answers },
     warnings: [],
+    ...extra,
   };
 }
