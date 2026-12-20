@@ -25,8 +25,24 @@ const en = {
       text: "Pollution removal (O₃, PM10, NO₂, SO₂, CO) uses 10.8 g per m² of canopy per year, the median of 55 US cities, with their range of 6.2–23.1 g (Nowak et al. 2006). Deciduous canopy counts for about 60% of the year. Carbon uptake uses 0.28 kg C per m² of tree cover per year (Nowak et al. 2013). These are removal estimates, not measured changes in local air quality.",
     },
     {
-      title: "Orchard yields",
-      text: "Yields are given only for five well-studied crops, using published Iranian averages: pistachio 1.76 t/ha (88 orchards), pomegranate about 14 t/ha (1.34 Mt from 96,000 ha), almond 2.2–2.3 t/ha (FAOSTAT 2018–2024), rainfed fig 0.74 t/ha (Estahban) and barberry 1.16 t/ha (Ministry of Agriculture statistics). Each tree is assigned an orchard area of one crown width squared, and a bearing curve rises from first bearing to full production.",
+      title: "Harvest ranges",
+      text: "Each fruit tree, shrub and crop has a minimum, likely and maximum yield per plant (or per m² for field crops and vegetables), from FAO, Iranian Ministry of Agriculture statistics and extension guides. The minimum stands for poor care, young or stressed plants and bad years; the maximum for well-managed plants in good years. A bearing curve rises from first bearing to full production, and yields are cut when the water supply cannot meet demand in the peak month. The factors behind the range (age, climate, irrigation, soil, care, frost, variety) are listed with each crop.",
+    },
+    {
+      title: "Water supply",
+      text: "The available water is the sum of the declared sources: well and network turns from flow (L/s) × hours × turn frequency, municipal and seasonal supplies in m³ per month, and roof rainwater as catchment × rainfall × 0.8, stored in the tank. A monthly balance compares this supply, at the efficiency of the chosen irrigation method, with plant demand. If the driest month falls short, plant numbers are scaled down until the plan fits, and the plan says which month limits it.",
+    },
+    {
+      title: "Plant numbers and layouts",
+      text: "Suggested numbers come from the space each plant needs (mature crown width, or planting distance for orchards and crops) and the water available, whichever is smaller, and every number can be changed. Six layouts (natural, grid, triangular, perimeter, clusters, avenue) are scored against the chosen priorities and land use, with open areas and paths kept clear for playgrounds, hospitals, commercial sites and gardens.",
+    },
+    {
+      title: "Planting calendar and seasons",
+      text: "Planting months are rules per plant type applied to the zone's monthly climate: bare-root deciduous trees in the dormant season, evergreens in spring or autumn, frost-tender plants after the last frost, warm-season vegetables when nights stay above 12 °C, cereals and cool crops in autumn. The 3D view uses the same climate to show leaf-out, blossom, fruit, autumn colour and bare winter branches.",
+    },
+    {
+      title: "My City",
+      text: "The city maps are a demonstration layer: known hot spots, cool parks and river corridors, pollution sources and green spaces for each city are modelled as smooth kernels on a 600 m grid. Greening priority combines heat (40%), pollution (35%) and lack of tree cover (25%). Live air quality comes from Open-Meteo (CAMS).",
     },
   ],
   limitations: [
@@ -35,6 +51,7 @@ const en = {
     "Pollution and carbon rates come from US cities; Iranian cities with higher pollution may see higher removal per m².",
     "Low and high yield bounds are our judgement around the published averages; frost-loss years are not included.",
     "Zone boundaries are gradual in nature; a site near a boundary may share traits with both zones.",
+    "The My City layers are modelled from known places, not yet from satellite or station measurements.",
   ],
 };
 
@@ -65,8 +82,24 @@ const fa: typeof en = {
       text: "جذب آلاینده‌ها (ازن، PM10، دی‌اکسید نیتروژن، دی‌اکسید گوگرد، مونوکسید کربن) با ۱۰٫۸ گرم به ازای هر مترمربع تاج در سال، میانهٔ ۵۵ شهر آمریکا، و بازهٔ ۶٫۲ تا ۲۳٫۱ گرم آن‌ها محاسبه می‌شود (نواک و همکاران 2006). تاج خزان‌کننده حدود ۶۰٪ سال به حساب می‌آید. جذب کربن ۰٫۲۸ کیلوگرم کربن به ازای هر مترمربع پوشش درختی در سال است (نواک و همکاران 2013). این‌ها برآورد جذب‌اند، نه تغییر اندازه‌گیری‌شدهٔ کیفیت هوای محلی.",
     },
     {
-      title: "عملکرد باغ",
-      text: "عملکرد تنها برای پنج محصول خوب‌مطالعه‌شده و با میانگین‌های منتشرشدهٔ ایران ارائه می‌شود: پسته ۱٫۷۶ تن در هکتار (۸۸ باغ)، انار حدود ۱۴ تن در هکتار (۱٫۳۴ میلیون تن از ۹۶ هزار هکتار)، بادام ۲٫۲ تا ۲٫۳ تن در هکتار (FAOSTAT ۲۰۱۸ تا ۲۰۲۴)، انجیر دیم ۰٫۷۴ تن در هکتار (استهبان) و زرشک ۱٫۱۶ تن در هکتار (آمارنامهٔ وزارت جهاد کشاورزی). به هر درخت مساحتی برابر مجذور پهنای تاج داده می‌شود و منحنی باردهی از نخستین باردهی تا تولید کامل بالا می‌رود.",
+      title: "بازهٔ برداشت",
+      text: "برای هر درخت میوه، درختچه و محصول، عملکرد کمینه، محتمل و بیشینه به ازای هر بوته (یا هر مترمربع برای محصولات زراعی و سبزی‌ها) از FAO، آمارنامهٔ وزارت جهاد کشاورزی و راهنماهای ترویجی آمده است. کمینه بازتاب مراقبت ضعیف، گیاه جوان یا تنش‌دیده و سال بد است و بیشینه بازتاب گیاه خوب‌مدیریت‌شده در سال خوب. منحنی باردهی از نخستین باردهی تا تولید کامل بالا می‌رود و اگر آب در ماه اوج کافی نباشد، عملکرد کاهش می‌یابد. عوامل این بازه (سن، اقلیم، آبیاری، خاک، مراقبت، سرمازدگی، رقم) کنار هر محصول آمده است.",
+    },
+    {
+      title: "منابع آب",
+      text: "آب در دسترس، مجموع منابع اعلام‌شده است: نوبت چاه و شبکه از دبی (لیتر بر ثانیه) × ساعت × دفعات نوبت، آب شهری و فصلی به مترمکعب در ماه، و آب باران بام برابر سطح آبگیر × بارش × ۰٫۸ که در مخزن ذخیره می‌شود. ترازنامهٔ ماهانه این عرضه را با بازده روش آبیاری انتخابی، با نیاز گیاهان مقایسه می‌کند. اگر خشک‌ترین ماه کم بیاورد، تعداد گیاهان تا جایی کاهش می‌یابد که طرح جا شود و ماه محدودکننده نمایش داده می‌شود.",
+    },
+    {
+      title: "تعداد گیاهان و چیدمان‌ها",
+      text: "تعداد پیشنهادی از کمترینِ فضای لازم هر گیاه (پهنای تاج بالغ، یا فاصلهٔ کاشت برای باغ و محصولات) و آب در دسترس به دست می‌آید و همهٔ تعدادها قابل تغییرند. شش چیدمان (طبیعی، شطرنجی، مثلثی، حاشیه‌ای، خوشه‌ای، خیابانی) بر پایهٔ اولویت‌ها و کاربری زمین امتیاز می‌گیرند و فضاهای باز و مسیرها برای زمین بازی، بیمارستان، مجتمع تجاری و باغچه خالی می‌مانند.",
+    },
+    {
+      title: "تقویم کاشت و فصل‌ها",
+      text: "ماه‌های کاشت با قواعدی برای هر گروه گیاهی روی اقلیم ماهانهٔ پهنه تعیین می‌شود: درختان خزان‌کنندهٔ ریشه‌لخت در دورهٔ خواب، همیشه‌سبزها در بهار یا پاییز، گیاهان حساس به سرما پس از آخرین یخبندان، سبزی‌های گرمادوست وقتی شب‌ها بالای ۱۲ درجه می‌ماند، غلات و محصولات سرمادوست در پاییز. نمای سه‌بعدی با همین اقلیم برگ‌دهی، شکوفه، میوه، رنگ پاییزی و شاخه‌های لخت زمستان را نشان می‌دهد.",
+    },
+    {
+      title: "شهر من",
+      text: "نقشه‌های شهر یک لایهٔ نمایشی‌اند: نقاط گرم شناخته‌شده، پارک‌ها و کرانه‌های خنک رود، منابع آلودگی و فضاهای سبز هر شهر به صورت هسته‌های نرم روی شبکه‌ای ۶۰۰ متری مدل شده‌اند. اولویت سبزسازی ترکیبی از گرما (۴۰٪)، آلودگی (۳۵٪) و کمبود پوشش درختی (۲۵٪) است. کیفیت هوای زنده از Open-Meteo (CAMS) می‌آید.",
     },
   ],
   limitations: [
@@ -75,6 +108,7 @@ const fa: typeof en = {
     "نرخ جذب آلاینده و کربن از شهرهای آمریکا گرفته شده است؛ در شهرهای ایران با آلودگی بیشتر، جذب به ازای هر مترمربع ممکن است بیشتر باشد.",
     "کران‌های کم و زیاد عملکرد، داوری ما پیرامون میانگین‌های منتشرشده است و سال‌های سرمازده را دربر نمی‌گیرد.",
     "مرز پهنه‌ها در طبیعت تدریجی است؛ زمینی نزدیک مرز ممکن است ویژگی‌های هر دو پهنه را داشته باشد.",
+    "لایه‌های شهر من از مکان‌های شناخته‌شده مدل شده‌اند، هنوز نه از اندازه‌گیری ماهواره یا ایستگاه.",
   ],
 };
 

@@ -4,13 +4,19 @@ import { useEffect } from "react";
 import { getLabels } from "@/i18n/labels";
 import { formatNumber, type Lang } from "@/i18n/locales";
 import { getSite } from "@/i18n/site";
-import { irrigationMethods, sources, zoneById } from "@/lib/data";
+import { getPlan } from "@/i18n/plan";
+import { FALLBACK_CLIMATE } from "@/lib/assessment";
+import { plantingMonths } from "@/lib/calendar";
+import { crops, irrigationMethods, sources, zoneById } from "@/lib/data";
 import type { Species } from "@/lib/types";
 
 export function SpeciesDetail({ species: s, lang, onClose }: { species: Species; lang: Lang; onClose: () => void }) {
   const t = getSite(lang).species;
   const L = getLabels(lang);
+  const tp = getPlan(lang);
   const n = (x: number, d = 0) => formatNumber(x, lang, d);
+  const crop = s.crop ? crops[s.crop] : undefined;
+  const fmtKg = (v: number) => (crop?.unit === "m2" && v < 0.01 ? `${n(v * 1000, 2)} g` : `${n(v, v < 1 ? 2 : 1)} kg`);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -58,6 +64,7 @@ export function SpeciesDetail({ species: s, lang, onClose }: { species: Species;
               </span>
             ))}
             <span className="rounded-full bg-forest/10 px-3 py-1 text-xs text-forest">{L.status[s.status]}</span>
+            {s.grafted && <span className="rounded-full bg-ochre/25 px-3 py-1 text-xs text-forest">{L.grafted}</span>}
           </div>
         </div>
 
@@ -72,6 +79,113 @@ export function SpeciesDetail({ species: s, lang, onClose }: { species: Species;
             <Fact label={t.growth} value={L.growthRate[s.growthRate]} />
             <Fact label={t.hardiness} value={`${n(s.minTempC)} °C`} />
           </div>
+
+          <Section title={tp.plantingTitle}>
+            <p className="mb-3 text-xs leading-relaxed text-ink/70">{tp.plantingNotes[s.planting.type]}</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-[11px]">
+                <thead>
+                  <tr>
+                    <th className="pe-2 text-start font-normal text-ink/55">{tp.byZone}</th>
+                    {L.months.map((m, i) => (
+                      <th key={m} className="px-0.5 text-center font-normal text-ink/55" title={L.monthsAlt[i] || undefined}>
+                        {m.slice(0, lang === "fa" ? 3 : 1)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {s.zones.map((z) => {
+                    const months = plantingMonths(s, FALLBACK_CLIMATE[z]);
+                    return (
+                      <tr key={z}>
+                        <td className="whitespace-nowrap py-0.5 pe-2">
+                          <span className="me-1 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: zoneById.get(z)?.color }} />
+                          {zoneById.get(z)?.short[lang]}
+                        </td>
+                        {L.months.map((m, i) => (
+                          <td key={m} className="px-0.5 py-0.5">
+                            <span
+                              className={`block h-3 rounded-sm ${months.includes(i + 1) ? "bg-forest" : "bg-forest/10"}`}
+                              title={months.includes(i + 1) ? `${tp.plantIn}: ${L.monthsLong[i]}` : undefined}
+                            />
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                  {(s.phenology.blossom.length > 0 || s.phenology.fruit.length > 0) && (
+                    <>
+                      {[
+                        [L.flowers, s.phenology.blossom, s.phenology.blossomColor],
+                        [L.fruit, s.phenology.fruit, s.phenology.fruitColor],
+                      ].map(([label, months, color]) =>
+                        (months as number[]).length ? (
+                          <tr key={label as string}>
+                            <td className="whitespace-nowrap py-0.5 pe-2 text-ink/60">{label as string}</td>
+                            {L.months.map((m, i) => (
+                              <td key={m} className="px-0.5 py-0.5">
+                                <span
+                                  className="block h-3 rounded-full ring-1 ring-ink/5"
+                                  style={{ backgroundColor: (months as number[]).includes(i + 1) ? (color as string) : "transparent" }}
+                                />
+                              </td>
+                            ))}
+                          </tr>
+                        ) : null,
+                      )}
+                    </>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </Section>
+
+          {crop && (
+            <Section title={tp.yieldTitle}>
+              <p className="text-xs text-ink/60">
+                {crop.product[lang]} · {crop.unit === "plant" ? tp.yieldPerPlant : tp.yieldPerM2}
+              </p>
+              <div className="mt-2 grid grid-cols-3 gap-2 text-center">
+                {(
+                  [
+                    [tp.yieldMin, crop.min],
+                    [tp.yieldLikely, crop.likely],
+                    [tp.yieldMax, crop.max],
+                  ] as const
+                ).map(([label, v], i) => (
+                  <div key={label} className={`rounded-xl p-2 ${i === 1 ? "bg-forest text-sand" : "bg-sand/70"}`}>
+                    <div className={`text-[11px] ${i === 1 ? "text-sand/75" : "text-ink/60"}`}>{label}</div>
+                    <div className="font-display font-bold">{fmtKg(v)}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-2 text-xs text-ink/70">
+                {crop.firstBearing > 0 && crop.unit === "plant"
+                  ? tp.firstHarvest.replace("{n}", n(crop.firstBearing)).replace("{m}", n(crop.fullBearing))
+                  : tp.seasonHarvest}{" "}
+                {crop.note[lang]}
+              </p>
+              <div className="mt-2 text-xs text-ink/60">{tp.yieldFactors}:</div>
+              <div className="mt-1 flex flex-wrap gap-1">
+                {crop.factors.map((f) => (
+                  <span key={f} className="rounded-full bg-sage/10 px-2 py-0.5 text-[11px] text-forest">
+                    {tp.factors[f]}
+                  </span>
+                ))}
+              </div>
+            </Section>
+          )}
+
+          {s.varieties.length > 0 && (
+            <Section title={L.varieties}>
+              <ul className="list-disc ps-5 text-sm leading-relaxed text-ink/80">
+                {s.varieties.map((v) => (
+                  <li key={v.en}>{v[lang]}</li>
+                ))}
+              </ul>
+            </Section>
+          )}
 
           <Section title={t.water}>
             <p>

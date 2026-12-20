@@ -1,19 +1,22 @@
 "use client";
 
-import { area } from "@turf/turf";
+import { area, centroid } from "@turf/turf";
 import type { Feature, Polygon } from "geojson";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, type Lang } from "@/i18n/locales";
 import { getMyLand } from "@/i18n/myland";
-import { assessSite } from "@/lib/assessment";
-import { buildBlueprint } from "@/lib/blueprint";
+import { assessSite, FALLBACK_CLIMATE } from "@/lib/assessment";
+import type { LayoutId } from "@/lib/blueprint";
 import { nearestZone } from "@/lib/climate";
 import { species, speciesById } from "@/lib/data";
 import { ageForHeight, instancesFrom, sizeAt } from "@/lib/forecast";
+import { buildPlan, rankLayouts, type PlanItem } from "@/lib/plan";
 import { boundaryFromPoints, loadPlans, parseCoordinates, type SavedPlan } from "@/lib/plans";
 import { choosePalette, rankSpecies } from "@/lib/recommend";
 import type { ExistingPlant, Goal, SiteAnswers } from "@/lib/types";
+import { getPlan } from "@/i18n/plan";
+import { LandUseStep, WaterStep } from "./FormSteps";
 import type { MapCircle, MapMode } from "./MapView";
 import { Results, type Result } from "./Results";
 
@@ -30,10 +33,11 @@ const OPTIONS = {
   windExposure: ["sheltered", "moderate", "exposed"],
 } as const;
 
-const woody = [...species].filter((s) => s.form !== "groundcover" && s.plannerEligible);
+const woody = [...species].filter((s) => (s.form === "tree" || s.form === "shrub") && s.plannerEligible);
 
 export default function MyLand({ lang }: { lang: Lang }) {
   const t = getMyLand(lang);
+  const tp = getPlan(lang);
   const n = useCallback((x: number, d = 0) => formatNumber(x, lang, d), [lang]);
 
   const [tab, setTab] = useState<"draw" | "coords">("draw");
@@ -48,7 +52,12 @@ export default function MyLand({ lang }: { lang: Lang }) {
     salinity: "no",
     windExposure: "moderate",
     goals: ["greenery", "water"],
+    water: { sources: [], rainOnly: false },
+    landUse: "residential",
+    priorities: ["shade", "irrigation"],
   });
+  const [items, setItems] = useState<PlanItem[]>([]);
+  const [layout, setLayout] = useState<LayoutId>("natural");
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [flyTo, setFlyTo] = useState<[number, number] | null>(null);
@@ -58,8 +67,19 @@ export default function MyLand({ lang }: { lang: Lang }) {
   const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // localStorage is only available after hydration.
-    const id = requestAnimationFrame(() => setPlans(loadPlans()));
+    // localStorage and the query string are only available after hydration.
+    const id = requestAnimationFrame(() => {
+      setPlans(loadPlans());
+      const q = new URLSearchParams(window.location.search);
+      const lat = Number(q.get("lat"));
+      const lon = Number(q.get("lon"));
+      if (q.get("lat") && Number.isFinite(lat) && Number.isFinite(lon)) {
+        setTab("coords");
+        setCoordText(`${lat.toFixed(5)}, ${lon.toFixed(5)}`);
+        setSide(Number(q.get("side")) || 60);
+        setFlyTo([lon, lat]);
+      }
+    });
     return () => cancelAnimationFrame(id);
   }, []);
 
@@ -97,12 +117,9 @@ export default function MyLand({ lang }: { lang: Lang }) {
       const site = await assessSite(boundary, answers);
       const ranked = rankSpecies(species, site);
       const palette = choosePalette(ranked, answers.goals);
-      const obstacles = existing.map((e) => {
-        const s = speciesById.get(e.speciesId)!;
-        return { position: e.position, radiusM: sizeAt(s, ageForHeight(s, e.heightM)).canopyM / 2 };
-      });
-      const blueprint = buildBlueprint(site, palette.map((p) => p.species), obstacles);
-      setResult({ site, ranked, palette, blueprint });
+      setItems(palette.map((p) => ({ speciesId: p.species.id, count: null })));
+      setLayout(rankLayouts(answers.landUse, answers.priorities)[0].id);
+      setResult({ site, ranked, palette });
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } finally {
       setBusy(false);
@@ -116,19 +133,36 @@ export default function MyLand({ lang }: { lang: Lang }) {
     setAnswers(p.answers);
     setExisting(p.existing);
     if (p.result) {
-      const ranked = rankSpecies(species, p.result.site);
+      const site = { ...p.result.site, answers: { ...p.answers, ...p.result.site.answers } };
+      const ranked = rankSpecies(species, site);
       const palette = p.result.paletteIds.map((id) => ranked.find((r) => r.species.id === id)!).filter(Boolean);
-      setResult({ site: p.result.site, ranked, palette, blueprint: p.result.blueprint });
+      setItems(p.result.items ?? palette.map((x) => ({ speciesId: x.species.id, count: null })));
+      setLayout((p.result.layout as LayoutId) ?? p.result.blueprint.layout ?? "natural");
+      setResult({ site, ranked, palette });
     } else setResult(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const obstacles = useMemo(
+    () =>
+      existing.map((e) => {
+        const s = speciesById.get(e.speciesId)!;
+        return { position: e.position, radiusM: sizeAt(s, ageForHeight(s, e.heightM)).canopyM / 2 };
+      }),
+    [existing],
+  );
+  const plan = useMemo(() => {
+    if (!result) return null;
+    const list = items.map((i) => speciesById.get(i.speciesId)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+    return { ...buildPlan(result.site, list, items, layout, obstacles), species: list };
+  }, [result, items, layout, obstacles]);
+
   const colorFor = useCallback(
     (id: string) => {
-      const i = result?.palette.findIndex((p) => p.species.id === id) ?? -1;
+      const i = items.findIndex((p) => p.speciesId === id);
       return PALETTE_COLORS[(i >= 0 ? i : 0) % PALETTE_COLORS.length];
     },
-    [result],
+    [items],
   );
 
   const circles = useMemo<MapCircle[]>(() => {
@@ -136,21 +170,27 @@ export default function MyLand({ lang }: { lang: Lang }) {
       const s = speciesById.get(e.speciesId)!;
       return { id: e.id, position: e.position, radiusM: sizeAt(s, ageForHeight(s, e.heightM)).canopyM / 2, color: "#c1653f", existing: true };
     });
-    const planned = (result?.blueprint.placements ?? []).map((p) => ({
+    const planned = (plan?.blueprint.placements ?? []).map((p) => ({
       id: p.id,
       position: p.position,
       radiusM: p.canopyRadiusM,
       color: colorFor(p.speciesId),
     }));
     return [...planned, ...ex];
-  }, [existing, result, colorFor]);
+  }, [existing, plan, colorFor]);
 
   const instances = useMemo(
-    () => (result ? instancesFrom(result.blueprint.placements, existing, speciesById) : []),
-    [result, existing],
+    () => (plan ? instancesFrom(plan.blueprint.placements, existing, speciesById) : []),
+    [plan, existing],
   );
 
   const areaM2 = boundary ? Math.round(area(boundary)) : 0;
+  const previewClimate = useMemo(() => {
+    if (result) return result.site.climate;
+    if (!boundary) return FALLBACK_CLIMATE.central;
+    const [lon, lat] = centroid(boundary).geometry.coordinates;
+    return FALLBACK_CLIMATE[nearestZone(lat, lon).zone];
+  }, [boundary, result]);
   const toggleGoal = (g: Goal) =>
     setAnswers((a) => ({ ...a, goals: a.goals.includes(g) ? a.goals.filter((x) => x !== g) : [...a.goals, g] }));
 
@@ -311,7 +351,15 @@ export default function MyLand({ lang }: { lang: Lang }) {
             ))}
           </Step>
 
-          <Step title={t.step4}>
+          <Step title={tp.stepWater}>
+            <WaterStep lang={lang} answers={answers} setAnswers={setAnswers} climate={previewClimate} />
+          </Step>
+
+          <Step title={tp.stepUse}>
+            <LandUseStep lang={lang} answers={answers} setAnswers={setAnswers} />
+          </Step>
+
+          <Step title={tp.stepGoals}>
             <p className="text-sm text-ink/70">{t.goalsHelp}</p>
             <div className="grid grid-cols-2 gap-2">
               {GOALS.map((g) => {
@@ -346,19 +394,32 @@ export default function MyLand({ lang }: { lang: Lang }) {
         </div>
 
         <div className="h-[60vh] overflow-hidden rounded-2xl shadow-sm ring-1 ring-forest/10 lg:sticky lg:top-20 lg:h-[calc(100vh-7rem)]">
-          <MapView mode={mode} boundary={boundary} onBoundary={onBoundary} onMapClick={onMapClick} circles={circles} flyTo={flyTo} />
+          <MapView
+            mode={mode}
+            boundary={boundary}
+            onBoundary={onBoundary}
+            onMapClick={onMapClick}
+            circles={circles}
+            flyTo={flyTo}
+            features={plan?.blueprint.features ?? null}
+          />
         </div>
       </section>
 
       <div ref={resultsRef} className="scroll-mt-20">
-        {result && boundary && (
+        {result && boundary && plan && (
           <Results
             lang={lang}
             result={result}
+            plan={plan}
+            items={items}
+            setItems={setItems}
+            layout={layout}
+            setLayout={setLayout}
             instances={instances}
             colorFor={colorFor}
             boundary={boundary}
-            plan={{
+            saved={{
               id: planId,
               name: planName,
               setName: setPlanName,

@@ -25,8 +25,8 @@ function curve(ageYears: number, k: number) {
 
 /** Height and canopy diameter of a plant at a given age. Groundcovers reach full size in about three years. */
 export function sizeAt(s: Species, ageYears: number, scenario: Scenario = "likely") {
-  if (s.form === "groundcover") {
-    const f = Math.min(1, ageYears / 3);
+  if (s.form === "groundcover" || s.form === "crop") {
+    const f = Math.min(1, ageYears / (s.annual ? 0.5 : 3));
     return { heightM: s.matureHeightM * f, canopyM: s.canopyDiameterM * f };
   }
   const k = GROWTH_K[s.growthRate] * K_FACTOR[scenario];
@@ -94,7 +94,8 @@ export interface YearForecast {
   meanTreeHeightM: Range;
   pollutionKgPerYear: Range;
   carbonKgCO2PerYear: Range;
-  yields: { crop: CropId; plants: number; tonnes: Range }[];
+  /** Harvest in kg per year (per season for annual crops). */
+  yields: { crop: CropId; plants: number; kg: Range }[];
 }
 
 const r1 = (x: number) => Math.round(x * 10) / 10;
@@ -104,6 +105,7 @@ export function forecastYear(
   groundcover: { species: Species; count: number }[],
   areaM2: number,
   year: number,
+  waterShare = 1,
 ): YearForecast {
   const ranges = {
     canopyCoverPct: {} as Range,
@@ -130,6 +132,8 @@ export function forecastYear(
       }
     }
     for (const g of groundcover) {
+      // Annual crops stand only part of the year and are harvested, so they do not count as green cover.
+      if (g.species.form === "crop") continue;
       const { canopyM } = sizeAt(g.species, NURSERY_AGE + year - 1, sc);
       canopy += g.count * Math.PI * (canopyM / 2) ** 2;
     }
@@ -142,39 +146,51 @@ export function forecastYear(
     ranges.pollutionKgPerYear[sc] = r1((leafArea * pollutionRate) / 1000);
     ranges.carbonKgCO2PerYear[sc] = Math.round(woodyCanopy * CARBON_KG_PER_M2[sc] * (44 / 12));
   }
-  return { year, ...ranges, yields: yieldsAt(plants, year) };
+  return { year, ...ranges, yields: yieldsAt(plants, year, groundcover, waterShare) };
 }
 
 /**
- * Orchard yield: national average yield per hectare (with a low–high range) times the orchard area the plants
- * would occupy (one canopy diameter squared each), scaled by a bearing curve that starts at first bearing
- * and reaches full production at full-bearing age.
+ * Harvest ranges. Woody plants: kg per plant at full bearing (min / likely / max) scaled by a bearing curve that starts
+ * at first bearing and reaches full production at full-bearing age. Annual crops: kg per m² of bed per season, from the
+ * first year. When irrigation water covers only part of the demand, every bound is scaled by that share.
  */
-export function yieldsAt(plants: PlantInstance[], year: number) {
+export function yieldsAt(plants: PlantInstance[], year: number, beds: { species: Species; count: number }[] = [], waterShare = 1) {
   const out: YearForecast["yields"] = [];
   const byCrop = new Map<CropId, PlantInstance[]>();
   for (const p of plants) {
     if (!p.species.crop) continue;
     byCrop.set(p.species.crop, [...(byCrop.get(p.species.crop) ?? []), p]);
   }
+  const w = Math.max(0, Math.min(1, waterShare));
+  const bearingAt = (age: number, first: number, full: number) =>
+    full <= 0 ? 1 : age < first ? 0 : Math.min(1, 0.1 + (0.9 * (age - first)) / Math.max(1, full - first));
   for (const [crop, list] of byCrop) {
     const c = crops[crop];
-    const tonnes = { low: 0, likely: 0, high: 0 } as Range;
+    if (!c) continue;
+    const kg = { low: 0, likely: 0, high: 0 } as Range;
     for (const p of list) {
-      const age = p.startAge + year;
-      const bearing =
-        age < c.firstBearing ? 0 : Math.min(1, 0.1 + (0.9 * (age - c.firstBearing)) / (c.fullBearing - c.firstBearing));
-      const ha = p.species.canopyDiameterM ** 2 / 10000;
-      for (const sc of SCENARIOS) tonnes[sc] += c[sc] * ha * bearing;
+      const b = bearingAt(p.startAge + year, c.firstBearing, c.fullBearing) * w;
+      kg.low += c.min * b;
+      kg.likely += c.likely * b;
+      kg.high += c.max * b;
     }
-    out.push({
-      crop,
-      plants: list.length,
-      tonnes: { low: r1(tonnes.low * 1000) / 1000, likely: r1(tonnes.likely * 1000) / 1000, high: r1(tonnes.high * 1000) / 1000 },
-    });
+    out.push({ crop, plants: list.length, kg: roundRange(kg) });
+  }
+  for (const g of beds) {
+    const c = g.species.crop ? crops[g.species.crop] : undefined;
+    if (!c || !g.count) continue;
+    const m2 = c.unit === "m2" ? g.count * g.species.spacingM ** 2 : 0;
+    const b = bearingAt(year + 1, c.firstBearing, c.fullBearing) * w;
+    const per = c.unit === "m2" ? m2 : g.count;
+    out.push({ crop: g.species.crop!, plants: g.count, kg: roundRange({ low: c.min * per * b, likely: c.likely * per * b, high: c.max * per * b }) });
   }
   return out;
 }
+
+const roundRange = (r: Range): Range => {
+  const f = (x: number) => (x >= 10 ? Math.round(x) : x >= 0.1 ? Math.round(x * 10) / 10 : Math.round(x * 10000) / 10000);
+  return { low: f(r.low), likely: f(r.likely), high: f(r.high) };
+};
 
 export const MILESTONES = [0, 5, 10, 15, 20, 30, 40, 50];
 

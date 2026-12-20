@@ -31,6 +31,16 @@ export default async function PlantsPage({ params }: PageProps<"/[lang]/plants">
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-14">
+        <Link
+          href={`/${lang}/plants/all`}
+          className="mb-6 flex items-center justify-between gap-4 rounded-2xl bg-forest p-6 text-sand shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+        >
+          <span>
+            <span className="font-display block text-xl font-semibold">{t.allTitle}</span>
+            <span className="mt-1 block text-sm text-sand/80">{t.allCard}</span>
+          </span>
+          <span className="text-2xl text-ochre rtl:rotate-180">→</span>
+        </Link>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {zones.map((z) => (
             <Link

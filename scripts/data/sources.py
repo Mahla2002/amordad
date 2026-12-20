@@ -24,3 +24,6 @@ SOURCES = {
  "pomegranate2025": "Iranian Ministry of Agriculture Jihad, reported in FreshPlaza (3 Jan 2025): pomegranate orchards ≈96,000 ha producing ≈1.34 Mt.",
  "naturalearth": "Natural Earth (2024). Admin 0 – Countries, 1:50m. Public domain.",
 }
+SOURCES.update({
+ "cropestimates": "Amordad (2026). Compiled yield ranges for mature plants under Iranian conditions, from FAO Ecocrop, FAOSTAT national yields for Iran and Iranian horticultural extension guides. Estimates to be refined with growers; not measurements.",
+})

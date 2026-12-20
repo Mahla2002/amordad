@@ -1,7 +1,7 @@
 "use client";
 
 import "maplibre-gl/dist/maplibre-gl.css";
-import { bbox, circle } from "@turf/turf";
+import { bbox, buffer, circle, lineString } from "@turf/turf";
 import type { Feature, FeatureCollection, Polygon } from "geojson";
 import {
   Map as MapLibreMap,
@@ -15,7 +15,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { TerraDraw, TerraDrawPolygonMode, TerraDrawRenderMode } from "terra-draw";
 import { TerraDrawMapLibreGLAdapter } from "terra-draw-maplibre-gl-adapter";
 
-setWorkerUrl("/maplibre-gl-worker.mjs");
+setWorkerUrl(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/maplibre-gl-worker.mjs`);
 
 const IRAN_CENTER: [number, number] = [53.7, 32.4];
 
@@ -53,9 +53,11 @@ export interface MapViewProps {
   circles: MapCircle[];
   /** Changes to this value move the map to the given point. */
   flyTo: [number, number] | null;
+  /** Paths and open areas the layout keeps clear. */
+  features?: { paths: { line: [number, number][]; widthM: number }[]; open: [number, number][][] } | null;
 }
 
-export default function MapView({ mode, boundary, onBoundary, onMapClick, circles, flyTo }: MapViewProps) {
+export default function MapView({ mode, boundary, onBoundary, onMapClick, circles, flyTo, features }: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const drawRef = useRef<TerraDraw | null>(null);
@@ -81,6 +83,23 @@ export default function MapView({ mode, boundary, onBoundary, onMapClick, circle
         type: "line",
         source: "boundary",
         paint: { "line-color": "#1e4a2f", "line-width": 2.5, "line-dasharray": [2, 1] },
+      });
+      map.addSource("layout", { type: "geojson", data: EMPTY });
+      map.addLayer({
+        id: "layout-fill",
+        type: "fill",
+        source: "layout",
+        paint: {
+          "fill-color": ["case", ["==", ["get", "kind"], "path"], "#b9a37e", "#f3ecdf"],
+          "fill-opacity": ["case", ["==", ["get", "kind"], "path"], 0.85, 0.55],
+        },
+      });
+      map.addLayer({
+        id: "layout-line",
+        type: "line",
+        source: "layout",
+        filter: ["==", ["get", "kind"], "open"],
+        paint: { "line-color": "#5f8c7e", "line-width": 1.5, "line-dasharray": [1, 1.5] },
       });
       map.addSource("plants", { type: "geojson", data: EMPTY });
       map.addLayer({
@@ -186,6 +205,19 @@ export default function MapView({ mode, boundary, onBoundary, onMapClick, circle
       (map.getSource("plants") as GeoJSONSource).setData(data);
     });
   }, [circles]);
+
+  useEffect(() => {
+    whenReady((map) => {
+      const list: Feature[] = [];
+      for (const poly of features?.open ?? [])
+        list.push({ type: "Feature", properties: { kind: "open" }, geometry: { type: "Polygon", coordinates: [poly] } });
+      for (const p of features?.paths ?? []) {
+        const b = buffer(lineString(p.line), p.widthM / 2 / 1000, { units: "kilometers" });
+        if (b) list.push({ ...b, properties: { kind: "path" } });
+      }
+      (map.getSource("layout") as GeoJSONSource).setData({ type: "FeatureCollection", features: list });
+    });
+  }, [features]);
 
   useEffect(() => {
     if (flyTo) mapRef.current?.flyTo({ center: flyTo, zoom: 17 });
