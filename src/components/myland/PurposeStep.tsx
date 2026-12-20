@@ -4,7 +4,7 @@ import { formatNumber, type Lang } from "@/i18n/locales";
 import { getPlan } from "@/i18n/plan";
 import { getStudio } from "@/i18n/studio";
 import { PRIORITIES } from "@/lib/plan";
-import { getPurpose, matchPurpose, PURPOSE_GROUPS, PURPOSES } from "@/lib/purposes";
+import { getPurpose, matchPurpose, PURPOSES } from "@/lib/purposes";
 import type { Priority } from "@/lib/types";
 import { StepTag } from "./AnalysisReport";
 
@@ -35,28 +35,27 @@ export function PurposeStep({ lang, purposeId, setPurposeId, custom, setCustom, 
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
           <div className="flex flex-col gap-5">
-            {PURPOSE_GROUPS.map((g) => (
-              <div key={g}>
-                <h3 className="mb-2 text-sm font-semibold text-forest">{t.groups[g]}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {PURPOSES.filter((p) => p.group === g).map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => {
-                        setPurposeId(p.id);
-                        setCustom("");
-                      }}
-                      aria-pressed={purposeId === p.id}
-                      className={`rounded-full px-3.5 py-1.5 text-sm transition ${
-                        purposeId === p.id ? "bg-forest text-sand shadow-sm" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
-                      }`}
-                    >
-                      {p.name[lang]}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {PURPOSES.map((p) => {
+                const on = purposeId === p.id;
+                return (
+                  <button
+                    key={p.id}
+                    onClick={() => {
+                      setPurposeId(p.id);
+                      setCustom("");
+                    }}
+                    aria-pressed={on}
+                    className={`flex flex-col gap-1.5 rounded-2xl p-4 text-start transition ${
+                      on ? "bg-forest text-sand shadow-md" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
+                    }`}
+                  >
+                    <span className="font-display text-lg font-semibold">{p.name[lang]}</span>
+                    <span className={`text-xs leading-relaxed ${on ? "text-sand/85" : "text-ink/65"}`}>{p.strategy[lang]}</span>
+                  </button>
+                );
+              })}
+            </div>
             <label className="flex flex-col gap-1.5">
               <span className="text-sm font-semibold text-forest">{t.custom}</span>
               <input

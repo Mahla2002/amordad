@@ -333,6 +333,39 @@ export const CONCEPT_SPECS: Record<ConceptId, ConceptSpec> = {
   biodiversity: { cover: 0.5, roles: { canopy: 2, accent: 2, screen: 1.5, fruit: 1.5, shrub: 3, ground: 2 }, beds: 0.1, packing: 0.8 },
 };
 
+/** Splits a polyline into the runs that lie inside a ring (sampled every 0.5 m, straight stretches merged). */
+function clipLine(line: XY[], ring: XY[]): XY[][] {
+  const runs: XY[][] = [];
+  let cur: XY[] = [];
+  const flush = () => {
+    if (cur.length > 1) runs.push(simplify(cur));
+    cur = [];
+  };
+  for (let i = 0; i < line.length - 1; i++) {
+    const [a, b] = [line[i], line[i + 1]];
+    const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.5));
+    for (let k = i === 0 ? 0 : 1; k <= n; k++) {
+      const p: XY = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n];
+      if (pointInRing(p, ring)) cur.push(p);
+      else flush();
+    }
+  }
+  flush();
+  return runs;
+}
+
+/** Drops points that lie on a straight line between their neighbours. */
+function simplify(pts: XY[]): XY[] {
+  const out: XY[] = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [a, b, c] = [out[out.length - 1], pts[i], pts[i + 1]];
+    const cross = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]);
+    if (Math.abs(cross) > 1e-3) out.push(b);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
 // ---------------------------------------------------------------------------------------------------------------
 // Framework: open space, paths, seats
 
@@ -353,11 +386,13 @@ function framework(ring: XY[], f: Frame, idx: number, concept: ConceptId, purpos
   const c = f.toWorld([ca, cb]);
   const area = ringArea(ring);
   const fw: Framework = { open: [], paths: [], beds: [], elements: [] };
-  const w = Math.max(1.2, prof.pathWidthM || 1.5);
+  // Paths and open space shrink on small plots so they leave room to plant (full size from about 2,000 m²).
+  const scale = Math.min(1, Math.max(0.45, Math.sqrt(area) / 45));
+  const w = Math.max(1, (prof.pathWidthM || 1.5) * scale);
   const small = area < 150;
 
   // Open space: the purpose's share, shaped by the concept. Productive concepts keep only what the purpose insists on.
-  let openShare = prof.open;
+  let openShare = prof.open * (0.6 + 0.4 * scale);
   if (concept === "mixedOrchard" || concept === "productive") openShare = prof.openKind === "play" || prof.openKind === "sport" ? prof.open : 0;
   if (concept === "shade") openShare *= 0.8;
   if (!isMain && (prof.openKind === "play" || prof.openKind === "sport")) openShare *= 0.4;
@@ -391,14 +426,16 @@ function framework(ring: XY[], f: Frame, idx: number, concept: ConceptId, purpos
                   : concept === "productive"
                     ? "beds"
                     : prof.paths;
-  const pw = concept === "biodiversity" ? Math.min(w, 1.5) : concept === "mixedOrchard" ? Math.max(3, w) : w;
+  const pw = concept === "biodiversity" ? Math.min(w, 1.5) : concept === "mixedOrchard" ? Math.max(3 * scale, w) : w;
   const add = (line: XY[], width = pw) => fw.paths.push({ line, widthM: width });
   if (!small && style !== "none") {
     if (style === "cross") {
       add([f.toWorld([minA - 1, cb]), f.toWorld([maxA + 1, cb])]);
       add([f.toWorld([ca, minB - 1]), f.toWorld([ca, maxB + 1])]);
     } else if (style === "loop") {
-      add(chaikin(scaleRing(ring, c, 0.68), 3));
+      // On small plots the loop hugs the lawn, leaving a wider planting band along the boundary.
+      const inner = fw.open.length ? Math.sqrt(openShare) + 0.08 : 0.4;
+      add(chaikin(scaleRing(ring, c, Math.max(inner, 0.68 - (1 - scale) * 0.3)), 3));
     } else if (style === "meander") {
       const n = 24;
       const amp = W * 0.18;
@@ -417,14 +454,15 @@ function framework(ring: XY[], f: Frame, idx: number, concept: ConceptId, purpos
       add([f.toWorld([minA - 1, cb]), f.toWorld([maxA + 1, cb])]);
       add(ellipseLocal(f, ca, cb, L * 0.3, W * 0.3, 32));
     } else if (style === "lane") {
-      add([f.toWorld([minA - 1, cb]), f.toWorld([maxA + 1, cb])], Math.max(3, w));
+      // A service lane only where machines need one; a small orchard is worked on foot between the rows.
+      if (area >= 1500) add([f.toWorld([minA - 1, cb]), f.toWorld([maxA + 1, cb])], Math.max(3, w));
     } else if (style === "beds") {
       // Bed blocks with 1 m paths between them in the sunny (south) part; trees go north.
-      const pathW = 1;
-      const bedW = 1.2;
+      const pathW = purpose.beds?.pathM ?? 1;
+      const bedW = purpose.beds?.widthM ?? 1.2;
       const southFirst = f.v[1] >= 0 ? 1 : -1;
       const b0 = southFirst > 0 ? minB + 1 : maxB - 1;
-      const depth = W * Math.min(0.6, CONCEPT_SPECS.productive.beds * 1.7);
+      const depth = W * (purpose.beds?.share ?? Math.min(0.6, CONCEPT_SPECS.productive.beds * 1.7));
       const rows = Math.max(1, Math.floor(depth / (bedW + pathW)));
       for (let r = 0; r < rows; r++) {
         const s = b0 + southFirst * r * (bedW + pathW);
@@ -439,6 +477,8 @@ function framework(ring: XY[], f: Frame, idx: number, concept: ConceptId, purpos
       add([f.toWorld([minA - 1, cb]), f.toWorld([maxA + 1, cb])]);
     }
   }
+  // Keep only the parts of each path inside the plot, so paths stop at the boundary in the plan and in 3D.
+  fw.paths = fw.paths.flatMap((p) => clipLine(p.line, ring).map((line) => ({ line, widthM: p.widthM })));
   for (const p of fw.paths) fw.elements.push({ kind: "path", section: idx, line: p.line, widthM: p.widthM });
 
   // Focal point for decorative and geometric gardens.
@@ -925,7 +965,19 @@ export function generateDesign(input: DesignInput): Design {
       explicit.set(m.s.id, accepting.length === 1 ? remaining : Math.round((remaining * areaS) / sumA));
     }
     const wants = sectionWants(plantable, spec, mix, explicit, purpose.profile.cover);
+    const before = plants.length;
     placeSection(ctx, spec, wants, plants);
+    // Small plots leave the concept's pattern little room (a park loop on 400 m² can crowd out every tree): any
+    // plants still missing go to the free space that is left, so the layout always carries its planting.
+    if (ctx.concept !== "productive" && ctx.concept !== "mixedOrchard") {
+      const placed = new Map<string, number>();
+      for (const p of plants.slice(before)) placed.set(p.speciesId, (placed.get(p.speciesId) ?? 0) + 1);
+      const rest = wants.map((w) => ({ ...w, n: Math.max(0, w.n - (placed.get(w.s.id) ?? 0)) })).filter((w) => w.n > 0);
+      if (rest.length) {
+        const minR = Math.max(0.4, Math.min(...rest.map((w) => w.s.canopyDiameterM / 2), 3));
+        fill(ctx, poisson(ctx, Math.max(1, minR * 1.3)), rest, spec.packing, plants);
+      }
+    }
 
     // Beds: crops go to productive sections (or the first section if none); groundcovers anywhere.
     const beds = bedMix
@@ -971,11 +1023,26 @@ export function generateDesign(input: DesignInput): Design {
       // Binary search on the share of automatic plants kept.
       let lo = 0;
       let hi = 1;
+      // Orchard rows are thinned by planting fewer whole rows (the first rows are kept, the rest stays open for
+      // later); other layouts keep an even share of plants everywhere.
+      const rowConcept = (p: DesignPlant) => {
+        const c = input.concepts[p.section] ?? input.concepts[0];
+        return c === "mixedOrchard" || c === "productive";
+      };
       const keep = (share: number) => {
         const step = share > 0 ? 1 / share : Infinity;
         const kept = new Set<string>();
         let acc = 0;
+        const rowTotal = new Map<number, number>();
+        for (const p of autos) if (rowConcept(p)) rowTotal.set(p.section, (rowTotal.get(p.section) ?? 0) + 1);
+        const rowSeen = new Map<number, number>();
         for (const p of autos) {
+          if (rowConcept(p)) {
+            const seen = (rowSeen.get(p.section) ?? 0) + 1;
+            rowSeen.set(p.section, seen);
+            if (seen <= Math.round(share * rowTotal.get(p.section)!)) kept.add(p.id);
+            continue;
+          }
           acc += 1;
           if (acc >= step) {
             acc -= step;
@@ -1057,19 +1124,19 @@ export function startingMix(suitable: Species[], purpose: Purpose, max = 7): Mix
   const ranked = [...ok].sort((a, b) => purposeFit(b, purpose) - purposeFit(a, purpose));
   const out: Species[] = [];
   const roleCount = new Map<Role, number>();
-  const caps: Partial<Record<Role, number>> = { canopy: 2, accent: 2, screen: 1, fruit: purpose.profile.prefer.fruit ? 4 : 1, shrub: 2, ground: 1 };
+  const caps: Partial<Record<Role, number>> = purpose.caps;
   for (const s of ranked) {
     const r = roleOf(s);
-    if ((roleCount.get(r) ?? 0) >= (caps[r] ?? 1)) continue;
+    if ((roleCount.get(r) ?? 0) >= (caps[r as keyof typeof caps] ?? 0)) continue;
     roleCount.set(r, (roleCount.get(r) ?? 0) + 1);
     out.push(s);
     if (out.length >= max) break;
   }
   // Productive purposes start with vegetables or field crops.
-  if (purpose.group === "productive") {
-    const crops = suitable.filter((s) => s.form === "crop").slice(0, purpose.id === "field" ? 2 : 3);
-    out.push(...crops);
-  }
+  // A purpose with nothing suitable in its roles (say, an orchard where no fruit tree fits the climate) still starts
+  // with the best plants that do fit.
+  if (!out.length) out.push(...ranked.filter((s) => s.form === "tree").slice(0, 3));
+  if (purpose.crops) out.push(...suitable.filter((s) => s.form === "crop").slice(0, purpose.crops));
   return out.map((s) => ({ speciesId: s.id, count: null }));
 }
 

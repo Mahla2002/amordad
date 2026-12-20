@@ -234,6 +234,9 @@ export default function PlanView(props: Props) {
         role="img"
       >
         <defs>
+          <clipPath id="plot-clip">
+            <path d={polyD(ring)} />
+          </clipPath>
           <pattern id="lawn" width="1.2" height="1.2" patternUnits="userSpaceOnUse">
             <rect width="1.2" height="1.2" fill={GROUND.lawn} />
             <circle cx="0.3" cy="0.4" r="0.07" fill="#a6c27c" />
@@ -292,9 +295,12 @@ export default function PlanView(props: Props) {
             ))}
 
           {/* Ground elements */}
-          {design.elements.map((e, i) => (
-            <Ground key={i} e={e} stroke={stroke} species={species} month={month} />
-          ))}
+          {/* Clipped to the plot so paths that run to the boundary stop at it. */}
+          <g clipPath="url(#plot-clip)">
+            {design.elements.map((e, i) => (
+              <Ground key={i} e={e} stroke={stroke} species={species} month={month} />
+            ))}
+          </g>
 
           {/* Shadows to the north (sun from the south). */}
           <g fill="rgba(42,52,32,0.2)">
