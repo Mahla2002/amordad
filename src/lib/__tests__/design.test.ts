@@ -4,7 +4,7 @@ import { pointInRing } from "../blueprint";
 import { species, speciesById } from "../data";
 import { CONCEPTS } from "../purposes";
 import { generateDesign, splitRing, startingMix, ringArea, type Split } from "../design";
-import { getPurpose, matchPurpose } from "../purposes";
+import { getPurpose, matchPurpose, rankConcepts } from "../purposes";
 import { plotRing } from "../analysis";
 import { site } from "./fixtures";
 import type { SiteAssessment } from "../types";
@@ -38,8 +38,22 @@ describe("analyseLand", () => {
 
 describe("purposes", () => {
   it("matches free text to a purpose", () => {
-    expect(matchPurpose("a garden around the hospital").id).toBe("hospital");
-    expect(matchPurpose("زمین بازی کودکان").id).toBe("playground");
+    expect(matchPurpose("our backyard behind the house").id).toBe("residential");
+    expect(matchPurpose("حیاط خانه").id).toBe("residential");
+    expect(matchPurpose("pistachio and pomegranate orchard").id).toBe("orchard");
+    expect(matchPurpose("مزرعه گندم و سبزی").id).toBe("agricultural");
+    expect(matchPurpose("a public park").id).toBe("park");
+  });
+
+  it("offers only layouts that belong to the chosen purpose", () => {
+    const home = rankConcepts(getPurpose("residential"), ["shade", "paths", "recreation"]);
+    expect(home[0].id).toBe("natural");
+    expect(home[0].recommended).toBe(true);
+    expect(home.map((r) => r.id)).not.toContain("walking");
+    expect(home.map((r) => r.id)).not.toContain("shade");
+    expect(rankConcepts(getPurpose("orchard"), ["aesthetics"])[0].id).toBe("mixedOrchard");
+    expect(rankConcepts(getPurpose("park"))[0].id).toBe("walking");
+    expect(rankConcepts(getPurpose("agricultural"))[0].id).toBe("productive");
   });
 });
 
@@ -105,5 +119,45 @@ describe("generateDesign", () => {
       expect(d.ms, c).toBeLessThan(1500);
       console.log(c, d.ms, "ms", d.plants.length, "plants");
     }
+  });
+});
+
+describe("purpose-specific designs", () => {
+  const s = site({}, square(60));
+  const a = analyseLand(s, [], species, speciesById);
+  const suitable = a.suitable.map((p) => p.score.species);
+  const build = (id: string) => {
+    const purpose = getPurpose(id);
+    const mix = startingMix(suitable, purpose);
+    const d = generateDesign({ site: s, purpose, split: "whole", concepts: [rankConcepts(purpose)[0].id], mix, species: speciesById, seed: 1 });
+    return { mix, d };
+  };
+
+  it("an orchard starts with fruit trees and has no lawn", () => {
+    const { mix, d } = build("orchard");
+    const trees = mix.map((m) => speciesById.get(m.speciesId)!).filter((x) => x.form === "tree");
+    expect(trees.filter((x) => x.crop).length).toBeGreaterThanOrEqual(Math.min(3, trees.length - 1));
+    expect(d.elements.some((e) => e.kind === "lawn")).toBe(false);
+    expect(d.elements.some((e) => e.kind === "seat")).toBe(false);
+  });
+
+  it("a farm plot gives most of the land to crop beds", () => {
+    const { mix, d } = build("agricultural");
+    expect(mix.some((m) => speciesById.get(m.speciesId)!.form === "crop")).toBe(true);
+    const beds = Object.values(d.bedsM2).reduce((x, y) => x + y, 0);
+    expect(beds).toBeGreaterThan(s.areaM2 * 0.4);
+  });
+
+  it("a home garden has a lawn, a narrow path and no fruit-free park loop", () => {
+    const { d } = build("residential");
+    expect(d.elements.some((e) => e.kind === "lawn")).toBe(true);
+    const paths = d.elements.filter((e) => e.kind === "path");
+    expect(paths.every((p) => (p.widthM ?? 0) <= 1.5)).toBe(true);
+  });
+
+  it("a park has a walking loop with benches", () => {
+    const { d } = build("park");
+    expect(d.elements.some((e) => e.kind === "seat")).toBe(true);
+    expect(d.elements.some((e) => e.kind === "lawn")).toBe(true);
   });
 });

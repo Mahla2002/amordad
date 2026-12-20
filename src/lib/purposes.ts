@@ -1,8 +1,8 @@
 import type { Bi, Species } from "./types";
 
 /**
- * Land uses and the landscape strategy each one implies. The design engine reads the profile, so a hospital, a
- * roadside and an orchard get different structure, spacing and plant choices rather than the same pattern.
+ * Land uses and the landscape strategy each one implies. The design engine reads the profile, so a backyard, a park
+ * and an orchard get different structure, spacing and plant choices rather than the same pattern.
  */
 
 export type PurposeGroup = "public" | "commercial" | "residential" | "productive" | "special";
@@ -57,7 +57,19 @@ export interface Purpose {
   name: Bi;
   strategy: Bi;
   profile: DesignProfile;
+  /** Most plants of each role in the starting mix. */
+  caps: Partial<Record<"canopy" | "accent" | "screen" | "fruit" | "shrub" | "ground", number>>;
+  /** Vegetables or field crops added to the starting mix. */
+  crops: number;
+  /** Crop beds of the productive concept: share of the plot's depth, bed width and path width (m). */
+  beds?: { share: number; widthM: number; pathM: number };
+  /** Why the purpose's first concept is the recommended layout. */
+  why: Bi;
+  /** Words (both languages) that point to this purpose in a typed description. */
+  keywords: string[];
 }
+
+type PurposeExtra = Pick<Purpose, "caps" | "crops" | "beds" | "why" | "keywords">;
 
 const P = (
   id: string,
@@ -67,187 +79,82 @@ const P = (
   strategyEn: string,
   strategyFa: string,
   profile: DesignProfile,
-): Purpose => ({ id, group, name: { en, fa }, strategy: { en: strategyEn, fa: strategyFa }, profile });
+  extra: PurposeExtra,
+): Purpose => ({ id, group, name: { en, fa }, strategy: { en: strategyEn, fa: strategyFa }, profile, ...extra });
 
-const shadeLawn: DesignProfile = {
-  open: 0.3,
-  openKind: "lawn",
-  paths: "loop",
-  pathWidthM: 2.5,
-  edgeClearM: 1,
-  seating: true,
-  cover: 0.35,
-  prefer: { shade: 1, native: 1, flowering: 0.5 },
-  avoid: ["thorny", "toxic", "fruitDrop"],
-  concepts: ["natural", "shade", "walking", "biodiversity"],
-};
-const roadside: DesignProfile = {
-  open: 0,
-  openKind: "none",
-  paths: "none",
-  pathWidthM: 0,
-  edgeClearM: 2,
-  seating: false,
-  cover: 0.4,
-  prefer: { evergreen: 1, lowWater: 1.5, native: 1 },
-  avoid: ["fruitDrop", "aggressiveRoots", "lowBranches"],
-  concepts: ["geometric", "natural", "modern"],
-};
-
+/**
+ * The land uses offered for now: four clear purposes, each with its own design rules. Special places (roads,
+ * hospitals, commercial sites, landmarks…) are left out on purpose until they get proper design work of their own.
+ */
 export const PURPOSES: Purpose[] = [
-  // Public and urban
-  P("park", "public", "Public park", "پارک عمومی",
-    "Large shade trees around open lawns, a walking loop with benches, and native groves for wildlife.",
-    "درختان سایه‌گستر دور چمن‌های باز، مسیر پیاده‌روی حلقوی با نیمکت و بیشه‌های بومی برای حیات‌وحش.",
-    { ...shadeLawn, open: 0.3 }),
-  P("urbanGreen", "public", "Urban green space or public garden", "فضای سبز شهری یا باغ عمومی",
-    "A garden for strolling: flowering trees, layered planting and seating in shade.",
-    "باغی برای قدم زدن: درختان گلدار، کاشت لایه‌ای و نشیمن در سایه.",
-    { ...shadeLawn, open: 0.2, prefer: { flowering: 1, shade: 1, native: 1 }, concepts: ["decorative", "walking", "natural", "geometric"] }),
-  P("roadside", "public", "Roadside or highway green corridor", "حاشیهٔ جاده یا کریدور سبز بزرگراه",
-    "Hardy, low-water, deep-rooted trees in staggered rows, set back from the road for visibility and safety; evergreens catch traffic pollution.",
-    "درختان مقاوم، کم‌آب و عمیق‌ریشه در ردیف‌های زیگزاگ، با فاصله از جاده برای دید و ایمنی؛ همیشه‌سبزها آلودگی ترافیک را می‌گیرند.",
-    { ...roadside, edgeClearM: 3 }),
-  P("sidewalk", "public", "Sidewalk or pedestrian street", "پیاده‌رو یا خیابان پیاده",
-    "One line of high-crowned street trees with root-friendly spacing, shading the walking zone without blocking it.",
-    "یک ردیف درخت خیابانی با تاج بالا و فاصلهٔ مناسب برای ریشه، که مسیر پیاده را سایه می‌دهد ولی سد نمی‌کند.",
-    { ...roadside, paths: "axis", pathWidthM: 3, edgeClearM: 0.5, seating: true, prefer: { shade: 1.5, lowWater: 1 }, concepts: ["walking", "geometric", "modern"] }),
-  P("trafficIsland", "public", "Traffic island, roundabout or road buffer", "جزیرهٔ ترافیکی، میدان یا حائل جاده",
-    "Low shrubs and groundcovers at the edges keep drivers' sight lines clear; a few trees only in the middle.",
-    "درختچه‌ها و پوشش‌های کوتاه در لبه‌ها دید رانندگان را باز نگه می‌دارند؛ چند درخت فقط در میانه.",
-    { ...roadside, edgeClearM: 4, cover: 0.2, avoid: ["fruitDrop", "aggressiveRoots", "lowBranches", "tall"], concepts: ["modern", "geometric", "decorative"] }),
-  P("plaza", "public", "Public square or urban plaza", "میدان یا پلازای شهری",
-    "A paved centre for gatherings framed by a grid of shade trees (a bosque) with seating underneath.",
-    "مرکز سنگ‌فرش برای گردهمایی که با شبکه‌ای از درختان سایه‌دار (بوسکه) و نشیمن زیر آن‌ها قاب گرفته شده است.",
-    { open: 0.35, openKind: "plaza", paths: "cross", pathWidthM: 4, edgeClearM: 1, seating: true, cover: 0.35, prefer: { shade: 1.5, evergreen: 0.5 }, avoid: ["fruitDrop", "thorny", "aggressiveRoots"], concepts: ["modern", "geometric", "shade"] }),
-  P("parking", "public", "Parking area", "پارکینگ",
-    "Shade trees in planting strips between bays, cutting heat on cars and asphalt; no fruit or sticky sap over cars.",
-    "درختان سایه‌دار در نوارهای کاشت بین جای پارک برای کاهش گرمای خودرو و آسفالت؛ بدون میوه یا شیرهٔ چسبنده روی خودروها.",
-    { open: 0, openKind: "none", paths: "cross", pathWidthM: 6, edgeClearM: 1, seating: false, cover: 0.45, prefer: { shade: 2, lowWater: 1 }, avoid: ["fruitDrop", "aggressiveRoots", "lowBranches"], concepts: ["geometric", "shade", "modern"] }),
-  P("campus", "public", "School or university campus", "حیاط مدرسه یا پردیس دانشگاه",
-    "Open lawns for activities, shaded paths between buildings, and outdoor classroom groves.",
-    "چمن باز برای فعالیت، مسیرهای سایه‌دار بین ساختمان‌ها و بیشه‌هایی برای کلاس در فضای باز.",
-    { ...shadeLawn, open: 0.35, paths: "cross", avoid: ["thorny", "toxic"], concepts: ["walking", "shade", "natural", "biodiversity"] }),
-  P("hospital", "public", "Hospital or healthcare facility", "بیمارستان یا مرکز درمانی",
-    "Calm healing gardens: wide accessible paths, benches in shade, soft evergreen screens and gentle flowering plants; no thorns, toxic or strongly allergenic species.",
-    "باغ‌های آرام درمانی: مسیرهای پهن و قابل دسترس، نیمکت در سایه، پرده‌های همیشه‌سبز نرم و گیاهان گلدار ملایم؛ بدون خار، گیاه سمی یا گیاه شدیداً حساسیت‌زا.",
-    { open: 0.2, openKind: "lawn", paths: "loop", pathWidthM: 3, edgeClearM: 1, seating: true, cover: 0.35, prefer: { shade: 1, evergreen: 1, flowering: 1, screen: 1 }, avoid: ["thorny", "toxic", "allergenic", "fruitDrop"], concepts: ["walking", "decorative", "shade", "natural"] }),
-  P("government", "public", "Government building or public institution", "ساختمان دولتی یا نهاد عمومی",
-    "A formal, symmetrical setting with an entrance axis, clipped evergreens and avenue trees.",
-    "فضایی رسمی و قرینه با محور ورودی، همیشه‌سبزهای فرم‌داده و درختان خیابانی.",
-    { open: 0.15, openKind: "plaza", paths: "axis", pathWidthM: 4, edgeClearM: 1, seating: true, cover: 0.3, prefer: { evergreen: 1.5 }, avoid: ["fruitDrop", "thorny"], concepts: ["geometric", "modern", "decorative"] }),
-
-  // Commercial and industrial
-  P("commercial", "commercial", "Shopping centre or commercial complex", "مرکز خرید یا مجتمع تجاری",
-    "Eye-catching flowering trees at entrances, shaded walkways for shoppers, and open space kept visible for shopfronts.",
-    "درختان گلدار چشم‌نواز در ورودی‌ها، پیاده‌روهای سایه‌دار برای خریداران و فضای باز که دید ویترین‌ها را حفظ کند.",
-    { open: 0.3, openKind: "plaza", paths: "axis", pathWidthM: 5, edgeClearM: 1, seating: true, cover: 0.3, prefer: { flowering: 1.5, shade: 1, evergreen: 0.5 }, avoid: ["fruitDrop", "thorny", "aggressiveRoots"], concepts: ["modern", "decorative", "geometric", "walking"] }),
-  P("office", "commercial", "Office building or business campus", "ساختمان اداری یا پردیس کسب‌وکار",
-    "Clean modern lines, a lunch lawn, shaded seating and low-maintenance planting.",
-    "خطوط مدرن و ساده، چمنی برای استراحت، نشیمن سایه‌دار و کاشت کم‌نگهداری.",
-    { open: 0.25, openKind: "lawn", paths: "cross", pathWidthM: 3, edgeClearM: 1, seating: true, cover: 0.3, prefer: { shade: 1, lowWater: 1, evergreen: 0.5 }, avoid: ["fruitDrop", "thorny"], concepts: ["modern", "geometric", "shade"] }),
-  P("hotel", "commercial", "Hotel, resort or hospitality", "هتل، اقامتگاه یا مجموعهٔ گردشگری",
-    "A lush, layered garden with flowering and fragrant plants, private nooks and a central lawn.",
-    "باغی پربار و لایه‌ای با گیاهان گلدار و معطر، گوشه‌های دنج و چمن مرکزی.",
-    { open: 0.25, openKind: "lawn", paths: "meander", pathWidthM: 2.5, edgeClearM: 0.5, seating: true, cover: 0.4, prefer: { flowering: 1.5, shade: 1, screen: 1 }, avoid: ["thorny", "toxic"], concepts: ["decorative", "natural", "walking", "geometric"] }),
-  P("industrial", "commercial", "Industrial facility or factory grounds", "تأسیسات صنعتی یا محوطهٔ کارخانه",
-    "Dense evergreen shelterbelts on the boundary to catch dust and noise, hardy low-water trees, and clear access lanes.",
-    "بادشکن‌های انبوه همیشه‌سبز در مرز برای گرفتن گرد و صدا، درختان مقاوم و کم‌آب و راه‌های دسترسی باز.",
-    { open: 0.3, openKind: "none", paths: "edge", pathWidthM: 6, edgeClearM: 0, seating: false, cover: 0.35, prefer: { evergreen: 1.5, lowWater: 1.5, screen: 1.5 }, avoid: ["fruitDrop"], concepts: ["natural", "geometric", "biodiversity"] }),
-  P("logistics", "commercial", "Warehouse or logistics centre", "انبار یا مرکز لجستیک",
-    "Perimeter screens and shade over staff areas, keeping truck lanes completely clear.",
-    "پرده‌های گیاهی در محیط و سایه روی محل کارکنان، با راه‌های کامیون کاملاً باز.",
-    { open: 0.45, openKind: "none", paths: "edge", pathWidthM: 8, edgeClearM: 0, seating: false, cover: 0.3, prefer: { evergreen: 1, lowWater: 2, screen: 1.5 }, avoid: ["fruitDrop", "lowBranches"], concepts: ["geometric", "natural"] }),
-
-  // Residential and private
-  P("residential", "residential", "Residential garden or backyard", "باغچه یا حیاط خانه",
-    "A flexible family garden: a central lawn, shade on the south and west, privacy along the edges and a few fruit trees.",
-    "باغچه‌ای انعطاف‌پذیر برای خانواده: چمن مرکزی، سایه در جنوب و غرب، حریم در لبه‌ها و چند درخت میوه.",
-    { open: 0.35, openKind: "lawn", paths: "meander", pathWidthM: 1.5, edgeClearM: 0.5, seating: true, cover: 0.35, prefer: { shade: 1, fruit: 1, flowering: 1, screen: 1 }, avoid: ["toxic"], concepts: ["natural", "decorative", "mixedOrchard", "geometric"] }),
-  P("apartment", "residential", "Apartment complex or shared courtyard", "مجتمع مسکونی یا حیاط مشترک",
-    "Shared lawns and play corners, shaded benches and trees kept away from windows.",
-    "چمن و گوشهٔ بازی مشترک، نیمکت‌های سایه‌دار و درختان با فاصله از پنجره‌ها.",
-    { open: 0.3, openKind: "lawn", paths: "loop", pathWidthM: 2, edgeClearM: 2, seating: true, cover: 0.3, prefer: { shade: 1, flowering: 1 }, avoid: ["thorny", "toxic", "aggressiveRoots"], concepts: ["walking", "natural", "decorative"] }),
-  P("villa", "residential", "Private villa or large estate", "ویلای شخصی یا باغ بزرگ",
-    "A Persian-garden inspired layout: axial walks, rows of trees, an orchard section and flowering beds.",
-    "چیدمانی الهام‌گرفته از باغ ایرانی: محورهای پیاده، ردیف درختان، بخش باغ میوه و باغچه‌های گل.",
-    { open: 0.2, openKind: "lawn", paths: "cross", pathWidthM: 2.5, edgeClearM: 0.5, seating: true, cover: 0.4, prefer: { fruit: 1, flowering: 1, shade: 1, screen: 1 }, avoid: [], concepts: ["geometric", "mixedOrchard", "decorative", "natural"] }),
-  P("rooftop", "residential", "Rooftop garden", "بام سبز",
-    "Only small trees and shrubs in shallow soil, light weight, wind-hardy and low water; planters along the parapet.",
-    "فقط درختان کوچک و درختچه در خاک کم‌عمق، سبک، مقاوم به باد و کم‌آب؛ گلدان‌ها در امتداد جان‌پناه.",
-    { open: 0.3, openKind: "plaza", paths: "edge", pathWidthM: 1.2, edgeClearM: 0.5, seating: true, cover: 0.2, prefer: { lowWater: 2, flowering: 1 }, avoid: ["tall", "aggressiveRoots"], concepts: ["modern", "decorative", "productive"] }),
-
-  // Agricultural and productive
-  P("agricultural", "productive", "Orchard or fruit production", "باغ میوه یا تولید میوه",
-    "Rows at each tree's planting distance, grouped by water need so one drip line serves one row; a windbreak on the edge.",
-    "ردیف‌ها با فاصلهٔ کاشت هر درخت، گروه‌بندی‌شده بر پایهٔ نیاز آبی تا هر خط قطره‌ای یک ردیف را آبیاری کند؛ بادشکن در لبه.",
-    { open: 0, openKind: "none", paths: "axis", pathWidthM: 3, edgeClearM: 1.5, seating: false, cover: 0.6, prefer: { fruit: 3 }, avoid: [], concepts: ["mixedOrchard", "productive", "geometric"] }),
-  P("vegetable", "productive", "Vegetable garden", "باغچهٔ سبزی",
-    "Raised beds in full sun with paths between them, fruit trees only on the north edge so they do not shade the beds.",
-    "باغچه‌های بالا‌آمده در آفتاب کامل با مسیر بین آن‌ها و درختان میوه فقط در لبهٔ شمالی تا باغچه‌ها را سایه نیندازند.",
-    { open: 0, openKind: "none", paths: "cross", pathWidthM: 1, edgeClearM: 0.5, seating: false, cover: 0.1, prefer: { fruit: 2 }, avoid: ["tall"], concepts: ["productive", "geometric", "mixedOrchard"] }),
-  P("field", "productive", "Agricultural field", "زمین زراعی",
-    "Mostly field crops in strips, with a shelterbelt of hardy trees on the windward edges.",
-    "بیشتر محصولات زراعی در نوارها، با کمربند حفاظتی از درختان مقاوم در لبه‌های رو به باد.",
-    { open: 0, openKind: "none", paths: "edge", pathWidthM: 4, edgeClearM: 0, seating: false, cover: 0.08, prefer: { lowWater: 1, screen: 1 }, avoid: [], concepts: ["productive", "mixedOrchard"] }),
-  P("mixedProductive", "productive", "Mixed productive garden", "باغ تولیدی ترکیبی",
-    "A food forest: fruit trees, berry shrubs and vegetables in layers, mixing beauty and harvest.",
-    "جنگل غذایی: درختان میوه، درختچه‌های میوه‌دار و سبزی‌ها در لایه‌ها، ترکیب زیبایی و برداشت.",
-    { open: 0.1, openKind: "lawn", paths: "meander", pathWidthM: 1.5, edgeClearM: 0.5, seating: true, cover: 0.45, prefer: { fruit: 2, flowering: 1 }, avoid: [], concepts: ["productive", "mixedOrchard", "biodiversity", "natural"] }),
-  P("community", "productive", "Community garden or urban farm", "باغ اجتماعی یا کشاورزی شهری",
-    "Shared plots on a grid of paths, a shaded gathering area and fruit trees on the edges.",
-    "قطعه‌های مشترک روی شبکهٔ مسیرها، فضای تجمع سایه‌دار و درختان میوه در لبه‌ها.",
-    { open: 0.12, openKind: "plaza", paths: "cross", pathWidthM: 1.5, edgeClearM: 0.5, seating: true, cover: 0.2, prefer: { fruit: 2 }, avoid: ["toxic"], concepts: ["productive", "geometric", "mixedOrchard"] }),
-
-  // Special-purpose
-  P("playground", "special", "Children's playground", "زمین بازی کودکان",
-    "A large open play area in the centre, ringed by shade trees so parents can sit and watch; no thorns, toxic plants or falling fruit.",
-    "فضای بازی بزرگ و باز در مرکز، با حلقه‌ای از درختان سایه‌دار تا والدین بنشینند و ببینند؛ بدون خار، گیاه سمی یا میوهٔ ریزان.",
-    { open: 0.5, openKind: "play", paths: "loop", pathWidthM: 2, edgeClearM: 0.5, seating: true, cover: 0.3, prefer: { shade: 2 }, avoid: ["thorny", "toxic", "fruitDrop", "allergenic"], concepts: ["shade", "walking", "natural"] }),
-  P("sports", "special", "Sports or recreation facility", "مجموعهٔ ورزشی یا تفریحی",
-    "Fields kept open in the middle, windbreaks and spectator shade around them.",
-    "زمین‌ها در میانه باز می‌مانند، بادشکن و سایه برای تماشاگران در اطراف.",
-    { open: 0.55, openKind: "sport", paths: "loop", pathWidthM: 2.5, edgeClearM: 0, seating: true, cover: 0.25, prefer: { shade: 1, evergreen: 1, screen: 1 }, avoid: ["fruitDrop", "thorny"], concepts: ["shade", "geometric", "walking"] }),
-  P("trail", "special", "Walking or cycling trail", "مسیر پیاده‌روی یا دوچرخه",
-    "A winding path lined with shade trees, opening onto viewpoints and resting spots.",
-    "مسیری پیچان با ردیف درختان سایه‌دار که به چشم‌اندازها و جای استراحت باز می‌شود.",
-    { open: 0, openKind: "none", paths: "meander", pathWidthM: 3, edgeClearM: 0.5, seating: true, cover: 0.35, prefer: { shade: 1.5, native: 1 }, avoid: ["thorny", "fruitDrop"], concepts: ["walking", "natural", "shade"] }),
-  P("cemetery", "special", "Cemetery or memorial garden", "آرامستان یا باغ یادبود",
-    "Quiet, dignified evergreens such as cypress in formal rows, calm paths and benches.",
-    "همیشه‌سبزهای آرام و باوقار مانند سرو در ردیف‌های رسمی، مسیرهای آرام و نیمکت.",
-    { open: 0.15, openKind: "lawn", paths: "cross", pathWidthM: 2, edgeClearM: 0.5, seating: true, cover: 0.3, prefer: { evergreen: 2, native: 1 }, avoid: ["fruitDrop", "aggressiveRoots"], concepts: ["geometric", "walking", "natural"] }),
-  P("heritage", "special", "Around a cultural or historic landmark", "پیرامون بنای فرهنگی یا تاریخی",
-    "Low planting that frames views of the monument, traditional Persian-garden trees on the axes.",
-    "کاشت کوتاه که دید بنا را قاب می‌گیرد، درختان سنتی باغ ایرانی روی محورها.",
-    { open: 0.35, openKind: "plaza", paths: "axis", pathWidthM: 3, edgeClearM: 1, seating: true, cover: 0.2, prefer: { native: 1.5, evergreen: 1 }, avoid: ["tall", "aggressiveRoots"], concepts: ["geometric", "decorative", "walking"] }),
-  P("riverbank", "special", "Riverbank, canal or waterway", "کرانهٔ رود، کانال یا آبراه",
-    "Moisture-loving native trees to hold the bank, a riparian strip left natural, and a path set back from the water.",
-    "درختان بومی رطوبت‌دوست برای نگه‌داشتن کرانه، نوار طبیعی کنار آب و مسیری با فاصله از آب.",
-    { open: 0, openKind: "none", paths: "meander", pathWidthM: 2.5, edgeClearM: 0, seating: true, cover: 0.5, prefer: { native: 2 }, avoid: [], concepts: ["biodiversity", "natural", "walking"] }),
-  P("rail", "special", "Road, railway or transport infrastructure", "پیرامون جاده، راه‌آهن یا تأسیسات حمل‌ونقل",
-    "Noise and dust screens of evergreens and shrubs, kept a safe distance from tracks and signals.",
-    "پرده‌های همیشه‌سبز و درختچه برای صدا و گرد و غبار، با فاصلهٔ ایمن از ریل و علائم.",
-    { ...roadside, edgeClearM: 5, prefer: { evergreen: 2, lowWater: 1.5, screen: 2 } }),
+  P("residential", "residential", "Home garden or backyard", "باغچه یا حیاط خانه",
+    "A garden for the family: a lawn to sit and play on, shade on the sunny south and west, privacy shrubs along the edges, flowering plants near the paths and a few fruit trees.",
+    "باغچه‌ای برای خانواده: چمنی برای نشستن و بازی، سایه در ضلع آفتابی جنوب و غرب، درختچه‌های حریم در لبه‌ها، گیاهان گلدار کنار مسیر و چند درخت میوه.",
+    { open: 0.28, openKind: "lawn", paths: "meander", pathWidthM: 1.2, edgeClearM: 0.5, seating: true, cover: 0.35, prefer: { shade: 1, fruit: 1, flowering: 1.5, screen: 1 }, avoid: ["toxic", "aggressiveRoots", "tall"], concepts: ["natural", "decorative", "geometric", "mixedOrchard"] },
+    {
+      caps: { canopy: 1, accent: 2, screen: 1, fruit: 2, shrub: 2, ground: 1 },
+      crops: 0,
+      why: {
+        en: "A home garden is lived in: the lawn stays open for the family, shade trees sit where the summer sun is strongest, and smaller flowering and fruit trees fill the rest at a scale that suits a house.",
+        fa: "باغچهٔ خانه محل زندگی است: چمن برای خانواده باز می‌ماند، درختان سایه‌دار جایی می‌نشینند که آفتاب تابستان تندتر است و درختان گلدار و میوهٔ کوچک‌تر بقیه را با مقیاسی متناسب با خانه پر می‌کنند.",
+      },
+      keywords: ["home", "house", "backyard", "yard", "garden", "villa", "courtyard", "family", "private", "خانه", "حیاط", "باغچه", "ویلا", "منزل", "شخصی"],
+    }),
+  P("orchard", "productive", "Orchard", "باغ میوه",
+    "Fruit trees in straight rows at their proper planting distance, grouped by water need so one drip line serves one row, with a service lane and a windbreak on the edge.",
+    "درختان میوه در ردیف‌های مستقیم با فاصلهٔ کاشت درست، گروه‌بندی‌شده بر پایهٔ نیاز آبی تا هر خط قطره‌ای یک ردیف را آبیاری کند، با راه سرویس و بادشکن در لبه.",
+    { open: 0, openKind: "none", paths: "axis", pathWidthM: 3, edgeClearM: 1.5, seating: false, cover: 0.6, prefer: { fruit: 3 }, avoid: [], concepts: ["mixedOrchard", "geometric"] },
+    {
+      caps: { fruit: 4, screen: 1 },
+      crops: 0,
+      why: {
+        en: "An orchard is about harvest: rows give every tree full sun and the right spacing, let one drip line water each row, and leave lanes for pruning and picking.",
+        fa: "باغ میوه برای برداشت است: ردیف‌ها به هر درخت آفتاب کامل و فاصلهٔ درست می‌دهند، هر ردیف با یک خط قطره‌ای آبیاری می‌شود و راه برای هرس و چیدن می‌ماند.",
+      },
+      keywords: ["orchard", "fruit", "fruits", "pistachio", "pomegranate", "citrus", "باغ", "میوه", "پسته", "انار", "مرکبات", "سیب", "گردو"],
+    }),
+  P("park", "public", "Park or public green space", "پارک یا فضای سبز عمومی",
+    "A place for people: open lawns, a shaded walking loop with benches, large shade trees and native groves.",
+    "مکانی برای مردم: چمن‌های باز، مسیر پیاده‌روی حلقوی و سایه‌دار با نیمکت، درختان بزرگ سایه‌گستر و بیشه‌های بومی.",
+    { open: 0.3, openKind: "lawn", paths: "loop", pathWidthM: 2.5, edgeClearM: 1, seating: true, cover: 0.4, prefer: { shade: 1.5, native: 1, flowering: 0.5 }, avoid: ["thorny", "toxic", "fruitDrop"], concepts: ["walking", "natural", "shade", "biodiversity"] },
+    {
+      caps: { canopy: 3, accent: 2, screen: 1, fruit: 0, shrub: 2, ground: 1 },
+      crops: 0,
+      why: {
+        en: "A park is used by many people at once: a shaded loop path with benches lets everyone walk and rest, and the open lawn in the middle stays free for play and gatherings.",
+        fa: "پارک را همزمان افراد زیادی استفاده می‌کنند: مسیر حلقوی سایه‌دار با نیمکت به همه امکان قدم زدن و استراحت می‌دهد و چمن باز میانی برای بازی و گردهمایی آزاد می‌ماند.",
+      },
+      keywords: ["park", "public", "green", "city", "urban", "recreation", "playground", "پارک", "عمومی", "شهری", "تفریح", "فضای", "سبز", "بازی"],
+    }),
+  P("agricultural", "productive", "Farm plot (crops and vegetables)", "زمین کشاورزی (زراعت و سبزی)",
+    "Most of the land in crop and vegetable beds in full sun, with a shelterbelt of hardy trees on the edges against wind and dust.",
+    "بیشتر زمین زیر باغچه‌های زراعت و سبزی در آفتاب کامل، با کمربند حفاظتی از درختان مقاوم در لبه‌ها در برابر باد و گرد و غبار.",
+    { open: 0, openKind: "none", paths: "edge", pathWidthM: 1, edgeClearM: 0, seating: false, cover: 0.1, prefer: { lowWater: 1, screen: 1, fruit: 1 }, avoid: ["tall"], concepts: ["productive", "mixedOrchard"] },
+    {
+      caps: { screen: 1, fruit: 1, canopy: 1 },
+      crops: 3,
+      beds: { share: 0.8, widthM: 2.4, pathM: 0.6 },
+      why: {
+        en: "On a farm plot the crops come first: beds run in full sun with narrow paths between them, and trees are kept to the edge as a windbreak so they never shade the crops.",
+        fa: "در زمین کشاورزی محصول اولویت دارد: باغچه‌ها در آفتاب کامل با مسیرهای باریک میانشان هستند و درختان فقط در لبه به‌عنوان بادشکن می‌مانند تا روی محصول سایه نیندازند.",
+      },
+      keywords: ["farm", "field", "crop", "crops", "vegetable", "vegetables", "wheat", "agriculture", "tomato", "مزرعه", "زراعت", "زراعی", "کشاورزی", "سبزی", "گندم", "گوجه", "صیفی"],
+    }),
 ];
 
 export const purposeById = new Map(PURPOSES.map((p) => [p.id, p]));
 export const getPurpose = (id: string | undefined) => purposeById.get(id ?? "") ?? purposeById.get("residential")!;
 
-const STOP = new Set(["the", "and", "for", "with", "around", "near", "next", "our", "my", "this", "that", "land", "garden", "area", "برای", "اطراف", "کنار", "زمین", "باغ", "یک", "این"]);
-
-/** Best matching purpose for free text, by word overlap with names and strategies in both languages. */
+/** Best matching purpose for free text, by keywords in both languages; a home garden when nothing matches. */
 export function matchPurpose(text: string): Purpose {
   const words = text
     .toLowerCase()
     .split(/[\s,.;:!?،؛()]+/)
-    .filter((w) => w.length > 2 && !STOP.has(w));
-  if (!words.length) return getPurpose("residential");
+    .filter((w) => w.length > 1);
   let best = getPurpose("residential");
   let bestScore = 0;
   for (const p of PURPOSES) {
-    const hay = `${p.name.en} ${p.name.fa} ${p.strategy.en} ${p.strategy.fa}`.toLowerCase();
-    const nameHay = `${p.name.en} ${p.name.fa}`.toLowerCase();
-    const score = words.reduce((s, w) => s + (nameHay.includes(w) ? 3 : hay.includes(w) ? 1 : 0), 0);
+    const score = words.reduce((s, w) => s + (p.keywords.some((k) => w === k || (k.length > 3 && w.startsWith(k))) ? 1 : 0), 0);
     if (score > bestScore) {
       bestScore = score;
       best = p;
@@ -323,17 +230,22 @@ export interface ConceptRank {
   recommended: boolean;
 }
 
+/**
+ * The purpose's own concepts only, so a backyard never gets a park layout. The first one is the purpose's
+ * recommended layout; priorities only reorder the alternatives after it.
+ */
 export function rankConcepts(purpose: Purpose, priorities: string[] = []): ConceptRank[] {
   const weights = priorities.map((_, i) => Math.max(1, 3 - i * 0.5));
   const maxP = weights.reduce((a, b) => a + b, 0) * 3 || 1;
-  const list = CONCEPTS.map((id) => {
-    const order = purpose.profile.concepts.indexOf(id);
-    const fit = order < 0 ? 0.15 : 1 - order * 0.18;
+  const list = purpose.profile.concepts.map((id, order) => {
+    const fit = 1 - order * 0.12;
     const p = priorities.reduce((s, pr, i) => s + (CONCEPT_PRIORITY[id][pr as PriorityId] ?? 0) * weights[i], 0) / maxP;
-    return { id, score: Math.round(100 * (priorities.length ? 0.6 * fit + 0.4 * p : fit)), recommended: false };
-  }).sort((a, b) => b.score - a.score);
-  list[0].recommended = true;
-  return list;
+    return { id, score: Math.round(100 * (priorities.length ? 0.7 * fit + 0.3 * p : fit)), recommended: order === 0 };
+  });
+  const others = list.slice(1).sort((a, b) => b.score - a.score);
+  // The recommended layout is the best match for the purpose by definition, so it never scores below an alternative.
+  const best = { ...list[0], score: Math.max(list[0].score, (others[0]?.score ?? 0) + 2) };
+  return [best, ...others];
 }
 
 /** Goals used by species scoring, derived from the purpose. */

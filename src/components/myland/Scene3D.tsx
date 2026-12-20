@@ -916,7 +916,8 @@ function Landscape({ elements, season, month, shadows }: { elements: DesignEleme
         const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         if (len < 0.05) continue;
         out.push({ x: (a[0] + b[0]) / 2, z: -(a[1] + b[1]) / 2, len, w, angle: Math.atan2(b[1] - a[1], b[0] - a[0]), hedge: e.kind === "hedge" });
-        if (e.kind === "path") joints.push({ x: b[0], z: -b[1], w });
+        // Round joints only at interior corners; path ends stop flat at the boundary.
+        if (e.kind === "path" && i < e.line.length - 2) joints.push({ x: b[0], z: -b[1], w });
       }
     }
     return { out, joints };

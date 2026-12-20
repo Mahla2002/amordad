@@ -117,6 +117,36 @@ export function DesignStudio(props: Props) {
         <h2 className="font-display text-3xl font-bold text-forest">{t.studioTitle}</h2>
         <p className="mt-2 max-w-3xl text-sm text-ink/70">{t.studioIntro}</p>
 
+        {/* The recommended layout for this purpose, and why. */}
+        {(() => {
+          const best = ranked[0];
+          const d = thumbs.get(best.id);
+          if (!d) return null;
+          const trees = Object.values(d.counts).reduce((a, b) => a + b, 0);
+          const usingBest = state.split === "whole" && state.concepts[0] === best.id;
+          return (
+            <div className="mt-6 grid gap-4 rounded-2xl bg-forest p-5 text-sand md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wide text-sand/70">{fill(t.recFor, { purpose: purpose.name[lang] })}</div>
+                <div className="mt-1 font-display text-2xl font-bold">{ct[best.id].name}</div>
+                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-sand/90">{purpose.why[lang]}</p>
+                <p className="mt-2 text-sm text-sand/80">
+                  {fill(t.recNumbers, { trees: n(trees), cover: n(Math.round(d.coverPct)), water: n(Math.round(d.monthlyM3.reduce((a, b) => a + b, 0))) })}{" "}
+                  {!known ? "" : d.overWater ? t.recOver : d.waterScale < 1 ? t.recThinned : t.recFits}
+                </p>
+              </div>
+              {!usingBest && (
+                <button
+                  onClick={() => setState((s) => ({ ...s, split: "whole", concepts: [best.id], mix: props.baseMix, edits: [] }))}
+                  className="rounded-full bg-sand px-5 py-2.5 text-sm font-medium text-forest hover:bg-paper"
+                >
+                  {t.recUse}
+                </button>
+              )}
+            </div>
+          );
+        })()}
+
         {/* Concepts */}
         <h3 className="mt-8 font-display text-xl font-semibold text-forest">{t.conceptsTitle}</h3>
         <div className="mt-3 flex snap-x gap-3 overflow-x-auto pb-3">
