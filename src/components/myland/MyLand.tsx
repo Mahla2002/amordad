@@ -7,18 +7,25 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, type Lang } from "@/i18n/locales";
 import { getMyLand } from "@/i18n/myland";
 import { assessSite, FALLBACK_CLIMATE } from "@/lib/assessment";
-import type { LayoutId } from "@/lib/blueprint";
 import { nearestZone } from "@/lib/climate";
 import { species, speciesById } from "@/lib/data";
 import { ageForHeight, instancesFrom, sizeAt } from "@/lib/forecast";
-import { buildPlan, rankLayouts, type PlanItem } from "@/lib/plan";
+import { analyseLand, type LandAnalysis } from "@/lib/analysis";
+import { designToBlueprint, generateDesign, startingMix, type Edit, type MixItem, type Split } from "@/lib/design";
+import { makeProjection } from "@/lib/blueprint";
+import { getPurpose, goalsFor, rankConcepts, type ConceptId } from "@/lib/purposes";
 import { boundaryFromPoints, loadPlans, parseCoordinates, type SavedPlan } from "@/lib/plans";
-import { choosePalette, rankSpecies } from "@/lib/recommend";
-import type { ExistingPlant, Goal, SiteAnswers } from "@/lib/types";
+import type { ExistingPlant, Priority, SiteAnswers, SiteAssessment, Species } from "@/lib/types";
+import { getStudio } from "@/i18n/studio";
+import { SpeciesDetail } from "@/components/plants/SpeciesDetail";
+import { AnalysisReport } from "./AnalysisReport";
+import { DesignStudio, type StudioState } from "./DesignStudio";
+import { PurposeStep } from "./PurposeStep";
+import { leafColor } from "./plantLook";
 import { getPlan } from "@/i18n/plan";
-import { LandUseStep, WaterStep } from "./FormSteps";
+import { WaterStep } from "./FormSteps";
 import type { MapCircle, MapMode } from "./MapView";
-import { Results, type Result } from "./Results";
+import { Results } from "./Results";
 
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,
@@ -26,7 +33,6 @@ const MapView = dynamic(() => import("./MapView"), {
 });
 
 export const PALETTE_COLORS = ["#2f6b3a", "#6b8e3d", "#5f8c7e", "#b5763c", "#d9a25a", "#c1653f", "#3f7f8c", "#8a9a5b", "#a35d6a"];
-const GOALS: Goal[] = ["greenery", "air", "agriculture", "water"];
 const OPTIONS = {
   soilDepth: ["shallow", "medium", "deep"],
   salinity: ["no", "some", "high"],
@@ -38,6 +44,7 @@ const woody = [...species].filter((s) => (s.form === "tree" || s.form === "shrub
 export default function MyLand({ lang }: { lang: Lang }) {
   const t = getMyLand(lang);
   const tp = getPlan(lang);
+  const ts = getStudio(lang);
   const n = useCallback((x: number, d = 0) => formatNumber(x, lang, d), [lang]);
 
   const [tab, setTab] = useState<"draw" | "coords">("draw");
@@ -53,13 +60,16 @@ export default function MyLand({ lang }: { lang: Lang }) {
     windExposure: "moderate",
     goals: ["greenery", "water"],
     water: { sources: [], rainOnly: false },
-    landUse: "residential",
-    priorities: ["shade", "irrigation"],
   });
-  const [items, setItems] = useState<PlanItem[]>([]);
-  const [layout, setLayout] = useState<LayoutId>("natural");
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<Result | null>(null);
+  const [result, setResult] = useState<{ site: SiteAssessment; analysis: LandAnalysis } | null>(null);
+  const [designed, setDesigned] = useState<{ baseMix: MixItem[] } | null>(null);
+  const [purposeId, setPurposeId] = useState("residential");
+  const [custom, setCustom] = useState("");
+  const [priorities, setPriorities] = useState<Priority[]>(["shade", "irrigation"]);
+  const [studio, setStudio] = useState<StudioState>({ split: "whole", concepts: ["natural"], mix: [], edits: [], seed: 1 });
+  const [detail, setDetail] = useState<Species | null>(null);
+  const studioRef = useRef<HTMLDivElement>(null);
   const [flyTo, setFlyTo] = useState<[number, number] | null>(null);
   const [planId, setPlanId] = useState<string | null>(null);
   const [planName, setPlanName] = useState("");
@@ -111,58 +121,100 @@ export default function MyLand({ lang }: { lang: Lang }) {
   }
 
   async function analyse() {
-    if (!boundary || !answers.goals.length) return;
+    if (!boundary) return;
     setBusy(true);
     try {
       const site = await assessSite(boundary, answers);
-      const ranked = rankSpecies(species, site);
-      const palette = choosePalette(ranked, answers.goals);
-      setItems(palette.map((p) => ({ speciesId: p.species.id, count: null })));
-      setLayout(rankLayouts(answers.landUse, answers.priorities)[0].id);
-      setResult({ site, ranked, palette });
+      const analysis = analyseLand(site, existing, species, speciesById);
+      setResult({ site, analysis });
+      setDesigned(null);
       requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } finally {
       setBusy(false);
     }
   }
 
-  function openPlan(p: SavedPlan) {
+  function generate() {
+    if (!result) return;
+    const purpose = getPurpose(purposeId);
+    const suitable = result.analysis.suitable.map((p) => p.score.species);
+    const baseMix = startingMix(suitable, purpose);
+    setDesigned({ baseMix });
+    setStudio({ split: "whole", concepts: [rankConcepts(purpose, priorities)[0].id], mix: baseMix, edits: [], seed: 1 });
+    requestAnimationFrame(() => studioRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }
+
+  async function openPlan(p: SavedPlan) {
     setPlanId(p.id);
     setPlanName(p.name);
     setBoundary(p.boundary);
     setAnswers(p.answers);
     setExisting(p.existing);
-    if (p.result) {
-      const site = { ...p.result.site, answers: { ...p.answers, ...p.result.site.answers } };
-      const ranked = rankSpecies(species, site);
-      const palette = p.result.paletteIds.map((id) => ranked.find((r) => r.species.id === id)!).filter(Boolean);
-      setItems(p.result.items ?? palette.map((x) => ({ speciesId: x.species.id, count: null })));
-      setLayout((p.result.layout as LayoutId) ?? p.result.blueprint.layout ?? "natural");
-      setResult({ site, ranked, palette });
-    } else setResult(null);
+    setResult(null);
+    setDesigned(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
+    if (!p.result) return;
+    const site = { ...p.result.site, answers: { ...p.answers, ...p.result.site.answers } };
+    const analysis = analyseLand(site, p.existing, species, speciesById);
+    setResult({ site, analysis });
+    const st = p.result.studio;
+    if (st) {
+      setPurposeId(st.purposeId);
+      setCustom(st.custom);
+      setPriorities(st.priorities as Priority[]);
+      setDesigned({ baseMix: st.baseMix });
+      setStudio({ split: st.split as Split, concepts: st.concepts as ConceptId[], mix: st.mix, edits: st.edits as Edit[], seed: st.seed });
+    }
   }
 
-  const obstacles = useMemo(
-    () =>
-      existing.map((e) => {
-        const s = speciesById.get(e.speciesId)!;
-        return { position: e.position, radiusM: sizeAt(s, ageForHeight(s, e.heightM)).canopyM / 2 };
-      }),
-    [existing],
-  );
-  const plan = useMemo(() => {
+  const existingXY = useMemo(() => {
+    if (!result) return [];
+    const proj = makeProjection(result.site.centroid);
+    return existing.map((e) => {
+      const s = speciesById.get(e.speciesId)!;
+      return { id: e.id, xy: proj.toXY(e.position), r: sizeAt(s, ageForHeight(s, e.heightM)).canopyM / 2, speciesId: e.speciesId };
+    });
+  }, [existing, result]);
+
+  const purpose = useMemo(() => getPurpose(purposeId), [purposeId]);
+  const design = useMemo(() => {
+    if (!result || !designed) return null;
+    return generateDesign({
+      site: result.site,
+      purpose,
+      split: studio.split,
+      concepts: studio.concepts,
+      mix: studio.mix,
+      species: speciesById,
+      obstacles: existingXY,
+      edits: studio.edits,
+      seed: studio.seed,
+    });
+  }, [result, designed, purpose, studio, existingXY]);
+
+  const designSite = useMemo(() => {
     if (!result) return null;
-    const list = items.map((i) => speciesById.get(i.speciesId)).filter((x): x is NonNullable<typeof x> => Boolean(x));
-    return { ...buildPlan(result.site, list, items, layout, obstacles), species: list };
-  }, [result, items, layout, obstacles]);
+    return { ...result.site, answers: { ...result.site.answers, goals: goalsFor(purpose), landUse: purposeId, priorities } };
+  }, [result, purpose, purposeId, priorities]);
+
+  const blueprint = useMemo(
+    () => (design && designSite ? designToBlueprint(design, designSite, speciesById) : null),
+    [design, designSite],
+  );
+
+  const chosen = useMemo(
+    () => studio.mix.map((m) => speciesById.get(m.speciesId)).filter((x): x is Species => Boolean(x)),
+    [studio.mix],
+  );
 
   const colorFor = useCallback(
     (id: string) => {
-      const i = items.findIndex((p) => p.speciesId === id);
+      const s = speciesById.get(id);
+      if (s) return leafColor(s);
+      const i = chosen.findIndex((p) => p.id === id);
       return PALETTE_COLORS[(i >= 0 ? i : 0) % PALETTE_COLORS.length];
     },
-    [items],
+    [chosen],
   );
 
   const circles = useMemo<MapCircle[]>(() => {
@@ -170,19 +222,22 @@ export default function MyLand({ lang }: { lang: Lang }) {
       const s = speciesById.get(e.speciesId)!;
       return { id: e.id, position: e.position, radiusM: sizeAt(s, ageForHeight(s, e.heightM)).canopyM / 2, color: "#c1653f", existing: true };
     });
-    const planned = (plan?.blueprint.placements ?? []).map((p) => ({
+    const planned = (blueprint?.placements ?? []).map((p) => ({
       id: p.id,
       position: p.position,
       radiusM: p.canopyRadiusM,
       color: colorFor(p.speciesId),
     }));
     return [...planned, ...ex];
-  }, [existing, plan, colorFor]);
+  }, [existing, blueprint, colorFor]);
 
   const instances = useMemo(
-    () => (plan ? instancesFrom(plan.blueprint.placements, existing, speciesById) : []),
-    [plan, existing],
+    () => (blueprint ? instancesFrom(blueprint.placements, existing, speciesById) : []),
+    [blueprint, existing],
   );
+
+  const ringLL = useMemo(() => (boundary ? (boundary.geometry.coordinates[0] as [number, number][]) : []), [boundary]);
+  const stage = !result ? 1 : !designed ? 3 : 4;
 
   const areaM2 = boundary ? Math.round(area(boundary)) : 0;
   const previewClimate = useMemo(() => {
@@ -191,8 +246,6 @@ export default function MyLand({ lang }: { lang: Lang }) {
     const [lon, lat] = centroid(boundary).geometry.coordinates;
     return FALLBACK_CLIMATE[nearestZone(lat, lon).zone];
   }, [boundary, result]);
-  const toggleGoal = (g: Goal) =>
-    setAnswers((a) => ({ ...a, goals: a.goals.includes(g) ? a.goals.filter((x) => x !== g) : [...a.goals, g] }));
 
   return (
     <div>
@@ -355,41 +408,16 @@ export default function MyLand({ lang }: { lang: Lang }) {
             <WaterStep lang={lang} answers={answers} setAnswers={setAnswers} climate={previewClimate} />
           </Step>
 
-          <Step title={tp.stepUse}>
-            <LandUseStep lang={lang} answers={answers} setAnswers={setAnswers} />
-          </Step>
-
-          <Step title={tp.stepGoals}>
-            <p className="text-sm text-ink/70">{t.goalsHelp}</p>
-            <div className="grid grid-cols-2 gap-2">
-              {GOALS.map((g) => {
-                const on = answers.goals.includes(g);
-                return (
-                  <button
-                    key={g}
-                    onClick={() => toggleGoal(g)}
-                    aria-pressed={on}
-                    className={`rounded-xl px-3 py-2.5 text-start text-sm transition ${
-                      on ? "bg-forest text-sand shadow-sm" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
-                    }`}
-                  >
-                    {t[`goal_${g}`]}
-                  </button>
-                );
-              })}
-            </div>
-          </Step>
-
           <div className="flex flex-col gap-2">
             <button
               onClick={analyse}
-              disabled={busy || !boundary || !answers.goals.length}
+              disabled={busy || !boundary}
               className="rounded-full bg-clay px-6 py-3.5 font-medium text-paper shadow-sm transition hover:brightness-95 disabled:opacity-50"
             >
-              {busy ? t.analyzing : t.analyze}
+              {busy ? t.analyzing : result ? ts.reanalyse : ts.analyse}
             </button>
             {!boundary && <p className="text-center text-xs text-ink/50">{t.needBoundary}</p>}
-            {boundary && !answers.goals.length && <p className="text-center text-xs text-clay">{t.needGoal}</p>}
+            <p className="text-center text-xs text-ink/55">{ts.landFirst}</p>
           </div>
         </div>
 
@@ -401,38 +429,74 @@ export default function MyLand({ lang }: { lang: Lang }) {
             onMapClick={onMapClick}
             circles={circles}
             flyTo={flyTo}
-            features={plan?.blueprint.features ?? null}
+            features={blueprint?.features ?? null}
           />
         </div>
       </section>
 
+      <Stepper lang={lang} stage={stage} />
+
       <div ref={resultsRef} className="scroll-mt-20">
-        {result && boundary && plan && (
-          <Results
+        {result && <AnalysisReport lang={lang} site={result.site} analysis={result.analysis} onDetail={setDetail} />}
+        {result && (
+          <PurposeStep
             lang={lang}
-            result={result}
-            plan={plan}
-            items={items}
-            setItems={setItems}
-            layout={layout}
-            setLayout={setLayout}
-            instances={instances}
-            colorFor={colorFor}
-            boundary={boundary}
-            saved={{
-              id: planId,
-              name: planName,
-              setName: setPlanName,
-              existing,
-              answers,
-              onSaved: (id, list) => {
-                setPlanId(id);
-                setPlans(list);
-              },
-            }}
+            purposeId={purposeId}
+            setPurposeId={setPurposeId}
+            custom={custom}
+            setCustom={setCustom}
+            priorities={priorities}
+            setPriorities={setPriorities}
+            onGenerate={generate}
+            generated={Boolean(designed)}
           />
         )}
       </div>
+
+      <div ref={studioRef} className="scroll-mt-20">
+        {result && designed && design && designSite && blueprint && boundary && (
+          <>
+            <DesignStudio
+              lang={lang}
+              site={designSite}
+              analysis={result.analysis}
+              purpose={purpose}
+              priorities={priorities}
+              state={studio}
+              setState={setStudio}
+              design={design}
+              baseMix={designed.baseMix}
+              species={speciesById}
+              existing={existingXY}
+              instances={instances}
+              boundary={ringLL}
+            />
+            <Results
+              lang={lang}
+              site={designSite}
+              blueprint={blueprint}
+              chosen={chosen}
+              instances={instances}
+              colorFor={colorFor}
+              boundary={boundary}
+              saved={{
+                id: planId,
+                name: planName,
+                setName: setPlanName,
+                existing,
+                answers,
+                studio: { purposeId, custom, priorities, split: studio.split, concepts: studio.concepts, mix: studio.mix, edits: studio.edits, seed: studio.seed, baseMix: designed.baseMix },
+                onSaved: (id, list) => {
+                  setPlanId(id);
+                  setPlans(list);
+                },
+              }}
+            />
+          </>
+        )}
+      </div>
+
+      {detail && <SpeciesDetail species={detail} lang={lang} onClose={() => setDetail(null)} />}
 
       <SavedPlans lang={lang} plans={plans} onOpen={openPlan} onChange={setPlans} />
     </div>
@@ -541,5 +605,32 @@ function NumberField({
         className="rounded-lg border border-forest/15 bg-paper px-2 py-1 text-sm text-ink"
       />
     </label>
+  );
+}
+
+function Stepper({ lang, stage }: { lang: Lang; stage: number }) {
+  const ts = getStudio(lang);
+  const steps = ts.steps;
+  return (
+    <nav aria-label={ts.steps.join(" · ")} className="no-print mx-auto max-w-6xl px-5 pb-6">
+      <ol className="grid gap-2 grid-cols-2 sm:grid-cols-4">
+        {steps.map((label, i) => {
+          const state = i + 1 < stage ? "done" : i + 1 === stage ? "now" : "next";
+          return (
+            <li
+              key={label}
+              className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm ring-1 ${
+                state === "now" ? "bg-forest text-sand ring-forest" : state === "done" ? "bg-paper text-forest ring-forest/25" : "bg-paper/60 text-ink/50 ring-forest/10"
+              }`}
+            >
+              <span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${state === "now" ? "bg-sand text-forest" : "bg-forest/10"}`}>
+                {state === "done" ? "✓" : formatNumber(i + 1, lang)}
+              </span>
+              {label}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }

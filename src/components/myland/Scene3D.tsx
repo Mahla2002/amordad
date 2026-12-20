@@ -8,6 +8,7 @@ import { distToLine, makeProjection, pointInRing } from "@/lib/blueprint";
 import { growingMonths, leafState, seasonOf, type LeafState } from "@/lib/calendar";
 import { crops } from "@/lib/data";
 import { sizeAt, type PlantInstance } from "@/lib/forecast";
+import type { DesignElement } from "@/lib/design";
 import type { CrownShape, MonthlyClimate, Species } from "@/lib/types";
 
 export type Season = "spring" | "summer" | "autumn" | "winter";
@@ -180,6 +181,8 @@ interface Props {
   climate: MonthlyClimate[];
   features?: { paths: { line: [number, number][]; widthM: number }[]; open: [number, number][][] };
   bedsM2: Record<string, number>;
+  /** Landscape elements of a design (paths, lawns, plazas, beds, benches…) in the same plan coordinates as the site. */
+  elements?: DesignElement[];
   labels: {
     planned: string;
     existing: string;
@@ -203,39 +206,53 @@ export default function Scene3D(props: Props) {
     const ys = ring.map((p) => p[1]);
     return Math.max(20, Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
   }, [ring]);
-  const features = useMemo(
-    () => ({
+  const features = useMemo<Features>(() => {
+    if (props.elements) {
+      const el = props.elements;
+      return {
+        paths: el.filter((e) => e.kind === "path" && e.line).map((e) => ({ line: e.line!, widthM: e.widthM ?? 1.5 })),
+        open: el.filter((e) => ["lawn", "plaza", "play", "sport"].includes(e.kind) && e.poly).map((e) => e.poly!),
+        beds: el.filter((e) => e.kind === "bed" && e.poly && e.speciesId).map((e) => ({ poly: e.poly!, speciesId: e.speciesId! })),
+      };
+    }
+    return {
       paths: (props.features?.paths ?? []).map((p) => ({ line: p.line.map((q) => proj.toXY(q)), widthM: p.widthM })),
       open: (props.features?.open ?? []).map((poly) => poly.map((q) => proj.toXY(q))),
-    }),
-    [props.features, proj],
-  );
+      beds: [],
+    };
+  }, [props.features, props.elements, proj]);
   const shadows = props.plants.length < 1200;
   const sunHigh = season === "summer" ? 0.95 : season === "winter" ? 0.45 : 0.7;
 
   return (
     <Canvas
-      shadows={shadows}
+      shadows={shadows ? "soft" : false}
       dpr={[1, 2]}
       camera={{ position: [size * 0.15, size * 0.55, size * 0.95], fov: 42, near: 0.5, far: size * 20 }}
       gl={{ antialias: true, preserveDrawingBuffer: true }}
     >
       <color attach="background" args={[SKY[season]]} />
       <fog attach="fog" args={[SKY[season], size * 2.5, size * 6]} />
-      <hemisphereLight args={["#fff8ea", "#8a7a5a", 0.95]} />
+      <SkyDome season={season} radius={size * 9} />
+      <hemisphereLight args={["#fff6e4", "#6f6a4c", 0.85]} />
+      <ambientLight intensity={0.15} />
       {/* Sun from the south (positive z), high in summer and low in winter. */}
       <directionalLight
         castShadow={shadows}
         position={[-size * 0.3, size * sunHigh, size * 0.7]}
         intensity={season === "winter" ? 1.3 : 1.9}
         shadow-mapSize={[2048, 2048]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.04}
+        shadow-radius={6}
         shadow-camera-left={-size}
         shadow-camera-right={size}
         shadow-camera-top={size}
         shadow-camera-bottom={-size}
         shadow-camera-far={size * 4}
       />
-      <Ground ring={ring} season={season} size={size} features={features} />
+      <Ground ring={ring} season={season} size={size} features={features} designed={Boolean(props.elements)} />
+      {props.elements && <Landscape elements={props.elements} season={season} month={props.month} shadows={shadows} />}
       <Beds {...props} ring={ring} proj={proj} features={features} season={season} />
       <Plants {...props} proj={proj} shadows={shadows} />
       <OrbitControls makeDefault maxPolarAngle={Math.PI / 2.15} minDistance={5} maxDistance={size * 4} />
@@ -243,10 +260,12 @@ export default function Scene3D(props: Props) {
   );
 }
 
-type Features = { paths: { line: XY[]; widthM: number }[]; open: XY[][] };
+type Features = { paths: { line: XY[]; widthM: number }[]; open: XY[][]; beds: { poly: XY[]; speciesId: string }[] };
 
-function Ground({ ring, season, size, features }: { ring: XY[]; season: Season; size: number; features: Features }) {
+function Ground({ ring, season, size, features, designed }: { ring: XY[]; season: Season; size: number; features: Features; designed?: boolean }) {
   const shape = useMemo(() => shapeFrom(ring), [ring]);
+  const grass = useMemo(() => grassTexture(), []);
+  const dirt = useMemo(() => grassTexture("#ffffff", 0.05), []);
   const openShapes = useMemo(() => features.open.map(shapeFrom), [features]);
   const paths = useMemo(() => {
     const out: { x: number; z: number; len: number; w: number; angle: number }[] = [];
@@ -267,20 +286,20 @@ function Ground({ ring, season, size, features }: { ring: XY[]; season: Season; 
     <group>
       <mesh rotation-x={-Math.PI / 2} position-y={-0.05} receiveShadow>
         <circleGeometry args={[size * 3, 64]} />
-        <meshStandardMaterial color="#cfc3a6" />
+        <meshStandardMaterial color="#ddd3b8" map={dirt} roughness={1} />
       </mesh>
       <mesh rotation-x={-Math.PI / 2} receiveShadow>
         <extrudeGeometry args={[shape, { depth: 0.25, bevelEnabled: false }]} />
-        <meshStandardMaterial color={GROUND[season]} />
+        <meshStandardMaterial color={GROUND[season]} map={grass} roughness={0.95} />
       </mesh>
-      {openShapes.map((s, i) => (
+      {!designed && openShapes.map((s, i) => (
         <mesh key={i} rotation-x={-Math.PI / 2} position-y={0.26} receiveShadow>
           <shapeGeometry args={[s]} />
           <meshStandardMaterial color="#efe6cf" transparent opacity={0.75} />
         </mesh>
       ))}
       {/* Paths, clipped to the site by drawing only inside the boundary's bounding area. */}
-      {paths.map((p, i) => (
+      {!designed && paths.map((p, i) => (
         <mesh key={i} position={[p.x, 0.27, p.z]} rotation={[-Math.PI / 2, 0, p.angle]} receiveShadow>
           <planeGeometry args={[p.len, p.w]} />
           <meshStandardMaterial color="#d6c4a0" />
@@ -319,9 +338,15 @@ function Beds({
     const trees = plants.filter((p) => p.species.form !== "groundcover").map((p) => ({ xy: proj.toXY(p.position), r: p.species.canopyDiameterM / 2 }));
     const step = 0.8;
     const free: XY[] = [];
+    const bedCells: { xy: XY; id: string }[] = [];
     for (let y = minY + step / 2; y < maxY; y += step)
       for (let x = minX + step / 2; x < maxX; x += step) {
         const p: XY = [x, y];
+        if (features.beds.length) {
+          const bed = features.beds.find((b) => pointInRing(p, b.poly));
+          if (bed) bedCells.push({ xy: p, id: bed.speciesId });
+          continue;
+        }
         if (!pointInRing(p, ring) || distToLine(p, ring) < 0.8) continue;
         if (features.open.some((o) => pointInRing(p, o))) continue;
         if (features.paths.some((l) => distToLine(p, l.line) < l.widthM / 2 + 0.4)) continue;
@@ -329,6 +354,14 @@ function Beds({
         free.push(p);
       }
     const out: { xy: XY; species: Species }[] = [];
+    if (features.beds.length) {
+      const byId = new Map(groundcover.map((g) => [g.species.id, g.species]));
+      for (const c of bedCells.slice(0, 6000)) {
+        const sp = byId.get(c.id);
+        if (sp) out.push({ xy: c.xy, species: sp });
+      }
+      return out;
+    }
     const cropList = groundcover.filter((g) => g.species.form === "crop" && g.count > 0);
     // Crops fill whole rows from the south; each species gets a contiguous block.
     let i = 0;
@@ -391,6 +424,14 @@ function Beds({
           fruitRef.current.setColorAt(f, color);
           f++;
         }
+      } else if (s.form !== "groundcover") {
+        // Shrubs and perennials planted in a bed.
+        const sc = 0.7 + r() * 0.4;
+        h = Math.min(1.2, s.matureHeightM * 0.6) * sc;
+        w = 0.7 * sc;
+        c = shade(leafColor(s), 0.04);
+        if (s.phenology.blossom.includes(month) && s.phenology.blossomColor) c = r() > 0.35 ? s.phenology.blossomColor : c;
+        else if (leafState(s, month, climate) === "bare") c = "#8b7458";
       } else {
         const sc = 0.5 + r() * 0.5;
         h = 0.25 * sc;
@@ -412,7 +453,7 @@ function Beds({
       if (fruitRef.current.instanceColor) fruitRef.current.instanceColor.needsUpdate = true;
       fruitRef.current.computeBoundingSphere();
     }
-  }, [cells, month, season, growing]);
+  }, [cells, month, season, growing, climate]);
 
   if (!cells.length) return null;
   return (
@@ -547,7 +588,9 @@ function SpeciesGroup({
   const template = TEMPLATES[shape] ?? TEMPLATES.round!;
   const conifer = shape === "columnar" || shape === "conical";
   const palm = shape === "palm";
-  const blobsPer = conifer ? 3 : palm ? 10 : template.length;
+  // Small satellite clumps on each main blob break up the outline so crowns read as foliage, not balls.
+  const satellites = !conifer && !palm && items.length * template.length < 5000 ? 3 : 0;
+  const blobsPer = conifer ? 3 : palm ? 10 : template.length * (1 + satellites);
   const dotsPer = (p: Placed) => Math.round(Math.min(60, Math.max(8, p.canopy * 5)));
   const maxDots = items.reduce((t, p) => t + dotsPer(p), 0);
 
@@ -651,6 +694,21 @@ function SpeciesGroup({
             crownRef.current?.setColorAt(crownN, color);
             crownN++;
             crownBlobs.push({ c, rad: new THREE.Vector3(rad, ry, rad) });
+            for (let k = 0; k < satellites; k++) {
+              const th = rand() * Math.PI * 2;
+              const ph = Math.acos(rand() * 1.4 - 0.5);
+              const sr = rad * (0.42 + rand() * 0.18);
+              const at = new THREE.Vector3(
+                c.x + Math.sin(ph) * Math.cos(th) * rad * 0.78,
+                c.y + Math.cos(ph) * ry * 0.78,
+                c.z + Math.sin(ph) * Math.sin(th) * rad * 0.78,
+              );
+              tmp.compose(at, q0, sc.set(sr, Math.min(sr * squash, ry), sr));
+              crownRef.current?.setMatrixAt(crownN, tmp);
+              color.set(col).offsetHSL((rand() - 0.5) * 0.02, (rand() - 0.5) * 0.05, (rand() - 0.5) * 0.08 + Math.cos(ph) * 0.05);
+              crownRef.current?.setColorAt(crownN, color);
+              crownN++;
+            }
           }
         }
       }
@@ -714,7 +772,7 @@ function SpeciesGroup({
     finish(crownRef.current, crownN);
     finish(blossomRef.current, blossomN);
     finish(fruitRef.current, fruitN);
-  }, [items, month, climate, s, shape, template, conifer, palm, blobsPer, maxDots]);
+  }, [items, month, climate, s, shape, template, conifer, palm, blobsPer, maxDots, satellites]);
 
   const click = (e: ThreeEvent<PointerEvent>) => {
     e.stopPropagation();
@@ -748,8 +806,8 @@ function SpeciesGroup({
         onPointerDown={click}
         {...hover}
       >
-        {conifer ? <coneGeometry args={[1, 1, 8]} /> : palm ? <boxGeometry args={[1, 1, 1]} /> : <icosahedronGeometry args={[1, 1]} />}
-        <meshStandardMaterial flatShading roughness={0.85} />
+        {conifer ? <coneGeometry args={[1, 1, 12]} /> : palm ? <boxGeometry args={[1, 1, 1]} /> : <icosahedronGeometry args={[1, 2]} />}
+        <meshStandardMaterial roughness={0.9} flatShading={conifer || palm} />
       </instancedMesh>
       <instancedMesh key={`f${key}`} ref={blossomRef} args={[undefined, undefined, maxDots * 2]}>
         <icosahedronGeometry args={[1, 0]} />
@@ -786,5 +844,151 @@ function ExistingRings({ items }: { items: Placed[] }) {
       <ringGeometry args={[0.9, 1, 32]} />
       <meshBasicMaterial color="#c1653f" side={THREE.DoubleSide} />
     </instancedMesh>
+  );
+}
+
+/** A soft vertical gradient sky, lighter at the horizon, tinted by season. */
+function SkyDome({ season, radius }: { season: Season; radius: number }) {
+  const mat = useMemo(() => {
+    const top = new THREE.Color(season === "winter" ? "#9fb4c8" : season === "autumn" ? "#a9bfd2" : "#8fb6dc");
+    const horizon = new THREE.Color(SKY[season]);
+    return new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      fog: false,
+      uniforms: { top: { value: top }, horizon: { value: horizon } },
+      vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader:
+        "uniform vec3 top; uniform vec3 horizon; varying vec3 vP; void main(){ float h = clamp(vP.y, 0.0, 1.0); gl_FragColor = vec4(mix(horizon, top, pow(h, 0.6)), 1.0); }",
+    });
+  }, [season]);
+  return (
+    <mesh material={mat} renderOrder={-1}>
+      <sphereGeometry args={[radius, 32, 16]} />
+    </mesh>
+  );
+}
+
+/** Procedural tileable grass/soil texture (speckled noise), so the ground has grain instead of a flat colour. */
+function grassTexture(base = "#ffffff", amp = 0.09) {
+  if (typeof document === "undefined") return null;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const g = c.getContext("2d")!;
+  g.fillStyle = base;
+  g.fillRect(0, 0, 128, 128);
+  const rand = seededRandom(42);
+  const b = new THREE.Color(base);
+  for (let i = 0; i < 2600; i++) {
+    const k = (rand() - 0.5) * amp * 2;
+    const col = b.clone().offsetHSL(0, 0, k);
+    g.fillStyle = `#${col.getHexString()}`;
+    g.fillRect(Math.floor(rand() * 128), Math.floor(rand() * 128), 1 + Math.floor(rand() * 2), 1 + Math.floor(rand() * 3));
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(0.25, 0.25);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const LAWN: Record<Season, string> = { spring: "#7fae55", summer: "#86a852", autumn: "#97a058", winter: "#8b9a6a" };
+const SURFACE: Partial<Record<DesignElement["kind"], string>> = { plaza: "#d9cbb0", play: "#c98e62", sport: "#6f9a64", bed: "#7a5c3e" };
+
+/** Lawns, plazas, play and sport surfaces, beds, paths, hedges, benches and a fountain. */
+function Landscape({ elements, season, month, shadows }: { elements: DesignElement[]; season: Season; month: number; shadows: boolean }) {
+  const grass = useMemo(() => grassTexture("#ffffff", 0.12), []);
+  const surfaces = useMemo(
+    () =>
+      elements
+        .filter((e) => e.poly && e.poly.length > 2 && ["lawn", "plaza", "play", "sport", "bed"].includes(e.kind))
+        .map((e) => ({ kind: e.kind, shape: shapeFrom(e.poly!) })),
+    [elements],
+  );
+  const segments = useMemo(() => {
+    const out: { x: number; z: number; len: number; w: number; angle: number; hedge: boolean }[] = [];
+    const joints: { x: number; z: number; w: number }[] = [];
+    for (const e of elements) {
+      if (!(e.kind === "path" || e.kind === "hedge") || !e.line) continue;
+      const w = e.kind === "hedge" ? 0.8 : e.widthM ?? 1.5;
+      for (let i = 0; i < e.line.length - 1; i++) {
+        const [a, b] = [e.line[i], e.line[i + 1]];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (len < 0.05) continue;
+        out.push({ x: (a[0] + b[0]) / 2, z: -(a[1] + b[1]) / 2, len, w, angle: Math.atan2(b[1] - a[1], b[0] - a[0]), hedge: e.kind === "hedge" });
+        if (e.kind === "path") joints.push({ x: b[0], z: -b[1], w });
+      }
+    }
+    return { out, joints };
+  }, [elements]);
+  const seats = elements.filter((e) => e.kind === "seat" && e.xy);
+  const focal = elements.filter((e) => e.kind === "focal" && e.xy);
+  const hedgeColor = season === "winter" ? "#4d6b45" : "#3f6e3c";
+  return (
+    <group>
+      {surfaces.map((s, i) => (
+        <mesh key={i} rotation-x={-Math.PI / 2} position-y={0.25 + (s.kind === "bed" ? 0.06 : s.kind === "lawn" ? 0.03 : 0.04)} receiveShadow>
+          <shapeGeometry args={[s.shape]} />
+          {s.kind === "lawn" ? (
+            <meshStandardMaterial color={LAWN[season]} map={grass} roughness={1} />
+          ) : (
+            <meshStandardMaterial color={SURFACE[s.kind]} roughness={s.kind === "plaza" ? 0.8 : 1} map={s.kind === "bed" ? grass : null} />
+          )}
+        </mesh>
+      ))}
+      {segments.out.map((p, i) =>
+        p.hedge ? (
+          <mesh key={`h${i}`} position={[p.x, 0.25 + 0.45, p.z]} rotation={[0, p.angle, 0]} castShadow={shadows} receiveShadow>
+            <boxGeometry args={[p.len, 0.9, p.w]} />
+            <meshStandardMaterial color={hedgeColor} roughness={1} />
+          </mesh>
+        ) : (
+          <mesh key={`p${i}`} position={[p.x, 0.33, p.z]} rotation={[-Math.PI / 2, 0, p.angle]} receiveShadow>
+            <planeGeometry args={[p.len, p.w]} />
+            <meshStandardMaterial color="#e2d3b2" roughness={0.9} map={grass} />
+          </mesh>
+        ),
+      )}
+      {segments.joints.map((j, i) => (
+        <mesh key={`j${i}`} position={[j.x, 0.331, j.z]} rotation-x={-Math.PI / 2} receiveShadow>
+          <circleGeometry args={[j.w / 2, 16]} />
+          <meshStandardMaterial color="#e2d3b2" roughness={0.9} map={grass} />
+        </mesh>
+      ))}
+      {seats.map((e, i) => (
+        <group key={`s${i}`} position={[e.xy![0], 0.25, -e.xy![1]]} rotation-y={e.angle ?? 0}>
+          <mesh position-y={0.45} castShadow={shadows}>
+            <boxGeometry args={[1.6, 0.08, 0.45]} />
+            <meshStandardMaterial color="#8a5a35" roughness={0.7} />
+          </mesh>
+          <mesh position={[0, 0.72, -0.2]} castShadow={shadows}>
+            <boxGeometry args={[1.6, 0.4, 0.06]} />
+            <meshStandardMaterial color="#8a5a35" roughness={0.7} />
+          </mesh>
+          {[-0.7, 0.7].map((x) => (
+            <mesh key={x} position={[x, 0.22, 0]}>
+              <boxGeometry args={[0.07, 0.45, 0.4]} />
+              <meshStandardMaterial color="#3d3a36" metalness={0.4} roughness={0.5} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+      {focal.map((e, i) => (
+        <group key={`f${i}`} position={[e.xy![0], 0.25, -e.xy![1]]}>
+          <mesh position-y={0.25} castShadow={shadows} receiveShadow>
+            <cylinderGeometry args={[1.8, 1.9, 0.5, 32]} />
+            <meshStandardMaterial color="#d8d0c0" roughness={0.6} />
+          </mesh>
+          <mesh position-y={0.46} rotation-x={-Math.PI / 2}>
+            <circleGeometry args={[1.6, 32]} />
+            <meshStandardMaterial color={month >= 11 || month <= 2 ? "#8fa7b0" : "#5aa3c0"} roughness={0.1} metalness={0.2} />
+          </mesh>
+          <mesh position-y={0.9} castShadow={shadows}>
+            <cylinderGeometry args={[0.18, 0.28, 0.9, 12]} />
+            <meshStandardMaterial color="#cfc6b3" roughness={0.6} />
+          </mesh>
+        </group>
+      ))}
+    </group>
   );
 }

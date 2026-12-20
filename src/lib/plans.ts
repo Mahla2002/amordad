@@ -8,6 +8,18 @@ export interface SavedResult {
   /** Chosen plants and counts (null = suggested); missing in plans saved before v3. */
   items?: { speciesId: string; count: number | null }[];
   layout?: string;
+  /** Design studio state (v4): purpose, priorities, sections, mix and hand edits. */
+  studio?: {
+    purposeId: string;
+    custom: string;
+    priorities: string[];
+    split: string;
+    concepts: string[];
+    mix: { speciesId: string; count: number | null }[];
+    edits: unknown[];
+    seed: number;
+    baseMix: { speciesId: string; count: number | null }[];
+  };
 }
 
 export interface SavedPlan {
