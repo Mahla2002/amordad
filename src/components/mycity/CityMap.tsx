@@ -17,7 +17,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import type { Cell, City, Hotspot, Metric } from "@/lib/city";
 import { layerRange, RAMPS, rampStops } from "./ramps";
 
-setWorkerUrl("/maplibre-gl-worker.mjs");
+setWorkerUrl(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/maplibre-gl-worker.mjs`);
 
 const STYLE: StyleSpecification = {
   version: 8,

@@ -22,6 +22,16 @@ Amordad helps citizens, gardeners and planners across **Iran** plant **native, c
 4. **Forecast.** Growth follows a Chapman-Richards curve with slow, likely and fast scenarios. Canopy cover, pollution removal (Nowak et al. 2006) and carbon uptake (Nowak et al. 2013) are given as ranges. Harvests are min–likely–max ranges per plant or per m², labelled as estimates, never guarantees.
 5. **Water.** FAO-56: ET0 × plant factor × canopy area minus effective rain, balanced month by month against the declared water sources and a rain tank, compared with a lawn of the same size.
 
+## Publishing on GitHub Pages (free)
+
+The workflow in `.github/workflows/pages.yml` builds the site as static files and publishes it on every push to `main`.
+
+1. In the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions** (one time).
+2. Merge to `main`, or run the workflow by hand from the **Actions** tab.
+3. The site appears at `https://<user>.github.io/amordad/` and opens in Persian.
+
+To try the static build locally: `NEXT_PUBLIC_BASE_PATH=/amordad npm run build:pages`, which writes `out/`.
+
 ## Running locally
 
 Requires Node.js 22 or newer.
@@ -34,7 +44,7 @@ npm run lint
 npm run build
 ```
 
-There is no backend. Climate and soil data are fetched from the browser and plans live in `localStorage`, so the site can be hosted as a static Next.js app.
+There is no backend. Climate and soil data are fetched from the browser and plans live in `localStorage`, so the site can be hosted as a static Next.js app (see Publishing on GitHub Pages above).
 
 ## Project layout
 

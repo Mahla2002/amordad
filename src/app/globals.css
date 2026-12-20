@@ -31,7 +31,7 @@ body {
 }
 
 .contour-bg {
-  background-image: url("/contours.svg");
+  background-image: url("./contours.svg");
   background-size: 900px;
   background-repeat: repeat;
 }

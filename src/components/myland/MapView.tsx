@@ -15,7 +15,7 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { TerraDraw, TerraDrawPolygonMode, TerraDrawRenderMode } from "terra-draw";
 import { TerraDrawMapLibreGLAdapter } from "terra-draw-maplibre-gl-adapter";
 
-setWorkerUrl("/maplibre-gl-worker.mjs");
+setWorkerUrl(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/maplibre-gl-worker.mjs`);
 
 const IRAN_CENTER: [number, number] = [53.7, 32.4];
 
