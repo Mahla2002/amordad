@@ -5,18 +5,29 @@
    "en": "dried in-shell pistachios",
    "fa": "پستهٔ خشک با پوست"
   },
-  "likely": 1.76,
-  "low": 0.6,
-  "high": 3.5,
+  "unit": "plant",
   "firstBearing": 6,
   "fullBearing": 15,
   "sources": [
    "mousavifazl"
   ],
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "alternate",
+   "salinity",
+   "variety"
+  ],
   "note": {
    "en": "Strong alternate bearing: heavy and light years alternate. Iran's average is held down by deficit irrigation and small, ageing orchards.",
    "fa": "سال‌آوری شدید: سال‌های پربار و کم‌بار یک در میان می‌آیند. میانگین ایران به‌دلیل کم‌آبیاری و باغ‌های کوچک و فرسوده پایین است."
-  }
+  },
+  "min": 1.5,
+  "likely": 4.4,
+  "max": 8.8
  },
  "pomegranate": {
   "species": "punica-granatum",
@@ -24,18 +35,28 @@
    "en": "fresh fruit",
    "fa": "میوهٔ تازه"
   },
-  "likely": 14.0,
-  "low": 7.0,
-  "high": 30.0,
+  "unit": "plant",
   "firstBearing": 3,
   "fullBearing": 7,
   "sources": [
    "pomegranate2025"
   ],
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "heat",
+   "variety"
+  ],
   "note": {
-   "en": "National average from about 96,000 ha; well-managed orchards produce far more.",
-   "fa": "میانگین کشوری از حدود ۹۶ هزار هکتار؛ باغ‌های با مدیریت خوب بسیار بیشتر تولید می‌کنند."
-  }
+   "en": "National average from about 96,000 ha; well-managed orchards produce far more. Fruit cracks with irregular watering.",
+   "fa": "میانگین کشوری از حدود ۹۶ هزار هکتار؛ باغ‌های با مدیریت خوب بسیار بیشتر تولید می‌کنند. آبیاری نامنظم میوه را ترک می‌دهد."
+  },
+  "min": 6.3,
+  "likely": 12.6,
+  "max": 27.0
  },
  "almond": {
   "species": "prunus-dulcis",
@@ -43,37 +64,56 @@
    "en": "in-shell almonds",
    "fa": "بادام با پوست"
   },
-  "likely": 2.25,
-  "low": 1.0,
-  "high": 4.0,
+  "unit": "plant",
   "firstBearing": 4,
   "fullBearing": 8,
   "sources": [
    "faostat"
   ],
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "pollination"
+  ],
   "note": {
-   "en": "Late spring frosts can wipe out a year's crop; the range does not cover frost-loss years.",
-   "fa": "سرمای دیررس بهاره می‌تواند محصول یک سال را از بین ببرد؛ این بازه سال‌های سرمازده را دربر نمی‌گیرد."
-  }
+   "en": "Late spring frosts can wipe out a year's crop; most varieties need a second variety for pollination.",
+   "fa": "سرمای دیررس بهاره می‌تواند محصول یک سال را از بین ببرد؛ بیشتر رقم‌ها برای گرده‌افشانی به رقم دوم نیاز دارند."
+  },
+  "min": 2.5,
+  "likely": 5.6,
+  "max": 10.0
  },
  "fig": {
   "species": "ficus-carica",
   "product": {
-   "en": "dried figs (rainfed)",
-   "fa": "انجیر خشک (دیم)"
+   "en": "dried figs",
+   "fa": "انجیر خشک"
   },
-  "likely": 0.74,
-  "low": 0.4,
-  "high": 2.0,
+  "unit": "plant",
   "firstBearing": 3,
   "fullBearing": 10,
   "sources": [
    "giahsfig"
   ],
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost"
+  ],
   "note": {
-   "en": "Based on the rainfed Estahban system; irrigated orchards can yield more.",
-   "fa": "بر پایهٔ نظام دیم استهبان؛ باغ‌های آبی می‌توانند بیشتر تولید کنند."
-  }
+   "en": "Based on the rainfed Estahban system; irrigated trees can yield several times more.",
+   "fa": "بر پایهٔ نظام دیم استهبان؛ درختان آبی می‌توانند چند برابر تولید کنند."
+  },
+  "min": 1.0,
+  "likely": 1.9,
+  "max": 5.0
  },
  "barberry": {
   "species": "berberis-integerrima",
@@ -81,17 +121,1127 @@
    "en": "dried barberries",
    "fa": "زرشک خشک"
   },
-  "likely": 1.16,
-  "low": 0.6,
-  "high": 2.5,
+  "unit": "plant",
   "firstBearing": 3,
   "fullBearing": 7,
   "sources": [
    "ahmadi2021"
   ],
+  "factors": [
+   "age",
+   "water",
+   "pruning",
+   "pests"
+  ],
   "note": {
    "en": "National average from about 19,000 ha, mostly in South Khorasan.",
    "fa": "میانگین کشوری از حدود ۱۹ هزار هکتار، بیشتر در خراسان جنوبی."
-  }
+  },
+  "min": 0.5,
+  "likely": 1.0,
+  "max": 2.2
+ },
+ "walnut": {
+  "species": "juglans-regia",
+  "product": {
+   "en": "in-shell walnuts",
+   "fa": "گردوی با پوست"
+  },
+  "unit": "plant",
+  "min": 8,
+  "likely": 20,
+  "max": 45,
+  "firstBearing": 6,
+  "fullBearing": 18,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "variety"
+  ],
+  "note": {
+   "en": "Seedling trees bear late and unevenly; grafted lateral-bearing varieties (such as Chandler) bear in 4–5 years.",
+   "fa": "درختان بذری دیر و نامنظم بار می‌دهند؛ رقم‌های پیوندی جانبی‌بار (مانند چندلر) در ۴ تا ۵ سال بار می‌دهند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "olive": {
+  "species": "olea-europaea",
+  "product": {
+   "en": "fresh olives",
+   "fa": "زیتون تازه"
+  },
+  "unit": "plant",
+  "min": 8,
+  "likely": 20,
+  "max": 40,
+  "firstBearing": 4,
+  "fullBearing": 12,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "alternate",
+   "chill"
+  ],
+  "note": {
+   "en": "Alternate bearing is common; oil is roughly 15–20% of fruit weight.",
+   "fa": "سال‌آوری رایج است؛ روغن حدود ۱۵ تا ۲۰ درصد وزن میوه است."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "date": {
+  "species": "phoenix-dactylifera",
+  "product": {
+   "en": "fresh dates",
+   "fa": "خرمای تازه"
+  },
+  "unit": "plant",
+  "min": 30,
+  "likely": 60,
+  "max": 120,
+  "firstBearing": 5,
+  "fullBearing": 12,
+  "factors": [
+   "age",
+   "water",
+   "pollination",
+   "heat",
+   "pests",
+   "variety"
+  ],
+  "note": {
+   "en": "Female palms need hand pollination each spring; one male can serve about 50 females.",
+   "fa": "نخل‌های ماده هر بهار به گرده‌افشانی دستی نیاز دارند؛ یک نخل نر برای حدود ۵۰ ماده کافی است."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "mulberry": {
+  "species": "morus-alba",
+  "product": {
+   "en": "fresh mulberries",
+   "fa": "توت تازه"
+  },
+  "unit": "plant",
+  "min": 15,
+  "likely": 40,
+  "max": 90,
+  "firstBearing": 4,
+  "fullBearing": 12,
+  "factors": [
+   "age",
+   "water",
+   "pruning"
+  ],
+  "note": {
+   "en": "Fruit drops when ripe; spread a cloth under the tree to harvest, as is traditional.",
+   "fa": "میوهٔ رسیده می‌ریزد؛ مانند روش سنتی پارچه‌ای زیر درخت پهن کنید."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "jujube": {
+  "species": "ziziphus-jujuba",
+  "product": {
+   "en": "dried jujubes",
+   "fa": "عناب خشک"
+  },
+  "unit": "plant",
+  "min": 2,
+  "likely": 5,
+  "max": 10,
+  "firstBearing": 3,
+  "fullBearing": 10,
+  "factors": [
+   "age",
+   "water",
+   "heat",
+   "pests"
+  ],
+  "note": {
+   "en": "South Khorasan (Birjand) is the main producer; trees bear even on poor, salty land.",
+   "fa": "خراسان جنوبی (بیرجند) تولیدکنندهٔ اصلی است؛ درختان حتی در زمین‌های فقیر و شور بار می‌دهند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "bitter_orange": {
+  "species": "citrus-aurantium",
+  "product": {
+   "en": "sour oranges",
+   "fa": "نارنج"
+  },
+  "unit": "plant",
+  "min": 20,
+  "likely": 45,
+  "max": 90,
+  "firstBearing": 4,
+  "fullBearing": 10,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost"
+  ],
+  "note": {
+   "en": "Often grown for blossom water: about 2–5 kg of blossoms per tree can be picked without hurting the fruit crop.",
+   "fa": "اغلب برای عرق بهارنارنج کاشته می‌شود: حدود ۲ تا ۵ کیلوگرم شکوفه از هر درخت بدون آسیب به محصول چیده می‌شود."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "orange": {
+  "species": "citrus-sinensis",
+  "product": {
+   "en": "fresh oranges",
+   "fa": "پرتقال تازه"
+  },
+  "unit": "plant",
+  "min": 30,
+  "likely": 70,
+  "max": 150,
+  "firstBearing": 3,
+  "fullBearing": 9,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "variety"
+  ],
+  "note": {
+   "en": "A single severe frost (below −4 °C) can destroy the crop and set trees back for years.",
+   "fa": "یک یخبندان شدید (زیر ۴- درجه) می‌تواند محصول را نابود کند و درخت را سال‌ها عقب بیندازد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "mandarin": {
+  "species": "citrus-reticulata",
+  "product": {
+   "en": "fresh mandarins",
+   "fa": "نارنگی تازه"
+  },
+  "unit": "plant",
+  "min": 25,
+  "likely": 55,
+  "max": 120,
+  "firstBearing": 3,
+  "fullBearing": 8,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "alternate"
+  ],
+  "note": {
+   "en": "Heavy crops one year often mean a light crop the next; thinning fruit evens this out.",
+   "fa": "محصول سنگین یک سال اغلب به محصول سبک سال بعد می‌انجامد؛ تنک کردن میوه این را متعادل می‌کند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "lime": {
+  "species": "citrus-aurantiifolia",
+  "product": {
+   "en": "fresh limes",
+   "fa": "لیموترش تازه"
+  },
+  "unit": "plant",
+  "min": 15,
+  "likely": 35,
+  "max": 70,
+  "firstBearing": 3,
+  "fullBearing": 7,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "heat"
+  ],
+  "note": {
+   "en": "Witches' broom phytoplasma has destroyed many orchards in the south; yields assume healthy trees.",
+   "fa": "فیتوپلاسمای جاروک بسیاری از باغ‌های جنوب را از بین برده است؛ این ارقام برای درختان سالم است."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "sweet_lemon": {
+  "species": "citrus-limetta",
+  "product": {
+   "en": "fresh sweet lemons",
+   "fa": "لیموشیرین تازه"
+  },
+  "unit": "plant",
+  "min": 20,
+  "likely": 45,
+  "max": 90,
+  "firstBearing": 3,
+  "fullBearing": 8,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost"
+  ],
+  "note": {
+   "en": "Harvested through autumn and winter.",
+   "fa": "در پاییز و زمستان برداشت می‌شود."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "lemon": {
+  "species": "citrus-limon",
+  "product": {
+   "en": "fresh lemons",
+   "fa": "لیموی تازه"
+  },
+  "unit": "plant",
+  "min": 20,
+  "likely": 40,
+  "max": 80,
+  "firstBearing": 3,
+  "fullBearing": 8,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost"
+  ],
+  "note": {
+   "en": "Several flushes of flowers a year in mild climates.",
+   "fa": "در اقلیم معتدل چند نوبت گل در سال دارد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "apple": {
+  "species": "malus-domestica",
+  "product": {
+   "en": "fresh apples",
+   "fa": "سیب تازه"
+  },
+  "unit": "plant",
+  "min": 20,
+  "likely": 50,
+  "max": 100,
+  "firstBearing": 3,
+  "fullBearing": 8,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "chill",
+   "pollination",
+   "variety"
+  ],
+  "note": {
+   "en": "Figures are for semi-dwarf trees; dwarf trees give 15–30 kg but are planted much closer.",
+   "fa": "ارقام برای درختان نیمه‌پاکوتاه است؛ درختان پاکوتاه ۱۵ تا ۳۰ کیلوگرم می‌دهند ولی بسیار نزدیک‌تر کاشته می‌شوند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "pear": {
+  "species": "pyrus-communis",
+  "product": {
+   "en": "fresh pears",
+   "fa": "گلابی تازه"
+  },
+  "unit": "plant",
+  "min": 20,
+  "likely": 45,
+  "max": 90,
+  "firstBearing": 4,
+  "fullBearing": 10,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "pollination"
+  ],
+  "note": {
+   "en": "Pick firm and ripen indoors; fire blight can kill whole branches in wet springs.",
+   "fa": "سفت بچینید و در خانه برسانید؛ آتشک در بهارهای مرطوب شاخه‌ها را می‌کشد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "apricot": {
+  "species": "prunus-armeniaca",
+  "product": {
+   "en": "fresh apricots",
+   "fa": "زردآلوی تازه"
+  },
+  "unit": "plant",
+  "min": 15,
+  "likely": 40,
+  "max": 80,
+  "firstBearing": 3,
+  "fullBearing": 8,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost"
+  ],
+  "note": {
+   "en": "Late frost during March bloom is the main cause of lost harvests on the plateau.",
+   "fa": "سرمای دیررس هنگام گلدهی اسفند و فروردین علت اصلی از دست رفتن محصول در فلات است."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "peach": {
+  "species": "prunus-persica",
+  "product": {
+   "en": "fresh peaches",
+   "fa": "هلوی تازه"
+  },
+  "unit": "plant",
+  "min": 15,
+  "likely": 35,
+  "max": 60,
+  "firstBearing": 2,
+  "fullBearing": 6,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "chill"
+  ],
+  "note": {
+   "en": "Heavy pruning every year keeps fruiting wood young.",
+   "fa": "هرس سنگین سالانه شاخه‌های بارده را جوان نگه می‌دارد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "cherry": {
+  "species": "prunus-avium",
+  "product": {
+   "en": "fresh cherries",
+   "fa": "گیلاس تازه"
+  },
+  "unit": "plant",
+  "min": 10,
+  "likely": 25,
+  "max": 50,
+  "firstBearing": 4,
+  "fullBearing": 9,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "pollination",
+   "chill"
+  ],
+  "note": {
+   "en": "Rain at harvest splits fruit; a pollinating variety nearby is essential.",
+   "fa": "باران هنگام برداشت میوه را ترک می‌دهد؛ رقم گرده‌دهنده در نزدیکی ضروری است."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "sour_cherry": {
+  "species": "prunus-cerasus",
+  "product": {
+   "en": "fresh sour cherries",
+   "fa": "آلبالوی تازه"
+  },
+  "unit": "plant",
+  "min": 8,
+  "likely": 18,
+  "max": 35,
+  "firstBearing": 3,
+  "fullBearing": 7,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost"
+  ],
+  "note": {
+   "en": "Self-fertile, so a single tree crops.",
+   "fa": "خودبارور است و یک درخت به‌تنهایی بار می‌دهد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "plum": {
+  "species": "prunus-domestica",
+  "product": {
+   "en": "fresh plums",
+   "fa": "آلوی تازه"
+  },
+  "unit": "plant",
+  "min": 15,
+  "likely": 30,
+  "max": 60,
+  "firstBearing": 3,
+  "fullBearing": 8,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "frost",
+   "pollination"
+  ],
+  "note": {
+   "en": "About a quarter of fresh weight remains when dried as alu-bokhara.",
+   "fa": "در آلوبخارا حدود یک‌چهارم وزن تازه پس از خشک شدن می‌ماند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "quince": {
+  "species": "cydonia-oblonga",
+  "product": {
+   "en": "fresh quinces",
+   "fa": "بهِ تازه"
+  },
+  "unit": "plant",
+  "min": 15,
+  "likely": 35,
+  "max": 60,
+  "firstBearing": 4,
+  "fullBearing": 9,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "pests"
+  ],
+  "note": {
+   "en": "Late-blooming, so it escapes most spring frosts.",
+   "fa": "دیرگل است و از بیشتر سرماهای بهاره در امان می‌ماند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "persimmon": {
+  "species": "diospyros-kaki",
+  "product": {
+   "en": "fresh persimmons",
+   "fa": "خرمالوی تازه"
+  },
+  "unit": "plant",
+  "min": 25,
+  "likely": 50,
+  "max": 100,
+  "firstBearing": 4,
+  "fullBearing": 10,
+  "factors": [
+   "age",
+   "water",
+   "soil",
+   "pruning",
+   "pests",
+   "alternate"
+  ],
+  "note": {
+   "en": "Astringent types must soften fully before eating.",
+   "fa": "رقم‌های گس باید پیش از خوردن کاملاً نرم شوند."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "grape": {
+  "species": "vitis-vinifera",
+  "product": {
+   "en": "fresh grapes",
+   "fa": "انگور تازه"
+  },
+  "unit": "plant",
+  "min": 4,
+  "likely": 10,
+  "max": 20,
+  "firstBearing": 2,
+  "fullBearing": 5,
+  "factors": [
+   "age",
+   "water",
+   "pruning",
+   "pests",
+   "frost",
+   "variety"
+  ],
+  "note": {
+   "en": "Per vine. Raisins are about a quarter of fresh weight.",
+   "fa": "برای هر بوته. کشمش حدود یک‌چهارم وزن تازه است."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "hazelnut": {
+  "species": "corylus-avellana",
+  "product": {
+   "en": "in-shell hazelnuts",
+   "fa": "فندق با پوست"
+  },
+  "unit": "plant",
+  "min": 1.5,
+  "likely": 3.5,
+  "max": 6,
+  "firstBearing": 4,
+  "fullBearing": 10,
+  "factors": [
+   "age",
+   "water",
+   "pollination",
+   "pests"
+  ],
+  "note": {
+   "en": "Wind-pollinated; plant at least two varieties.",
+   "fa": "گرده‌افشانی با باد است؛ دست‌کم دو رقم بکارید."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "damask_rose": {
+  "species": "rosa-damascena",
+  "product": {
+   "en": "fresh rose petals for rose water",
+   "fa": "گلبرگ تازه برای گلاب"
+  },
+  "unit": "plant",
+  "min": 0.4,
+  "likely": 1.2,
+  "max": 2.5,
+  "firstBearing": 2,
+  "fullBearing": 4,
+  "factors": [
+   "age",
+   "water",
+   "heat",
+   "pruning"
+  ],
+  "note": {
+   "en": "About 1 kg of flowers gives roughly 1 litre of traditional rose water.",
+   "fa": "هر کیلوگرم گل تقریباً یک لیتر گلاب سنتی می‌دهد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "saffron": {
+  "species": "crocus-sativus",
+  "product": {
+   "en": "dried saffron stigmas",
+   "fa": "کلالهٔ خشک زعفران"
+  },
+  "unit": "m2",
+  "min": 0.0002,
+  "likely": 0.0005,
+  "max": 0.001,
+  "firstBearing": 1,
+  "fullBearing": 3,
+  "factors": [
+   "age",
+   "water",
+   "heat",
+   "soil"
+  ],
+  "note": {
+   "en": "2–10 kg per hectare; the first year after planting yields little.",
+   "fa": "۲ تا ۱۰ کیلوگرم در هکتار؛ سال نخست پس از کاشت محصول کمی دارد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "tomato": {
+  "species": "solanum-lycopersicum",
+  "product": {
+   "en": "fresh tomatoes",
+   "fa": "گوجه‌فرنگی تازه"
+  },
+  "unit": "m2",
+  "min": 2,
+  "likely": 5,
+  "max": 10,
+  "factors": [
+   "water",
+   "heat",
+   "soil",
+   "pests",
+   "variety"
+  ],
+  "note": {
+   "en": "Field crop; greenhouses can yield far more.",
+   "fa": "کشت در فضای باز؛ گلخانه‌ها بسیار بیشتر تولید می‌کنند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "cucumber": {
+  "species": "cucumis-sativus",
+  "product": {
+   "en": "fresh cucumbers",
+   "fa": "خیار تازه"
+  },
+  "unit": "m2",
+  "min": 1.5,
+  "likely": 3.5,
+  "max": 6,
+  "factors": [
+   "water",
+   "heat",
+   "pests"
+  ],
+  "note": {
+   "en": "Pick every 2–3 days to keep plants producing.",
+   "fa": "هر ۲ تا ۳ روز بچینید تا بوته پربار بماند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "eggplant": {
+  "species": "solanum-melongena",
+  "product": {
+   "en": "fresh eggplants",
+   "fa": "بادمجان تازه"
+  },
+  "unit": "m2",
+  "min": 1.5,
+  "likely": 3,
+  "max": 5,
+  "factors": [
+   "water",
+   "heat",
+   "pests"
+  ],
+  "note": {
+   "en": "Needs at least four warm months.",
+   "fa": "دست‌کم چهار ماه گرم لازم دارد."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "pepper": {
+  "species": "capsicum-annuum",
+  "product": {
+   "en": "fresh peppers",
+   "fa": "فلفل تازه"
+  },
+  "unit": "m2",
+  "min": 1,
+  "likely": 2.5,
+  "max": 4,
+  "factors": [
+   "water",
+   "heat",
+   "pests"
+  ],
+  "note": {
+   "en": "Shade cloth in peak summer reduces sunscald.",
+   "fa": "سایه‌بان در اوج تابستان آفتاب‌سوختگی را کم می‌کند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "watermelon": {
+  "species": "citrullus-lanatus",
+  "product": {
+   "en": "fresh watermelons",
+   "fa": "هندوانه"
+  },
+  "unit": "m2",
+  "min": 1.5,
+  "likely": 3.5,
+  "max": 6,
+  "factors": [
+   "water",
+   "heat",
+   "soil"
+  ],
+  "note": {
+   "en": "Sandy, warm soils give the earliest crop.",
+   "fa": "خاک‌های شنی و گرم زودترین محصول را می‌دهند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "melon": {
+  "species": "cucumis-melo",
+  "product": {
+   "en": "fresh melons",
+   "fa": "خربزه و طالبی"
+  },
+  "unit": "m2",
+  "min": 1,
+  "likely": 2.5,
+  "max": 4,
+  "factors": [
+   "water",
+   "heat",
+   "pests",
+   "variety"
+  ],
+  "note": {
+   "en": "Reduce watering as fruit ripens for sweeter melons.",
+   "fa": "هنگام رسیدن میوه آب را کم کنید تا شیرین‌تر شود."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "onion": {
+  "species": "allium-cepa",
+  "product": {
+   "en": "dry onions",
+   "fa": "پیاز خشک"
+  },
+  "unit": "m2",
+  "min": 2,
+  "likely": 4,
+  "max": 6,
+  "factors": [
+   "water",
+   "soil",
+   "variety"
+  ],
+  "note": {
+   "en": "Stop watering two weeks before harvest so bulbs store well.",
+   "fa": "دو هفته پیش از برداشت آبیاری را قطع کنید تا پیازها خوب انبار شوند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "garlic": {
+  "species": "allium-sativum",
+  "product": {
+   "en": "dry garlic",
+   "fa": "سیر خشک"
+  },
+  "unit": "m2",
+  "min": 0.6,
+  "likely": 1.2,
+  "max": 1.8,
+  "factors": [
+   "water",
+   "soil",
+   "frost"
+  ],
+  "note": {
+   "en": "Autumn planting gives larger bulbs than spring planting.",
+   "fa": "کاشت پاییزه سوخ‌های درشت‌تری از کاشت بهاره می‌دهد."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "potato": {
+  "species": "solanum-tuberosum",
+  "product": {
+   "en": "potatoes",
+   "fa": "سیب‌زمینی"
+  },
+  "unit": "m2",
+  "min": 1.5,
+  "likely": 3,
+  "max": 5,
+  "factors": [
+   "water",
+   "heat",
+   "soil",
+   "pests"
+  ],
+  "note": {
+   "en": "National average is about 3 kg per m² (30 t/ha).",
+   "fa": "میانگین کشوری حدود ۳ کیلوگرم در مترمربع (۳۰ تن در هکتار) است."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "lettuce": {
+  "species": "lactuca-sativa",
+  "product": {
+   "en": "fresh lettuce",
+   "fa": "کاهوی تازه"
+  },
+  "unit": "m2",
+  "min": 1.5,
+  "likely": 2.5,
+  "max": 4,
+  "factors": [
+   "water",
+   "heat"
+  ],
+  "note": {
+   "en": "Sow every few weeks for a continuous supply.",
+   "fa": "هر چند هفته یک بار بکارید تا برداشت پیوسته باشد."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "spinach": {
+  "species": "spinacia-oleracea",
+  "product": {
+   "en": "fresh spinach",
+   "fa": "اسفناج تازه"
+  },
+  "unit": "m2",
+  "min": 0.8,
+  "likely": 1.5,
+  "max": 2.5,
+  "factors": [
+   "water",
+   "heat",
+   "soil"
+  ],
+  "note": {
+   "en": "Several cuts are possible in the cool season.",
+   "fa": "در فصل خنک چند بار برداشت ممکن است."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "herbs": {
+  "species": "ocimum-basilicum",
+  "product": {
+   "en": "fresh herbs",
+   "fa": "سبزی تازه"
+  },
+  "unit": "m2",
+  "min": 1,
+  "likely": 2,
+  "max": 3.5,
+  "factors": [
+   "water",
+   "heat"
+  ],
+  "note": {
+   "en": "Total of several cuts through the season.",
+   "fa": "مجموع چند برداشت در طول فصل."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "wheat": {
+  "species": "triticum-aestivum",
+  "product": {
+   "en": "wheat grain",
+   "fa": "دانهٔ گندم"
+  },
+  "unit": "m2",
+  "min": 0.1,
+  "likely": 0.35,
+  "max": 0.7,
+  "factors": [
+   "water",
+   "heat",
+   "soil",
+   "variety"
+  ],
+  "note": {
+   "en": "Rainfed fields give about 1 t/ha (0.1 kg/m²); irrigated fields 3.5–7 t/ha.",
+   "fa": "مزارع دیم حدود ۱ تن در هکتار (۰٫۱ کیلوگرم در مترمربع) و مزارع آبی ۳٫۵ تا ۷ تن در هکتار می‌دهند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "barley": {
+  "species": "hordeum-vulgare",
+  "product": {
+   "en": "barley grain",
+   "fa": "دانهٔ جو"
+  },
+  "unit": "m2",
+  "min": 0.1,
+  "likely": 0.3,
+  "max": 0.55,
+  "factors": [
+   "water",
+   "salinity",
+   "soil"
+  ],
+  "note": {
+   "en": "Holds its yield better than wheat on saline land.",
+   "fa": "در زمین شور بهتر از گندم عملکرد خود را حفظ می‌کند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "alfalfa": {
+  "species": "medicago-sativa",
+  "product": {
+   "en": "dry hay (all cuts)",
+   "fa": "علوفهٔ خشک (همهٔ چین‌ها)"
+  },
+  "unit": "m2",
+  "min": 0.8,
+  "likely": 1.4,
+  "max": 2.2,
+  "firstBearing": 1,
+  "fullBearing": 2,
+  "factors": [
+   "water",
+   "soil",
+   "age"
+  ],
+  "note": {
+   "en": "Yield falls after 4–5 years as stands thin out.",
+   "fa": "پس از ۴ تا ۵ سال با تنک شدن بوته‌ها عملکرد کاهش می‌یابد."
+  },
+  "sources": [
+   "cropestimates"
+  ]
+ },
+ "chickpea": {
+  "species": "cicer-arietinum",
+  "product": {
+   "en": "dry chickpeas",
+   "fa": "نخود خشک"
+  },
+  "unit": "m2",
+  "min": 0.04,
+  "likely": 0.08,
+  "max": 0.2,
+  "factors": [
+   "water",
+   "heat",
+   "pests"
+  ],
+  "note": {
+   "en": "Rainfed yields depend almost entirely on spring rain.",
+   "fa": "عملکرد دیم تقریباً به‌تمامی به باران بهاره بستگی دارد."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
+ },
+ "rice": {
+  "species": "oryza-sativa",
+  "product": {
+   "en": "paddy rice",
+   "fa": "شلتوک"
+  },
+  "unit": "m2",
+  "min": 0.3,
+  "likely": 0.45,
+  "max": 0.7,
+  "factors": [
+   "water",
+   "heat",
+   "pests",
+   "variety"
+  ],
+  "note": {
+   "en": "Aromatic Iranian varieties such as Hashemi yield less than high-yield types.",
+   "fa": "رقم‌های معطر ایرانی مانند هاشمی کمتر از رقم‌های پرمحصول عملکرد دارند."
+  },
+  "sources": [
+   "cropestimates"
+  ],
+  "firstBearing": 0,
+  "fullBearing": 0
  }
 }

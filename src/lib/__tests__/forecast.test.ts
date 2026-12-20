@@ -48,13 +48,22 @@ describe("forecastYear", () => {
     expect(y30.canopyCoverPct.low).toBeLessThanOrEqual(y30.canopyCoverPct.high);
   });
 
-  it("gives no pistachio crop before first bearing and a range afterwards", () => {
-    expect(yieldsAt(plants, 0)[0].tonnes.likely).toBe(0);
+  it("gives no pistachio crop before first bearing and a min–max range afterwards", () => {
+    expect(yieldsAt(plants, 0)[0].kg.likely).toBe(0);
     const later = yieldsAt(plants, 20)[0];
     expect(later.crop).toBe("pistachio");
-    expect(later.tonnes.low).toBeLessThan(later.tonnes.likely);
-    expect(later.tonnes.likely).toBeLessThan(later.tonnes.high);
+    expect(later.kg.low).toBeLessThan(later.kg.likely);
+    expect(later.kg.likely).toBeLessThan(later.kg.high);
     // One mature tree on 25 m² at 1.76 t/ha is about 4.4 kg.
-    expect(later.tonnes.likely * 1000).toBeCloseTo(pistachio.canopyDiameterM ** 2 / 10000 * 1.76 * 1000, 0);
+    expect(later.kg.likely).toBeCloseTo((pistachio.canopyDiameterM ** 2 / 10000) * 1.76 * 1000, 0);
+  });
+
+  it("scales annual crop beds by area and by the share of water available", () => {
+    const tomato = speciesById.get("solanum-lycopersicum")!;
+    const count = Math.round(10 / tomato.spacingM ** 2);
+    const full = yieldsAt([], 0, [{ species: tomato, count }])[0];
+    expect(full.kg.likely).toBeCloseTo(count * tomato.spacingM ** 2 * 5, -1);
+    const half = yieldsAt([], 0, [{ species: tomato, count }], 0.5)[0];
+    expect(half.kg.high).toBeCloseTo(full.kg.high / 2, -1);
   });
 });

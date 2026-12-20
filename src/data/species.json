@@ -56,7 +56,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#b8432f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "quercus-castaneifolia",
@@ -113,7 +129,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#a0662f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 18.0
   },
   {
    "id": "zelkova-carpinifolia",
@@ -170,7 +202,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "vase",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c47a35"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 14.0
   },
   {
    "id": "carpinus-betulus",
@@ -227,7 +275,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c8a03a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 12.0
   },
   {
    "id": "fagus-orientalis",
@@ -282,7 +346,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#b8702a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 20.0
   },
   {
    "id": "alnus-subcordata",
@@ -339,7 +419,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 12.0
   },
   {
    "id": "acer-velutinum",
@@ -395,7 +491,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#d4a03a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 15.0
   },
   {
    "id": "pterocarya-fraxinifolia",
@@ -453,7 +565,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 15.0
   },
   {
    "id": "gleditsia-caspica",
@@ -511,7 +639,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 10.0
   },
   {
    "id": "albizia-julibrissin",
@@ -568,7 +712,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "umbrella",
+    "blossom": [
+     6,
+     7
+    ],
+    "blossomColor": "#f29abf",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "diospyros-lotus",
@@ -625,7 +788,26 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     10,
+     11
+    ],
+    "fruitColor": "#5a3a5e",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "taxus-baccata",
@@ -682,7 +864,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "conical",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     9,
+     10
+    ],
+    "fruitColor": "#c0202a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "buxus-hyrcana",
@@ -739,7 +940,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "ilex-spinigera",
@@ -795,7 +1012,27 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     11,
+     12,
+     1
+    ],
+    "fruitColor": "#c0202a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "danae-racemosa",
@@ -849,7 +1086,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.0
   },
   {
    "id": "ruscus-hyrcanus",
@@ -904,7 +1157,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.0
   },
   {
    "id": "mespilus-germanica",
@@ -962,7 +1231,28 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     5
+    ],
+    "blossomColor": "#f8f5ec",
+    "fruit": [
+     10,
+     11
+    ],
+    "fruitColor": "#8a6a3a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "prunus-divaricata",
@@ -1023,7 +1313,29 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     2,
+     3
+    ],
+    "blossomColor": "#fbf7ef",
+    "fruit": [
+     6,
+     7
+    ],
+    "fruitColor": "#e0c030",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "quercus-brantii",
@@ -1082,7 +1394,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#a8743a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 12.0
   },
   {
    "id": "quercus-infectoria",
@@ -1141,7 +1469,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "quercus-libani",
@@ -1200,7 +1544,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 9.0
   },
   {
    "id": "pistacia-atlantica",
@@ -1263,7 +1623,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "umbrella",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#a46a7a",
+    "autumnColor": "#b5562f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "pistacia-khinjuk",
@@ -1322,7 +1701,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "umbrella",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#b5562f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "acer-monspessulanum",
@@ -1380,7 +1775,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#d08a2e"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 6.0
   },
   {
    "id": "celtis-caucasica",
@@ -1442,7 +1853,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "vase",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     9,
+     10
+    ],
+    "fruitColor": "#4a3a3a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "amygdalus-scoparia",
@@ -1502,7 +1932,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#f2d6e0",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "amygdalus-lycioides",
@@ -1561,7 +2010,26 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#f2d6e0",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 2.0
   },
   {
    "id": "cerasus-mahaleb",
@@ -1619,7 +2087,28 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     4
+    ],
+    "blossomColor": "#f8f5ec",
+    "fruit": [
+     6,
+     7
+    ],
+    "fruitColor": "#3a1a2a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 6.0
   },
   {
    "id": "pyrus-glabra",
@@ -1677,7 +2166,28 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [
+     4
+    ],
+    "blossomColor": "#f8f5ec",
+    "fruit": [
+     9,
+     10
+    ],
+    "fruitColor": "#a8a050",
+    "autumnColor": "#b8492a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "crataegus-azarolus",
@@ -1737,7 +2247,29 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     4,
+     5
+    ],
+    "blossomColor": "#f8f5ec",
+    "fruit": [
+     9,
+     10
+    ],
+    "fruitColor": "#e07b2b",
+    "autumnColor": "#c0562a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "fraxinus-rotundifolia",
@@ -1796,7 +2328,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 9.0
   },
   {
    "id": "juglans-regia",
@@ -1836,7 +2384,7 @@
     "drip",
     "basin"
    ],
-   "crop": null,
+   "crop": "walnut",
    "plannerEligible": true,
    "distribution": {
     "en": "Wild and old cultivated stands in the Zagros, Alborz and Arasbaran.",
@@ -1851,10 +2399,39 @@
     "rechinger",
     "mozaffarian1996",
     "wucols",
+    "cropestimates",
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#6f8f3e",
+    "autumnColor": "#c8a84a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Grafted: Chandler, Jamal, Damavand, Persia",
+     "fa": "پیوندی: چندلر، جمال، دماوند، پرشیا"
+    },
+    {
+     "en": "Seedling trees are larger and bear years later",
+     "fa": "درختان بذری بزرگ‌ترند و سال‌ها دیرتر بار می‌دهند"
+    }
+   ],
+   "spacingM": 15.0
   },
   {
    "id": "lonicera-nummulariifolia",
@@ -1913,7 +2490,25 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5
+    ],
+    "blossomColor": "#f8f2df",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "ficus-johannis",
@@ -1972,7 +2567,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "rhus-coriaria",
@@ -2032,7 +2643,27 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9,
+     10
+    ],
+    "fruitColor": "#8f2a2a",
+    "autumnColor": "#b83a2a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "astragalus-gossypinus",
@@ -2089,7 +2720,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.0
   },
   {
    "id": "platanus-orientalis",
@@ -2148,7 +2795,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#b88a3a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 15.0
   },
   {
    "id": "salix-alba",
@@ -2208,7 +2871,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "weeping",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 10.0
   },
   {
    "id": "vitex-agnus-castus",
@@ -2269,7 +2948,27 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     6,
+     7,
+     8
+    ],
+    "blossomColor": "#8f7fc9",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "nerium-oleander",
@@ -2329,7 +3028,29 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "blossomColor": "#ef86ad",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "juniperus-polycarpos",
@@ -2388,7 +3109,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "conical",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "quercus-macranthera",
@@ -2446,7 +3183,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 12.0
   },
   {
    "id": "carpinus-orientalis",
@@ -2504,7 +3257,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 6.0
   },
   {
    "id": "cornus-mas",
@@ -2562,7 +3331,29 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     2,
+     3
+    ],
+    "blossomColor": "#f0d03a",
+    "fruit": [
+     7,
+     8
+    ],
+    "fruitColor": "#b0172a",
+    "autumnColor": "#a8302a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "berberis-integerrima",
@@ -2624,7 +3415,30 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     4,
+     5
+    ],
+    "blossomColor": "#f2c230",
+    "fruit": [
+     9,
+     10,
+     11
+    ],
+    "fruitColor": "#c4162f",
+    "autumnColor": "#c0402a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "rosa-canina",
@@ -2684,7 +3498,30 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5,
+     6
+    ],
+    "blossomColor": "#f4c6d0",
+    "fruit": [
+     9,
+     10,
+     11
+    ],
+    "fruitColor": "#c63a1f",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "hippophae-rhamnoides",
@@ -2742,7 +3579,29 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     4
+    ],
+    "blossomColor": "#c8c88a",
+    "fruit": [
+     9,
+     10,
+     11
+    ],
+    "fruitColor": "#f0901a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "elaeagnus-angustifolia",
@@ -2803,7 +3662,28 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     5
+    ],
+    "blossomColor": "#e8d97a",
+    "fruit": [
+     9,
+     10
+    ],
+    "fruitColor": "#c9a56a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 6.0
   },
   {
    "id": "thymus-kotschyanus",
@@ -2860,7 +3740,25 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     6
+    ],
+    "blossomColor": "#c99bd6",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.4
   },
   {
    "id": "teucrium-polium",
@@ -2919,7 +3817,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.5
   },
   {
    "id": "achillea-millefolium",
@@ -2977,7 +3891,26 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     6,
+     7
+    ],
+    "blossomColor": "#f6f3ea",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.5
   },
   {
    "id": "salvia-nemorosa",
@@ -3034,7 +3967,26 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5,
+     6
+    ],
+    "blossomColor": "#6a5acd",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.5
   },
   {
    "id": "perovskia-abrotanoides",
@@ -3091,7 +4043,27 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     7,
+     8,
+     9
+    ],
+    "blossomColor": "#8e8fd6",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.0
   },
   {
    "id": "artemisia-sieberi",
@@ -3148,7 +4120,23 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.6
   },
   {
    "id": "cupressus-sempervirens",
@@ -3208,7 +4196,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "columnar",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "ulmus-minor",
@@ -3268,7 +4272,23 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "vase",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 10.0
   },
   {
    "id": "ziziphus-jujuba",
@@ -3310,7 +4330,7 @@
     "drip",
     "basin"
    ],
-   "crop": null,
+   "crop": "jujube",
    "plannerEligible": true,
    "distribution": {
     "en": "Cultivated for centuries in South Khorasan and central Iran.",
@@ -3324,10 +4344,35 @@
     "sabeti1994",
     "rechinger",
     "mozaffarian1996",
-    "wucols"
+    "wucols",
+    "cropestimates"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     9,
+     10
+    ],
+    "fruitColor": "#9b2d1f",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Local Birjand jujube",
+     "fa": "عناب محلی بیرجند"
+    }
+   ],
+   "spacingM": 5.0
   },
   {
    "id": "punica-granatum",
@@ -3389,7 +4434,35 @@
     "sagheb2014"
    ],
    "confidence": "high",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5,
+     6
+    ],
+    "blossomColor": "#e0442b",
+    "fruit": [
+     9,
+     10,
+     11
+    ],
+    "fruitColor": "#b3262e",
+    "autumnColor": "#e0b23a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Malas-e Saveh, Rabab-e Neyriz, Shishe-Kab, Yousef-Khani",
+     "fa": "ملس ساوه، رباب نیریز، شیشه‌کپ، یوسف‌خانی"
+    }
+   ],
+   "spacingM": 3.0
   },
   {
    "id": "ficus-carica",
@@ -3451,7 +4524,32 @@
     "sagheb2014"
    ],
    "confidence": "high",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     7,
+     8,
+     9
+    ],
+    "fruitColor": "#7a5a6e",
+    "autumnColor": "#d8c24a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Sabz (Estahban dried fig), Siah",
+     "fa": "سبز (انجیر خشک استهبان)، سیاه"
+    }
+   ],
+   "spacingM": 5.0
   },
   {
    "id": "prunus-dulcis",
@@ -3511,7 +4609,38 @@
     "sagheb2014"
    ],
    "confidence": "high",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "vase",
+    "blossom": [
+     2,
+     3
+    ],
+    "blossomColor": "#f8e6ec",
+    "fruit": [
+     7,
+     8
+    ],
+    "fruitColor": "#9bb06a",
+    "autumnColor": "#c8a43a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Mamaei (late-blooming, escapes frost), Shahrud-12, Rabie",
+     "fa": "مامایی (دیرگل و در امان از سرما)، شاهرود ۱۲، ربیع"
+    },
+    {
+     "en": "Rootstock: almond seedling or GF677 for calcareous soils",
+     "fa": "پایه: بادام بذری یا GF677 برای خاک‌های آهکی"
+    }
+   ],
+   "spacingM": 5.0
   },
   {
    "id": "pistacia-vera",
@@ -3568,7 +4697,35 @@
     "mousavifazl"
    ],
    "confidence": "high",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#d9a09a",
+    "autumnColor": "#c0703a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Akbari, Ahmad-Aghaei, Kalleh-Ghuchi, Fandoghi (Ohadi)",
+     "fa": "اکبری، احمدآقایی، کله‌قوچی، فندقی (اوحدی)"
+    },
+    {
+     "en": "Rootstock: Badami-Riz-e Zarand or Qazvini seedlings",
+     "fa": "پایه: بادامی‌ریز زرند یا قزوینی"
+    }
+   ],
+   "spacingM": 5.0
   },
   {
    "id": "morus-alba",
@@ -3610,7 +4767,7 @@
     "drip",
     "basin"
    ],
-   "crop": null,
+   "crop": "mulberry",
    "plannerEligible": true,
    "distribution": {
     "en": "Naturalised across Iran over many centuries (silk culture).",
@@ -3625,10 +4782,30 @@
     "rechinger",
     "mozaffarian1996",
     "wucols",
+    "cropestimates",
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     5,
+     6
+    ],
+    "fruitColor": "#efe6d6",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "cercis-griffithii",
@@ -3685,7 +4862,26 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#c2508a",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#d9b04a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "haloxylon-aphyllum",
@@ -3741,7 +4937,23 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "calligonum-comosum",
@@ -3797,7 +5009,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 2.0
   },
   {
    "id": "tamarix-ramosissima",
@@ -3856,7 +5084,27 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     4,
+     5,
+     6
+    ],
+    "blossomColor": "#e9b0c4",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "tamarix-aphylla",
@@ -3914,7 +5162,27 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "weeping",
+    "blossom": [
+     6,
+     7,
+     8
+    ],
+    "blossomColor": "#efd2da",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "populus-euphratica",
@@ -3973,7 +5241,23 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "nitraria-schoberi",
@@ -4029,7 +5313,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 2.0
   },
   {
    "id": "zygophyllum-eurypterum",
@@ -4085,7 +5385,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.5
   },
   {
    "id": "pteropyrum-aucheri",
@@ -4142,7 +5458,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 2.0
   },
   {
    "id": "ephedra-major",
@@ -4199,7 +5531,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.0
   },
   {
    "id": "capparis-spinosa",
@@ -4259,7 +5607,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5,
+     6
+    ],
+    "blossomColor": "#fbf4f4",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.5
   },
   {
    "id": "lycium-ruthenicum",
@@ -4315,7 +5682,26 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#2a1a2a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 2.0
   },
   {
    "id": "rosa-persica",
@@ -4371,7 +5757,26 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     4,
+     5
+    ],
+    "blossomColor": "#f4cc2e",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.8
   },
   {
    "id": "prosopis-cineraria",
@@ -4427,7 +5832,26 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "umbrella",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     5,
+     6
+    ],
+    "fruitColor": "#b8a060",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "ziziphus-spina-christi",
@@ -4488,7 +5912,26 @@
     "sagheb2014"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     3,
+     4
+    ],
+    "fruitColor": "#c8902a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "vachellia-tortilis",
@@ -4545,7 +5988,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "umbrella",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 8.0
   },
   {
    "id": "vachellia-oerfota",
@@ -4604,7 +6063,23 @@
     "sagheb2014"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 3.0
   },
   {
    "id": "moringa-peregrina",
@@ -4659,7 +6134,26 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "umbrella",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#f6e8ec",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 5.0
   },
   {
    "id": "salvadora-persica",
@@ -4714,7 +6208,25 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     3
+    ],
+    "blossomColor": "#e6e8c8",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "calotropis-procera",
@@ -4770,7 +6282,27 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     3,
+     4,
+     5
+    ],
+    "blossomColor": "#d9c4e6",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 2.0
   },
   {
    "id": "phoenix-dactylifera",
@@ -4812,7 +6344,7 @@
     "basin",
     "drip"
    ],
-   "crop": null,
+   "crop": "date",
    "plannerEligible": true,
    "distribution": {
     "en": "Ancient groves in Khuzestan, Bushehr, Hormozgan, Kerman (Bam, Jiroft) and Baluchestan.",
@@ -4826,10 +6358,36 @@
     "sabeti1994",
     "rechinger",
     "mozaffarian1996",
-    "wucols"
+    "wucols",
+    "cropestimates"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "palm",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9,
+     10
+    ],
+    "fruitColor": "#c4702a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Mazafati (Bam), Piarom, Kabkab, Zahedi, Barhi, Estamaran",
+     "fa": "مضافتی (بم)، پیارم، کبکاب، زاهدی، برحی، استعمران"
+    }
+   ],
+   "spacingM": 6.0
   },
   {
    "id": "aeluropus-lagopoides",
@@ -4886,7 +6444,23 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "desert",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.5
   },
   {
    "id": "avicennia-marina",
@@ -4941,7 +6515,23 @@
     "wucols"
    ],
    "confidence": "medium",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
   },
   {
    "id": "rhizophora-mucronata",
@@ -4995,7 +6585,3292 @@
     "wucols"
    ],
    "confidence": "low",
-   "verified": false
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
+  },
+  {
+   "id": "citrus-aurantium",
+   "scientificName": "Citrus × aurantium",
+   "family": "Rutaceae",
+   "names": {
+    "fa": "نارنج",
+    "en": "Bitter orange (narenj)"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian",
+    "zagros",
+    "khuzestan",
+    "gulf",
+    "deserts"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -8,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "bitter_orange",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Street and garden tree of Shiraz, Kazerun, Jahrom, the Caspian lowlands and Khuzestan.",
+    "fa": "درخت خیابانی و باغی شیراز، کازرون، جهرم، جلگه‌های خزری و خوزستان."
+   },
+   "notes": {
+    "en": "The hardiest common citrus and the standard rootstock for oranges and mandarins. Its April blossom (bahar-narenj) is distilled into blossom water; the sour fruit is used in cooking.",
+    "fa": "مقاوم‌ترین مرکبات رایج و پایهٔ استاندارد پیوند پرتقال و نارنگی. شکوفهٔ فروردین آن (بهارنارنج) عرق‌گیری می‌شود و میوهٔ ترش آن در آشپزی کاربرد دارد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fffdf6",
+    "fruit": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "fruitColor": "#e8771f",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Used as rootstock for most citrus in Iran",
+     "fa": "پایهٔ بیشتر مرکبات در ایران"
+    }
+   ],
+   "spacingM": 5.0
+  },
+  {
+   "id": "citrus-sinensis",
+   "scientificName": "Citrus × sinensis",
+   "family": "Rutaceae",
+   "names": {
+    "fa": "پرتقال",
+    "en": "Sweet orange"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian",
+    "khuzestan",
+    "deserts",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -4,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "orange",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mazandaran and Golestan lowlands, Jiroft and Kahnuj, Dezful and the Gulf coast.",
+    "fa": "جلگه‌های مازندران و گلستان، جیرفت و کهنوج، دزفول و کرانهٔ خلیج فارس."
+   },
+   "notes": {
+    "en": "Grafted on bitter orange. Frost below about −4 °C damages fruit and young wood.",
+    "fa": "روی نارنج پیوند می‌شود. یخبندان زیر حدود ۴- درجه به میوه و شاخه‌های جوان آسیب می‌زند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fffdf6",
+    "fruit": [
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "fruitColor": "#f08a1c",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Thomson Navel, Valencia, Moro (blood orange)",
+     "fa": "تامسون ناول، والنسیا، مورو (توسرخ)"
+    },
+    {
+     "en": "Rootstock: bitter orange or Citrumelo",
+     "fa": "پایه: نارنج یا سیتروملو"
+    }
+   ],
+   "spacingM": 5.0
+  },
+  {
+   "id": "citrus-reticulata",
+   "scientificName": "Citrus reticulata",
+   "family": "Rutaceae",
+   "names": {
+    "fa": "نارنگی",
+    "en": "Mandarin (tangerine)"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian",
+    "deserts",
+    "khuzestan"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -6,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "mandarin",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mainly Mazandaran (Sari, Babol) and southern Kerman.",
+    "fa": "بیشتر مازندران (ساری، بابل) و جنوب کرمان."
+   },
+   "notes": {
+    "en": "Unshiu (satsuma) types tolerate more cold than oranges; strong alternate bearing.",
+    "fa": "رقم‌های اونشیو سرمای بیشتری از پرتقال تحمل می‌کنند؛ سال‌آوری شدید دارند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fffdf6",
+    "fruit": [
+     10,
+     11,
+     12,
+     1
+    ],
+    "fruitColor": "#f07a12",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Unshiu (satsuma), Page, Clementine, Kinnow",
+     "fa": "اونشیو، پیج، کلمانتین، کینو"
+    },
+    {
+     "en": "Rootstock: bitter orange",
+     "fa": "پایه: نارنج"
+    }
+   ],
+   "spacingM": 4.0
+  },
+  {
+   "id": "citrus-aurantiifolia",
+   "scientificName": "Citrus × aurantiifolia",
+   "family": "Rutaceae",
+   "names": {
+    "fa": "لیموترش",
+    "en": "Small acid lime (limu-torsh)"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "gulf",
+    "zagros",
+    "khuzestan",
+    "deserts"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -2,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "lime",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Jahrom, Hormozgan (Minab, Rudan), southern Fars and southern Kerman.",
+    "fa": "جهرم، هرمزگان (میناب، رودان)، جنوب فارس و جنوب کرمان."
+   },
+   "notes": {
+    "en": "Very frost-tender but heat-loving; source of fresh lime juice and dried limes (limu-amani). Witches' broom disease is a serious threat; buy certified stock.",
+    "fa": "بسیار حساس به سرما ولی گرمادوست؛ منبع آب‌لیموی تازه و لیموعمانی. بیماری جاروک تهدیدی جدی است؛ نهال گواهی‌دار تهیه کنید."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     2,
+     3,
+     4
+    ],
+    "blossomColor": "#fffdf6",
+    "fruit": [
+     8,
+     9,
+     10,
+     11
+    ],
+    "fruitColor": "#b4c43a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Mexican-type local limes (Jahromi, Minabi)",
+     "fa": "لیموهای محلی از تیپ مکزیکی (جهرمی، میناب)"
+    }
+   ],
+   "spacingM": 3.0
+  },
+  {
+   "id": "citrus-limetta",
+   "scientificName": "Citrus limetta",
+   "family": "Rutaceae",
+   "names": {
+    "fa": "لیموشیرین",
+    "en": "Sweet lemon (sweet lime)"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "zagros",
+    "deserts",
+    "khuzestan",
+    "gulf",
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -3,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "sweet_lemon",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Jahrom, Darab, Jiroft and the warm south.",
+    "fa": "جهرم، داراب، جیرفت و جنوب گرم."
+   },
+   "notes": {
+    "en": "A winter fruit valued as a cold remedy in Iranian households.",
+    "fa": "میوهٔ زمستانی که در خانه‌های ایرانی برای سرماخوردگی ارزشمند است."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fffdf6",
+    "fruit": [
+     10,
+     11,
+     12,
+     1
+    ],
+    "fruitColor": "#e5d24a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [],
+   "spacingM": 4.0
+  },
+  {
+   "id": "citrus-limon",
+   "scientificName": "Citrus limon",
+   "family": "Rutaceae",
+   "names": {
+    "fa": "لیمو",
+    "en": "Lemon"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -3,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "lemon",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Caspian lowlands, Khuzestan and the Gulf coast.",
+    "fa": "جلگه‌های خزری، خوزستان و کرانهٔ خلیج فارس."
+   },
+   "notes": {
+    "en": "Flowers and fruits almost all year in mild climates.",
+    "fa": "در اقلیم معتدل تقریباً در تمام سال گل و میوه دارد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4,
+     5
+    ],
+    "blossomColor": "#fdf6f8",
+    "fruit": [
+     10,
+     11,
+     12,
+     1,
+     2,
+     3
+    ],
+    "fruitColor": "#f0dc3a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "tender",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [],
+   "spacingM": 4.0
+  },
+  {
+   "id": "malus-domestica",
+   "scientificName": "Malus domestica",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "سیب",
+    "en": "Apple (grafted)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -30,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "apple",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "West and East Azarbaijan, Tehran, Isfahan (Semirom), Mashhad and Damavand.",
+    "fa": "آذربایجان غربی و شرقی، تهران، سمیرم اصفهان، مشهد و دماوند."
+   },
+   "notes": {
+    "en": "Needs winter chill (800–1,200 hours below 7 °C). Rootstock sets tree size: dwarf M9 trees are about 3 m, semi-dwarf MM106 about 4–5 m, seedlings 7 m or more.",
+    "fa": "به سرمای زمستان (۸۰۰ تا ۱۲۰۰ ساعت زیر ۷ درجه) نیاز دارد. پایه اندازهٔ درخت را تعیین می‌کند: روی پایهٔ پاکوتاه M9 حدود ۳ متر، نیمه‌پاکوتاه MM106 حدود ۴ تا ۵ متر و بذری ۷ متر یا بیشتر."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [
+     4
+    ],
+    "blossomColor": "#f6dce4",
+    "fruit": [
+     8,
+     9,
+     10
+    ],
+    "fruitColor": "#c8302c",
+    "autumnColor": "#c8a03a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Golab-e Kohanz (early), Shafi-Abadi, Red and Golden Delicious, Fuji",
+     "fa": "گلاب کهنز (زودرس)، شفیع‌آبادی، رد و گلدن دلیشز، فوجی"
+    },
+    {
+     "en": "Rootstocks: M9 dwarf (about 3 m), MM106 semi-dwarf (4–5 m), seedling (7 m+)",
+     "fa": "پایه‌ها: M9 پاکوتاه (حدود ۳ متر)، MM106 نیمه‌پاکوتاه (۴ تا ۵ متر)، بذری (بیش از ۷ متر)"
+    }
+   ],
+   "spacingM": 5.0
+  },
+  {
+   "id": "pyrus-communis",
+   "scientificName": "Pyrus communis",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "گلابی",
+    "en": "Pear (grafted)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 7.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "pear",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Natanz, Isfahan, Dargaz, Tehran and the Azarbaijan provinces.",
+    "fa": "نطنز، اصفهان، درگز، تهران و استان‌های آذربایجان."
+   },
+   "notes": {
+    "en": "Long-lived and tolerant of heavier soils; fire blight is the main disease.",
+    "fa": "دیرزی و مقاوم به خاک‌های سنگین‌تر؛ آتشک مهم‌ترین بیماری آن است."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fbf8f0",
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#cfc45a",
+    "autumnColor": "#b8392a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Natanzi, Shah-Miveh, Dargazi, Spadona",
+     "fa": "نطنزی، شاه‌میوه، درگزی، اسپادونا"
+    },
+    {
+     "en": "Rootstock: pear seedling, or quince for smaller trees",
+     "fa": "پایه: گلابی بذری یا به برای درخت کوچک‌تر"
+    }
+   ],
+   "spacingM": 5.0
+  },
+  {
+   "id": "prunus-armeniaca",
+   "scientificName": "Prunus armeniaca",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "زردآلو",
+    "en": "Apricot (grafted)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "apricot",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Shahrud, Damghan, Malayer, Marand, Tafresh and Khorasan.",
+    "fa": "شاهرود، دامغان، ملایر، مرند، تفرش و خراسان."
+   },
+   "notes": {
+    "en": "Blooms very early (March), so late frosts often take the crop; plant on slopes where cold air drains away.",
+    "fa": "بسیار زود (اسفند و فروردین) گل می‌دهد و سرمای دیررس اغلب محصول را از بین می‌برد؛ در شیب‌هایی بکارید که هوای سرد از آن‌ها پایین برود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "vase",
+    "blossom": [
+     3
+    ],
+    "blossomColor": "#f8e8ea",
+    "fruit": [
+     6,
+     7
+    ],
+    "fruitColor": "#f0a030",
+    "autumnColor": "#d8902a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Shahrudi, Nasiri, Shekarpareh, Ghermez-e Shahrud",
+     "fa": "شاهرودی، نصیری، شکرپاره، قرمز شاهرود"
+    },
+    {
+     "en": "Rootstock: apricot seedling or myrobalan plum",
+     "fa": "پایه: زردآلوی بذری یا آلوچه"
+    }
+   ],
+   "spacingM": 6.0
+  },
+  {
+   "id": "prunus-persica",
+   "scientificName": "Prunus persica",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "هلو",
+    "en": "Peach and nectarine (grafted)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "hyrcanian",
+    "zagros"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "peach",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mashhad, Tehran (Karaj), Isfahan, Mazandaran and the Azarbaijan provinces.",
+    "fa": "مشهد، کرج، اصفهان، مازندران و استان‌های آذربایجان."
+   },
+   "notes": {
+    "en": "Fast to bear but short-lived (15–20 years). GF677 rootstock suits Iran's calcareous soils.",
+    "fa": "زودبازده ولی کوتاه‌عمر (۱۵ تا ۲۰ سال). پایهٔ GF677 برای خاک‌های آهکی ایران مناسب است."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "vase",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#ee9cbc",
+    "fruit": [
+     7,
+     8
+    ],
+    "fruitColor": "#f2a65a",
+    "autumnColor": "#d0a03a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Anjiri (flat peach), nectarines (shalil), Zafarani",
+     "fa": "انجیری، شلیل، زعفرانی"
+    },
+    {
+     "en": "Rootstock: GF677 (peach × almond) tolerates lime",
+     "fa": "پایه: GF677 (هلو × بادام) آهک را تحمل می‌کند"
+    }
+   ],
+   "spacingM": 5.0
+  },
+  {
+   "id": "prunus-avium",
+   "scientificName": "Prunus avium",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "گیلاس",
+    "en": "Sweet cherry (grafted)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 8.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "cherry",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mashhad, Urmia, Damavand, Shahrud and Semirom.",
+    "fa": "مشهد، ارومیه، دماوند، شاهرود و سمیرم."
+   },
+   "notes": {
+    "en": "Usually grafted on mahaleb, which tolerates lime and drought. Needs another variety nearby for pollination.",
+    "fa": "معمولاً روی محلب پیوند می‌شود که آهک و خشکی را تحمل می‌کند. برای گرده‌افشانی به رقم دیگری در نزدیکی نیاز دارد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fbf8f2",
+    "fruit": [
+     5,
+     6
+    ],
+    "fruitColor": "#8e1b2c",
+    "autumnColor": "#c8452a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Siah-e Mashhad, Takdaneh-ye Mashhad, Zard-e Daneshkadeh",
+     "fa": "سیاه مشهد، تک‌دانهٔ مشهد، زرد دانشکده"
+    },
+    {
+     "en": "Rootstock: native mahaleb (Cerasus mahaleb)",
+     "fa": "پایه: محلب بومی"
+    }
+   ],
+   "spacingM": 6.0
+  },
+  {
+   "id": "prunus-cerasus",
+   "scientificName": "Prunus cerasus",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "آلبالو",
+    "en": "Sour cherry"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 4.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -30,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "sour_cherry",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Azarbaijan, Mashhad, Karaj and Qazvin.",
+    "fa": "آذربایجان، مشهد، کرج و قزوین."
+   },
+   "notes": {
+    "en": "Self-fertile and very cold-hardy; fruit for jam, syrup and albalu polo.",
+    "fa": "خودبارور و بسیار مقاوم به سرما؛ میوه برای مربا، شربت و آلبالوپلو."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     4
+    ],
+    "blossomColor": "#fbf8f2",
+    "fruit": [
+     6,
+     7
+    ],
+    "fruitColor": "#b51f2e",
+    "autumnColor": "#c8452a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Majari (Hungarian type), local Mashhad types",
+     "fa": "مجاری، رقم‌های محلی مشهد"
+    },
+    {
+     "en": "Rootstock: mahaleb",
+     "fa": "پایه: محلب"
+    }
+   ],
+   "spacingM": 4.0
+  },
+  {
+   "id": "prunus-domestica",
+   "scientificName": "Prunus domestica",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "آلو",
+    "en": "European plum (alu)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "plum",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Azarbaijan, Mashhad, Tehran and Isfahan.",
+    "fa": "آذربایجان، مشهد، تهران و اصفهان."
+   },
+   "notes": {
+    "en": "Alu-Bokhara types are dried for stews; often grafted on cherry plum (alucheh).",
+    "fa": "رقم‌های آلوبخارا برای خورش خشک می‌شوند؛ اغلب روی آلوچه پیوند می‌شود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "round",
+    "blossom": [
+     3,
+     4
+    ],
+    "blossomColor": "#fbf7ef",
+    "fruit": [
+     7,
+     8
+    ],
+    "fruitColor": "#6a2f6e",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Alu-Bokhara, Shams, Santa Rosa (Japanese plum)",
+     "fa": "آلوبخارا، شمس، سانتارزا (آلوی ژاپنی)"
+    },
+    {
+     "en": "Rootstock: native cherry plum (alucheh)",
+     "fa": "پایه: آلوچهٔ بومی"
+    }
+   ],
+   "spacingM": 4.0
+  },
+  {
+   "id": "cydonia-oblonga",
+   "scientificName": "Cydonia oblonga",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "به",
+    "en": "Quince"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "heritage",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "quince",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Native to the Caucasus and northern Iran; orchards around Isfahan, Mashhad and Azarbaijan.",
+    "fa": "بومی قفقاز و شمال ایران؛ باغ‌های اطراف اصفهان، مشهد و آذربایجان."
+   },
+   "notes": {
+    "en": "Isfahan quince is famous. Large pale-pink flowers in spring and golden fruit in autumn.",
+    "fa": "بهِ اصفهان نامدار است. گل‌های درشت صورتی کم‌رنگ در بهار و میوهٔ طلایی در پاییز."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "cropestimates",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "oval",
+    "blossom": [
+     4,
+     5
+    ],
+    "blossomColor": "#f5d3dc",
+    "fruit": [
+     10,
+     11
+    ],
+    "fruitColor": "#e8c540",
+    "autumnColor": "#d8b23a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Isfahan, Torsh, Shirin",
+     "fa": "اصفهان، ترش، شیرین"
+    }
+   ],
+   "spacingM": 4.0
+  },
+  {
+   "id": "diospyros-kaki",
+   "scientificName": "Diospyros kaki",
+   "family": "Ebenaceae",
+   "names": {
+    "fa": "خرمالو",
+    "en": "Persimmon (grafted)"
+   },
+   "form": "tree",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian",
+    "central",
+    "zagros"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 7.0,
+   "canopyDiameterM": 5.0,
+   "growthRate": "slow",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -18,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "high",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "persimmon",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mazandaran, Gilan, Golestan and gardens in Tehran and Shiraz.",
+    "fa": "مازندران، گیلان، گلستان و باغ‌های تهران و شیراز."
+   },
+   "notes": {
+    "en": "Grafted on the native date-plum (khormandi). Orange fruit hangs on bare branches into early winter.",
+    "fa": "روی خرمندی بومی پیوند می‌شود. میوه‌های نارنجی تا اوایل زمستان روی شاخه‌های بی‌برگ می‌مانند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     10,
+     11,
+     12
+    ],
+    "fruitColor": "#e8771f",
+    "autumnColor": "#d86a2a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": true,
+   "varieties": [
+    {
+     "en": "Local astringent types, Fuyu (non-astringent)",
+     "fa": "رقم‌های گس محلی، فویو (غیرگس)"
+    },
+    {
+     "en": "Rootstock: native date-plum (khormandi)",
+     "fa": "پایه: خرمندی بومی"
+    }
+   ],
+   "spacingM": 5.0
+  },
+  {
+   "id": "olea-europaea",
+   "scientificName": "Olea europaea",
+   "family": "Oleaceae",
+   "names": {
+    "fa": "زیتون",
+    "en": "Olive"
+   },
+   "form": "tree",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian",
+    "zagros",
+    "central"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 6.0,
+   "canopyDiameterM": 6.0,
+   "growthRate": "slow",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -10,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "micro_catchment",
+    "basin"
+   ],
+   "crop": "olive",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Rudbar and Manjil (Gilan), Tarom (Zanjan), Fars, Kermanshah and Qom.",
+    "fa": "رودبار و منجیل (گیلان)، طارم (زنجان)، فارس، کرمانشاه و قم."
+   },
+   "notes": {
+    "en": "Drought- and salt-tolerant once established; flowers need some winter chill to set fruit.",
+    "fa": "پس از استقرار مقاوم به خشکی و شوری؛ گل‌ها برای تشکیل میوه به کمی سرمای زمستان نیاز دارند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "spreading",
+    "blossom": [
+     5
+    ],
+    "blossomColor": "#efe9c8",
+    "fruit": [
+     10,
+     11
+    ],
+    "fruitColor": "#4a4a32",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Zard, Roghani, Mari (Iranian), Koroneiki",
+     "fa": "زرد، روغنی، ماری (ایرانی)، کرونیکی"
+    }
+   ],
+   "spacingM": 6.0
+  },
+  {
+   "id": "vitis-vinifera",
+   "scientificName": "Vitis vinifera",
+   "family": "Vitaceae",
+   "names": {
+    "fa": "انگور",
+    "en": "Grapevine"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts",
+    "hyrcanian"
+   ],
+   "status": "heritage",
+   "matureHeightM": 3.0,
+   "canopyDiameterM": 3.0,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "furrow",
+    "basin"
+   ],
+   "crop": "grape",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild vines grow in Hyrcanian forests; vineyards in Qazvin (Takestan), Malayer, Urmia, Kashmar and Kermanshah.",
+    "fa": "تاک وحشی در جنگل‌های هیرکانی می‌روید؛ تاکستان‌های قزوین (تاکستان)، ملایر، ارومیه، کاشمر و کرمانشاه."
+   },
+   "notes": {
+    "en": "Trained on trellises or along the ground; can be buried in winter where cold is severe.",
+    "fa": "روی داربست یا روی زمین تربیت می‌شود؛ در سرمای شدید در زمستان زیر خاک می‌رود."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "cropestimates",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "vine",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#6a3a6e",
+    "autumnColor": "#b04a3a"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Bidaneh Sefid, Asgari, Yaghuti (early), Rasha, Sahebi",
+     "fa": "بیدانهٔ سفید، عسکری، یاقوتی (زودرس)، رشه، صاحبی"
+    }
+   ],
+   "spacingM": 3.0
+  },
+  {
+   "id": "corylus-avellana",
+   "scientificName": "Corylus avellana",
+   "family": "Betulaceae",
+   "names": {
+    "fa": "فندق",
+    "en": "Hazelnut"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "hyrcanian",
+    "highlands"
+   ],
+   "status": "heritage",
+   "matureHeightM": 5.0,
+   "canopyDiameterM": 4.0,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -25,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    5.5,
+    7.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": "hazelnut",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Wild in Hyrcanian and Arasbaran forests; orchards in Eshkevarat (Gilan) and Ardabil.",
+    "fa": "خودرو در جنگل‌های هیرکانی و ارسباران؛ باغ‌های اشکورات (گیلان) و اردبیل."
+   },
+   "notes": {
+    "en": "Needs cool summers and steady moisture; catkins open in late winter.",
+    "fa": "به تابستان خنک و رطوبت پیوسته نیاز دارد؛ شاتون‌ها اواخر زمستان باز می‌شوند."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "cropestimates",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     8,
+     9
+    ],
+    "fruitColor": "#9a7a4a",
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 4.0
+  },
+  {
+   "id": "rosa-damascena",
+   "scientificName": "Rosa × damascena",
+   "family": "Rosaceae",
+   "names": {
+    "fa": "گل محمدی",
+    "en": "Damask rose"
+   },
+   "form": "shrub",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts"
+   ],
+   "status": "heritage",
+   "matureHeightM": 2.0,
+   "canopyDiameterM": 2.0,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.0
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow",
+    "basin"
+   ],
+   "crop": "damask_rose",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Kashan (Qamsar, Niasar), Fars (Meymand, Lalehzar in Kerman) and Azarbaijan.",
+    "fa": "کاشان (قمصر، نیاسر)، فارس (میمند)، لاله‌زار کرمان و آذربایجان."
+   },
+   "notes": {
+    "en": "Flowers are picked at dawn in May for rose water (golab); also a fragrant informal hedge.",
+    "fa": "گل‌ها در اردیبهشت هنگام سحر برای گلاب چیده می‌شوند؛ پرچینی معطر نیز هست."
+   },
+   "sources": [
+    "sabeti1994",
+    "rechinger",
+    "mozaffarian1996",
+    "wucols",
+    "cropestimates",
+    "sagheb2014"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     5
+    ],
+    "blossomColor": "#e27aa0",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "dormant",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Kashan (Qamsar) and Azarbaijan ecotypes",
+     "fa": "اکوتیپ‌های کاشان (قمصر) و آذربایجان"
+    }
+   ],
+   "spacingM": 2.0
+  },
+  {
+   "id": "camellia-sinensis",
+   "scientificName": "Camellia sinensis",
+   "family": "Theaceae",
+   "names": {
+    "fa": "چای",
+    "en": "Tea"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 1.5,
+   "canopyDiameterM": 1.5,
+   "growthRate": "slow",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -12,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "loamy"
+   ],
+   "phRange": [
+    4.5,
+    6.0
+   ],
+   "minSoilDepthCm": 80,
+   "shadeValue": "medium",
+   "irrigation": [
+    "drip",
+    "basin"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Lahijan, Langarud and Fuman in Gilan, and Tonekabon in Mazandaran.",
+    "fa": "لاهیجان، لنگرود و فومن در گیلان و تنکابن در مازندران."
+   },
+   "notes": {
+    "en": "Needs acid soil and over 1,200 mm of rain; unsuitable for the calcareous soils of the plateau.",
+    "fa": "به خاک اسیدی و بیش از ۱۲۰۰ میلی‌متر بارش نیاز دارد؛ برای خاک‌های آهکی فلات مناسب نیست."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     10,
+     11
+    ],
+    "blossomColor": "#fbf8f0",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.5
+  },
+  {
+   "id": "salvia-rosmarinus",
+   "scientificName": "Salvia rosmarinus",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "رزماری",
+    "en": "Rosemary"
+   },
+   "form": "shrub",
+   "leafHabit": "evergreen",
+   "zones": [
+    "central",
+    "zagros",
+    "deserts",
+    "khuzestan"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 1.2,
+   "canopyDiameterM": 1.2,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -10,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "micro_catchment"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Widely planted in parks and medians across Iranian cities.",
+    "fa": "در پارک‌ها و میانه‌های بلوارهای شهرهای ایران بسیار کاشته می‌شود."
+   },
+   "notes": {
+    "en": "Low-water evergreen hedge with blue winter flowers for bees; culinary herb.",
+    "fa": "پرچین همیشه‌سبز کم‌آب با گل‌های آبی زمستانه برای زنبورها؛ گیاه آشپزی."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "blossomColor": "#9fb3e6",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.2
+  },
+  {
+   "id": "lavandula-angustifolia",
+   "scientificName": "Lavandula angustifolia",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "اسطوخودوس",
+    "en": "Lavender"
+   },
+   "form": "groundcover",
+   "leafHabit": "evergreen",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.6,
+   "canopyDiameterM": 0.8,
+   "growthRate": "medium",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip"
+   ],
+   "crop": null,
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Planted in gardens and trial farms in Tehran, Isfahan, Mashhad and Kerman.",
+    "fa": "در باغ‌ها و مزارع آزمایشی تهران، اصفهان، مشهد و کرمان کاشته می‌شود."
+   },
+   "notes": {
+    "en": "Purple summer flowers for pollinators and essential oil; needs good drainage.",
+    "fa": "گل‌های بنفش تابستانه برای گرده‌افشان‌ها و اسانس؛ به زهکشی خوب نیاز دارد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "shrub",
+    "blossom": [
+     6,
+     7
+    ],
+    "blossomColor": "#9a7fcf",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "spring_autumn",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.8
+  },
+  {
+   "id": "crocus-sativus",
+   "scientificName": "Crocus sativus",
+   "family": "Iridaceae",
+   "names": {
+    "fa": "زعفران",
+    "en": "Saffron"
+   },
+   "form": "crop",
+   "leafHabit": "deciduous",
+   "zones": [
+    "deserts",
+    "central"
+   ],
+   "status": "heritage",
+   "matureHeightM": 0.2,
+   "canopyDiameterM": 0.15,
+   "growthRate": "slow",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -18,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "high",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "rocky"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "furrow",
+    "basin"
+   ],
+   "crop": "saffron",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Khorasan (Torbat-e Heydarieh, Qaen, Gonabad) produces most of the world's saffron; also Fars and Kerman.",
+    "fa": "خراسان (تربت‌حیدریه، قائن، گناباد) بیشتر زعفران جهان را تولید می‌کند؛ همچنین فارس و کرمان."
+   },
+   "notes": {
+    "en": "Corms are planted in summer, flowers open in October–November and the field yields for 5–7 years. Very water-efficient: irrigated mainly in autumn.",
+    "fa": "پیازها در تابستان کاشته می‌شوند، گل‌ها در مهر و آبان باز می‌شوند و مزرعه ۵ تا ۷ سال محصول می‌دهد. بسیار کم‌آب‌بر: بیشتر در پاییز آبیاری می‌شود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "high",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [
+     10,
+     11
+    ],
+    "blossomColor": "#9b6fd0",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "corm",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Corms of 8 g or more flower in the first year",
+     "fa": "پیازهای ۸ گرم یا بیشتر از سال نخست گل می‌دهند"
+    }
+   ],
+   "spacingM": 0.15
+  },
+  {
+   "id": "solanum-lycopersicum",
+   "scientificName": "Solanum lycopersicum",
+   "family": "Solanaceae",
+   "names": {
+    "fa": "گوجه‌فرنگی",
+    "en": "Tomato"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 1.2,
+   "canopyDiameterM": 0.6,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": 2,
+   "heatTolerance": "medium",
+   "salinityTolerance": "medium",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "tomato",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Grown across Iran: spring–summer on the plateau, autumn–winter in Bushehr, Jiroft and Khuzestan.",
+    "fa": "در سراسر ایران: بهار و تابستان در فلات، پاییز و زمستان در بوشهر، جیرفت و خوزستان."
+   },
+   "notes": {
+    "en": "Killed by frost and sets little fruit above about 35 °C; drip irrigation and mulch save much water.",
+    "fa": "با یخبندان از بین می‌رود و بالای حدود ۳۵ درجه میوهٔ کمی می‌بندد؛ آبیاری قطره‌ای و مالچ آب زیادی صرفه‌جویی می‌کند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [
+     5,
+     6
+    ],
+    "blossomColor": "#f2d23a",
+    "fruit": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "fruitColor": "#d8312a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 4
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.6
+  },
+  {
+   "id": "cucumis-sativus",
+   "scientificName": "Cucumis sativus",
+   "family": "Cucurbitaceae",
+   "names": {
+    "fa": "خیار",
+    "en": "Cucumber"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 1.0,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": 2,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "cucumber",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Grown in every province; greenhouses around Jiroft, Tehran and Isfahan.",
+    "fa": "در همهٔ استان‌ها؛ گلخانه‌های جیرفت، تهران و اصفهان."
+   },
+   "notes": {
+    "en": "Short season (about 3 months) and shallow roots; needs frequent light watering.",
+    "fa": "فصل رشد کوتاه (حدود ۳ ماه) و ریشهٔ سطحی؛ آبیاری سبک و پیاپی می‌خواهد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [
+     5,
+     6
+    ],
+    "blossomColor": "#f2d23a",
+    "fruit": [
+     6,
+     7,
+     8
+    ],
+    "fruitColor": "#3a7a2a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 3
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.0
+  },
+  {
+   "id": "solanum-melongena",
+   "scientificName": "Solanum melongena",
+   "family": "Solanaceae",
+   "names": {
+    "fa": "بادمجان",
+    "en": "Eggplant"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 1.0,
+   "canopyDiameterM": 0.7,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": 3,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "eggplant",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Warm plains: Khuzestan, Fars, Tehran, Isfahan and the Caspian lowlands.",
+    "fa": "دشت‌های گرم: خوزستان، فارس، تهران، اصفهان و جلگه‌های خزری."
+   },
+   "notes": {
+    "en": "Loves heat and needs a long warm season; a staple of Iranian cooking.",
+    "fa": "گرمادوست و نیازمند فصل گرم طولانی؛ از پایه‌های آشپزی ایرانی."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     7,
+     8,
+     9
+    ],
+    "fruitColor": "#3c1f4a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 5
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.7
+  },
+  {
+   "id": "capsicum-annuum",
+   "scientificName": "Capsicum annuum",
+   "family": "Solanaceae",
+   "names": {
+    "fa": "فلفل دلمه‌ای",
+    "en": "Sweet pepper"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.8,
+   "canopyDiameterM": 0.5,
+   "growthRate": "medium",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": 3,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "pepper",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mostly greenhouses and warm plains.",
+    "fa": "بیشتر گلخانه‌ها و دشت‌های گرم."
+   },
+   "notes": {
+    "en": "Needs steady moisture; flowers drop in hot dry wind.",
+    "fa": "به رطوبت پیوسته نیاز دارد؛ در باد گرم و خشک گل‌ها می‌ریزند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     7,
+     8,
+     9
+    ],
+    "fruitColor": "#3f9a3a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 5
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.5
+  },
+  {
+   "id": "citrullus-lanatus",
+   "scientificName": "Citrullus lanatus",
+   "family": "Cucurbitaceae",
+   "names": {
+    "fa": "هندوانه",
+    "en": "Watermelon"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "deserts",
+    "khuzestan",
+    "gulf",
+    "zagros"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.4,
+   "canopyDiameterM": 1.5,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": 3,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "watermelon",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Sistan, Kerman (Jiroft), Khuzestan, Golestan and Fars.",
+    "fa": "سیستان، جیرفت، خوزستان، گلستان و فارس."
+   },
+   "notes": {
+    "en": "Deep roots make it more drought-hardy than most vegetables; sprawling vines need space.",
+    "fa": "ریشهٔ عمیق آن را از بیشتر سبزی‌ها مقاوم‌تر به خشکی می‌کند؛ بوته‌های خزنده جای زیادی می‌خواهند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     7,
+     8
+    ],
+    "fruitColor": "#2f6b2f",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 4
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 1.5
+  },
+  {
+   "id": "cucumis-melo",
+   "scientificName": "Cucumis melo",
+   "family": "Cucurbitaceae",
+   "names": {
+    "fa": "خربزه و طالبی",
+    "en": "Melon (kharbozeh, talebi)"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "deserts",
+    "khuzestan",
+    "zagros"
+   ],
+   "status": "heritage",
+   "matureHeightM": 0.4,
+   "canopyDiameterM": 1.5,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": 3,
+   "heatTolerance": "high",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "melon",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Iran is a centre of melon diversity; famous types from Mashhad, Garmsar, Isfahan and Varamin.",
+    "fa": "ایران از مراکز تنوع خربزه است؛ رقم‌های نامدار مشهد، گرمسار، اصفهان و ورامین."
+   },
+   "notes": {
+    "en": "Sweetest with hot dry days and less water as fruit ripens.",
+    "fa": "با روزهای گرم و خشک و آب کمتر هنگام رسیدن، شیرین‌تر می‌شود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [
+     7,
+     8
+    ],
+    "fruitColor": "#d8c27a",
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 4
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Kharbozeh-ye Mashhadi, Garmak, Talebi Garmsar, Ghasri",
+     "fa": "خربزهٔ مشهدی، گرمک، طالبی گرمسار، قصری"
+    }
+   ],
+   "spacingM": 1.5
+  },
+  {
+   "id": "allium-cepa",
+   "scientificName": "Allium cepa",
+   "family": "Amaryllidaceae",
+   "names": {
+    "fa": "پیاز",
+    "en": "Onion"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 0.12,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -10,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "onion",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Isfahan, Hamedan, Bushehr (Dashtestan), Khuzestan and Jiroft.",
+    "fa": "اصفهان، همدان، دشتستان بوشهر، خوزستان و جیرفت."
+   },
+   "notes": {
+    "en": "Spring-sown on the cold plateau, autumn-sown in the warm south.",
+    "fa": "در فلات سرد بهاره و در جنوب گرم پاییزه کاشته می‌شود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "cool_annual",
+    "seasonMonths": 5
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.12
+  },
+  {
+   "id": "allium-sativum",
+   "scientificName": "Allium sativum",
+   "family": "Amaryllidaceae",
+   "names": {
+    "fa": "سیر",
+    "en": "Garlic"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros",
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.6,
+   "canopyDiameterM": 0.12,
+   "growthRate": "medium",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -15,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 30,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "garlic",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hamedan (Tuyserkan), Gilan and Mazandaran.",
+    "fa": "همدان (تویسرکان)، گیلان و مازندران."
+   },
+   "notes": {
+    "en": "Cloves are planted in autumn and need winter cold to form bulbs.",
+    "fa": "سیرچه‌ها در پاییز کاشته می‌شوند و برای تشکیل سوخ به سرمای زمستان نیاز دارند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "autumn_sown",
+    "seasonMonths": 8
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.12
+  },
+  {
+   "id": "solanum-tuberosum",
+   "scientificName": "Solanum tuberosum",
+   "family": "Solanaceae",
+   "names": {
+    "fa": "سیب‌زمینی",
+    "en": "Potato"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "highlands",
+    "central",
+    "zagros",
+    "deserts",
+    "khuzestan"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.6,
+   "canopyDiameterM": 0.5,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -1,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    5.5,
+    7.0
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "potato",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Hamedan, Ardabil, Isfahan (Fereydan), Kurdistan; winter crop in Jiroft and Dezful.",
+    "fa": "همدان، اردبیل، فریدن اصفهان و کردستان؛ کشت زمستانه در جیرفت و دزفول."
+   },
+   "notes": {
+    "en": "Tubers form best when nights are cool; heat above 30 °C cuts the harvest.",
+    "fa": "غده‌ها با شب‌های خنک بهتر تشکیل می‌شوند؛ گرمای بیش از ۳۰ درجه محصول را کم می‌کند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [
+     6
+    ],
+    "blossomColor": "#f4f1f6",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "cool_annual",
+    "seasonMonths": 3
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.5
+  },
+  {
+   "id": "lactuca-sativa",
+   "scientificName": "Lactuca sativa",
+   "family": "Asteraceae",
+   "names": {
+    "fa": "کاهو",
+    "en": "Lettuce"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.3,
+   "canopyDiameterM": 0.3,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -4,
+   "heatTolerance": "low",
+   "salinityTolerance": "low",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 20,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "lettuce",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Grown everywhere in the cool season.",
+    "fa": "در فصل خنک در همه‌جا کشت می‌شود."
+   },
+   "notes": {
+    "en": "A cool-season crop that bolts quickly in summer heat.",
+    "fa": "محصول فصل خنک که در گرمای تابستان زود به گل می‌رود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "cool_annual",
+    "seasonMonths": 2
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.3
+  },
+  {
+   "id": "spinacia-oleracea",
+   "scientificName": "Spinacia oleracea",
+   "family": "Amaranthaceae",
+   "names": {
+    "fa": "اسفناج",
+    "en": "Spinach"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan"
+   ],
+   "status": "heritage",
+   "matureHeightM": 0.3,
+   "canopyDiameterM": 0.15,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -10,
+   "heatTolerance": "low",
+   "salinityTolerance": "medium",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.5,
+    8.0
+   ],
+   "minSoilDepthCm": 20,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "spinach",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Spinach was first cultivated in ancient Persia; grown in the cool season everywhere.",
+    "fa": "اسفناج نخستین بار در ایران باستان کشت شد؛ در فصل خنک در همه‌جا کاشته می‌شود."
+   },
+   "notes": {
+    "en": "Very cold-hardy; sown in autumn on the plateau for winter and spring harvests.",
+    "fa": "بسیار مقاوم به سرما؛ در فلات پاییزه برای برداشت زمستان و بهار کاشته می‌شود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "cool_annual",
+    "seasonMonths": 3
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.15
+  },
+  {
+   "id": "ocimum-basilicum",
+   "scientificName": "Ocimum basilicum",
+   "family": "Lamiaceae",
+   "names": {
+    "fa": "ریحان",
+    "en": "Basil (reyhan)"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "zagros",
+    "hyrcanian",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 0.3,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": 3,
+   "heatTolerance": "high",
+   "salinityTolerance": "low",
+   "windTolerance": "low",
+   "soilTextures": [
+    "sandy",
+    "loamy"
+   ],
+   "phRange": [
+    6.0,
+    7.5
+   ],
+   "minSoilDepthCm": 20,
+   "shadeValue": "low",
+   "irrigation": [
+    "drip",
+    "furrow"
+   ],
+   "crop": "herbs",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Grown in kitchen gardens across Iran as part of sabzi-khordan.",
+    "fa": "در باغچه‌های سراسر ایران به عنوان بخشی از سبزی‌خوردن کشت می‌شود."
+   },
+   "notes": {
+    "en": "Warm-season herb cut several times; purple and green types.",
+    "fa": "سبزی فصل گرم که چند بار چیده می‌شود؛ رقم‌های بنفش و سبز."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 3
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.3
+  },
+  {
+   "id": "triticum-aestivum",
+   "scientificName": "Triticum aestivum",
+   "family": "Poaceae",
+   "names": {
+    "fa": "گندم",
+    "en": "Wheat"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts",
+    "khuzestan",
+    "hyrcanian",
+    "gulf"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 1.0,
+   "canopyDiameterM": 0.15,
+   "growthRate": "fast",
+   "waterNeed": "medium",
+   "cropCoefficient": 0.5,
+   "minTempC": -20,
+   "heatTolerance": "medium",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 60,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed",
+    "furrow",
+    "basin"
+   ],
+   "crop": "wheat",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Iran's main crop: rainfed in Kermanshah, Kurdistan, Hamedan and Azarbaijan; irrigated in Khuzestan, Fars, Golestan and Khorasan.",
+    "fa": "محصول اصلی ایران: دیم در کرمانشاه، کردستان، همدان و آذربایجان؛ آبی در خوزستان، فارس، گلستان و خراسان."
+   },
+   "notes": {
+    "en": "Autumn-sown wheat uses winter rain and is harvested in late spring (south) to summer (north-west).",
+    "fa": "گندم پاییزه از باران زمستان بهره می‌برد و از اواخر بهار (جنوب) تا تابستان (شمال‌غرب) برداشت می‌شود."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "autumn_sown",
+    "seasonMonths": 8
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Chamran-2 (warm south), Sirvan (temperate), Azar-2 (rainfed, cold)",
+     "fa": "چمران ۲ (جنوب گرم)، سیروان (معتدل)، آذر ۲ (دیم سرد)"
+    }
+   ],
+   "spacingM": 0.15
+  },
+  {
+   "id": "hordeum-vulgare",
+   "scientificName": "Hordeum vulgare",
+   "family": "Poaceae",
+   "names": {
+    "fa": "جو",
+    "en": "Barley"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts",
+    "khuzestan",
+    "gulf"
+   ],
+   "status": "heritage",
+   "matureHeightM": 0.9,
+   "canopyDiameterM": 0.15,
+   "growthRate": "fast",
+   "waterNeed": "low",
+   "cropCoefficient": 0.25,
+   "minTempC": -20,
+   "heatTolerance": "high",
+   "salinityTolerance": "high",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed",
+    "furrow",
+    "basin"
+   ],
+   "crop": "barley",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Domesticated in the Zagros foothills; grown everywhere, especially on saline land.",
+    "fa": "در دامنه‌های زاگرس اهلی شد؛ در همه‌جا، به‌ویژه زمین‌های شور، کشت می‌شود."
+   },
+   "notes": {
+    "en": "The most salt- and drought-tolerant cereal; matures earlier than wheat.",
+    "fa": "مقاوم‌ترین غله به شوری و خشکی؛ زودتر از گندم می‌رسد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "autumn_sown",
+    "seasonMonths": 7
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Nosrat (temperate), Khatam (saline land)",
+     "fa": "نصرت (معتدل)، خاتم (زمین شور)"
+    }
+   ],
+   "spacingM": 0.15
+  },
+  {
+   "id": "medicago-sativa",
+   "scientificName": "Medicago sativa",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "یونجه",
+    "en": "Alfalfa (yonjeh)"
+   },
+   "form": "crop",
+   "leafHabit": "deciduous",
+   "zones": [
+    "central",
+    "highlands",
+    "zagros",
+    "deserts"
+   ],
+   "status": "heritage",
+   "matureHeightM": 0.8,
+   "canopyDiameterM": 0.2,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": -25,
+   "heatTolerance": "medium",
+   "salinityTolerance": "medium",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.5,
+    8.5
+   ],
+   "minSoilDepthCm": 100,
+   "shadeValue": "low",
+   "irrigation": [
+    "basin",
+    "furrow",
+    "subsurface_drip"
+   ],
+   "crop": "alfalfa",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Alfalfa originated in Iran; grown for fodder in Hamedan, Isfahan, Azarbaijan and Khorasan.",
+    "fa": "یونجه بومی ایران است؛ برای علوفه در همدان، اصفهان، آذربایجان و خراسان کشت می‌شود."
+   },
+   "notes": {
+    "en": "Perennial fodder cut 4–7 times a year. Among the thirstiest crops; fixes nitrogen.",
+    "fa": "علوفهٔ چندساله که سالی ۴ تا ۷ بار چیده می‌شود. از پرآب‌برترین محصولات؛ تثبیت‌کنندهٔ نیتروژن."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [
+     5,
+     6,
+     7
+    ],
+    "blossomColor": "#7a5ab8",
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": "#c9952f"
+   },
+   "planting": {
+    "type": "cool_annual",
+    "seasonMonths": null
+   },
+   "annual": false,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.2
+  },
+  {
+   "id": "cicer-arietinum",
+   "scientificName": "Cicer arietinum",
+   "family": "Fabaceae",
+   "names": {
+    "fa": "نخود",
+    "en": "Chickpea"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "zagros",
+    "highlands",
+    "central"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 0.5,
+   "canopyDiameterM": 0.25,
+   "growthRate": "medium",
+   "waterNeed": "very_low",
+   "cropCoefficient": 0.1,
+   "minTempC": -8,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "medium",
+   "soilTextures": [
+    "sandy",
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    6.0,
+    8.5
+   ],
+   "minSoilDepthCm": 50,
+   "shadeValue": "low",
+   "irrigation": [
+    "rainfed"
+   ],
+   "crop": "chickpea",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Mostly rainfed in Kermanshah, Lorestan, Kurdistan and Azarbaijan.",
+    "fa": "بیشتر دیم در کرمانشاه، لرستان، کردستان و آذربایجان."
+   },
+   "notes": {
+    "en": "Grown on rain alone in the Zagros; fixes nitrogen for the next wheat crop.",
+    "fa": "در زاگرس تنها با باران کشت می‌شود؛ برای گندم سال بعد نیتروژن تثبیت می‌کند."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "low",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "cool_annual",
+    "seasonMonths": 4
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [],
+   "spacingM": 0.25
+  },
+  {
+   "id": "oryza-sativa",
+   "scientificName": "Oryza sativa",
+   "family": "Poaceae",
+   "names": {
+    "fa": "برنج",
+    "en": "Rice"
+   },
+   "form": "crop",
+   "leafHabit": "annual",
+   "zones": [
+    "hyrcanian"
+   ],
+   "status": "cultivated",
+   "matureHeightM": 1.0,
+   "canopyDiameterM": 0.25,
+   "growthRate": "fast",
+   "waterNeed": "high",
+   "cropCoefficient": 0.8,
+   "minTempC": 5,
+   "heatTolerance": "medium",
+   "salinityTolerance": "low",
+   "windTolerance": "low",
+   "soilTextures": [
+    "loamy",
+    "clayey"
+   ],
+   "phRange": [
+    5.5,
+    7.0
+   ],
+   "minSoilDepthCm": 40,
+   "shadeValue": "low",
+   "irrigation": [
+    "basin"
+   ],
+   "crop": "rice",
+   "plannerEligible": true,
+   "distribution": {
+    "en": "Gilan, Mazandaran and Golestan paddies; also Fars and Khuzestan.",
+    "fa": "شالیزارهای گیلان، مازندران و گلستان؛ همچنین فارس و خوزستان."
+   },
+   "notes": {
+    "en": "Flooded paddies use 10,000–15,000 m³ per hectare. Rice cultivation outside the Caspian region strains groundwater.",
+    "fa": "شالیزارهای غرقابی ۱۰ تا ۱۵ هزار مترمکعب آب در هکتار مصرف می‌کنند. کشت برنج بیرون از منطقهٔ خزری بر آب زیرزمینی فشار می‌آورد."
+   },
+   "sources": [
+    "ecocrop",
+    "cropestimates"
+   ],
+   "confidence": "medium",
+   "verified": false,
+   "phenology": {
+    "shape": "crop",
+    "blossom": [],
+    "blossomColor": null,
+    "fruit": [],
+    "fruitColor": null,
+    "autumnColor": null
+   },
+   "planting": {
+    "type": "warm_annual",
+    "seasonMonths": 5
+   },
+   "annual": true,
+   "grafted": false,
+   "varieties": [
+    {
+     "en": "Hashemi, Tarom, Ali-Kazemi (aromatic); Shiroudi (high-yield)",
+     "fa": "هاشمی، طارم، علی‌کاظمی (معطر)؛ شیرودی (پرمحصول)"
+    }
+   ],
+   "spacingM": 0.25
   }
  ]
 }

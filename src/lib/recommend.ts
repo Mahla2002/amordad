@@ -1,4 +1,6 @@
+import { plantingMonths } from "./calendar";
 import type { SiteAssessment, SoilTexture, Species, SpeciesScore, Tolerance } from "./types";
+import { monthlySupply } from "./water";
 
 const SOIL_DEPTH_CM = { shallow: 40, medium: 80, deep: 150 } as const;
 const WATER_POINTS = { very_low: 30, low: 22, medium: 10, high: 0 } as const;
@@ -17,6 +19,8 @@ export interface SiteConditions {
   aridityIndex: number;
   soilDepthCm: number;
   texture: SoilTexture | null;
+  /** Irrigation water per month (m³) when the person described their sources; null when unknown. */
+  supplyM3: number[] | null;
 }
 
 export function deriveConditions(site: SiteAssessment): SiteConditions {
@@ -39,7 +43,27 @@ export function deriveConditions(site: SiteAssessment): SiteConditions {
     aridityIndex: annualEt0Mm > 0 ? annualPrecipMm / annualEt0Mm : 1,
     soilDepthCm: SOIL_DEPTH_CM[site.answers.soilDepth],
     texture,
+    supplyM3: waterKnown(site) ? monthlySupply(site.answers.water!.sources, c) : null,
   };
+}
+
+export const waterKnown = (site: SiteAssessment) =>
+  Boolean(site.answers.water && (site.answers.water.rainOnly || site.answers.water.sources.length));
+
+/**
+ * Share of a species' peak-month need that the site's water could meet if it were planted at a typical cover
+ * (35% of the site for woody plants, 10% for crops). Null when water is unknown.
+ */
+export function waterCoverage(species: Species, site: SiteAssessment, cond = deriveConditions(site)): number | null {
+  if (!cond.supplyM3) return null;
+  let worst = Infinity;
+  for (const m of site.climate) {
+    const net = Math.max(0, m.et0Mm * species.cropCoefficient - 0.7 * m.precipitationMm) / 1000;
+    if (net <= 0) continue;
+    const need = (net * site.areaM2 * (species.form === "crop" ? 0.1 : 0.35)) / 0.9;
+    worst = Math.min(worst, cond.supplyM3[m.month - 1] / need);
+  }
+  return Number.isFinite(worst) ? worst : 1;
 }
 
 /** Required tolerance level (0 low, 1 medium, 2 high) for a stress. */
@@ -57,9 +81,16 @@ export function scoreSpecies(species: Species, site: SiteAssessment, cond = deri
 
   if (!species.plannerEligible) fail("habitat.special");
 
+  // Annual crops dodge winter and peak heat by their sowing date: they need a growing window instead.
+  const annual = species.annual;
+  if (annual && !plantingMonths(species, site.climate).length) fail("season.none");
+  else if (annual) reasons.push({ key: "season.ok" });
+
   // Cold: compare hardiness with the lowest temperature on record.
-  const coldMargin = cond.extremeMinC - species.minTempC;
-  if (coldMargin < -2) fail("frost.fail", species.minTempC);
+  const coldMargin = annual ? 99 : cond.extremeMinC - species.minTempC;
+  if (annual) {
+    // handled above
+  } else if (coldMargin < -2) fail("frost.fail", species.minTempC);
   else if (coldMargin < 2) {
     score -= 15;
     reasons.push({ key: "frost.weak", value: species.minTempC });
@@ -67,7 +98,7 @@ export function scoreSpecies(species: Species, site: SiteAssessment, cond = deri
 
   // Heat.
   const heat = cond.extremeMaxC >= 44 || cond.hottestMaxC >= 38 ? "severe" : cond.hottestMaxC >= 32 ? "moderate" : "none";
-  const heatGap = need(heat) - LEVEL[species.heatTolerance];
+  const heatGap = annual ? 0 : need(heat) - LEVEL[species.heatTolerance];
   if (heatGap >= 2) fail("heat.fail");
   else if (heatGap === 1) {
     score -= 15;
@@ -115,19 +146,55 @@ export function scoreSpecies(species: Species, site: SiteAssessment, cond = deri
   const waterWeight = goals.includes("water") ? 2 : 1;
   score += WATER_POINTS[species.waterNeed] * waterWeight;
   reasons.push({ key: `water.${species.waterNeed}` });
-  if (species.waterNeed === "high") {
+  if (species.waterNeed === "high" && !cond.supplyM3) {
     if (cond.aridityIndex < 0.2) fail("water.tooArid");
     else if (cond.aridityIndex < 0.5) score -= 25;
   }
+  // The person's own water supply, when known.
+  const rainfedOk = species.irrigation.includes("rainfed") && (cond.aridityIndex >= 0.25 || species.waterNeed === "very_low");
+  if (cond.supplyM3) {
+    const total = cond.supplyM3.reduce((a, b) => a + b, 0);
+    if (total <= 0) {
+      if (rainfedOk) reasons.push({ key: "water.rainfedOk" });
+      else fail("water.rainOnly");
+    } else {
+      const cov = waterCoverage(species, site, cond) ?? 1;
+      if (rainfedOk || cov >= 1) {
+        score += 10;
+        reasons.push({ key: "water.supplyOk" });
+      } else if (cov >= 0.4) {
+        score -= Math.round(15 * (1 - cov));
+        reasons.push({ key: "water.supplyLimited" });
+      } else {
+        score -= 25;
+        reasons.push({ key: "water.supplyShort" });
+      }
+    }
+  }
 
   // Belonging: plants native to this climate zone come first.
+  const cultivated = species.status === "cultivated";
   if (species.zones.includes(site.zone)) {
-    score += 15;
-    reasons.push({ key: "native.zone" });
+    score += cultivated ? 8 : 15;
+    reasons.push({ key: cultivated ? "grown.zone" : "native.zone" });
   } else {
     score -= 10;
-    reasons.push({ key: "native.other" });
+    reasons.push({ key: cultivated ? "grown.other" : "native.other" });
   }
+
+  // Design priorities nudge the choice of plants.
+  const pr = site.answers.priorities ?? [];
+  const weight = (p: (typeof pr)[number]) => (pr.includes(p) ? (pr.indexOf(p) === 0 ? 1.5 : 1) : 0);
+  const ph2 = species.phenology;
+  if (weight("aesthetics") && (ph2.blossomColor || (ph2.autumnColor && ph2.autumnColor !== "#c9952f"))) {
+    score += 6 * weight("aesthetics");
+    reasons.push({ key: ph2.blossomColor ? "look.blossom" : "look.autumn" });
+  }
+  if (weight("shade") && species.form === "tree") score += SHADE_POINTS[species.shadeValue] * 0.4 * weight("shade");
+  if (weight("productivity") && species.crop) score += 8 * weight("productivity");
+  if (weight("irrigation")) score += WATER_POINTS[species.waterNeed] * 0.3 * weight("irrigation");
+  if (weight("biodiversity") && !cultivated) score += 5 * weight("biodiversity");
+  if (weight("maintenance") && species.growthRate === "slow" && species.form !== "crop") score += 3 * weight("maintenance");
 
   // Goals.
   let goalPoints = 0;
@@ -152,7 +219,7 @@ export function scoreSpecies(species: Species, site: SiteAssessment, cond = deri
   }
   score += goalPoints;
 
-  const best = 50 + 5 + 5 + WATER_POINTS.very_low * waterWeight + 15 + goalMax;
+  const best = 50 + 5 + 5 + WATER_POINTS.very_low * waterWeight + 15 + goalMax + (cond.supplyM3 ? 10 : 0);
   return { species, score: Math.max(0, Math.min(100, Math.round((score / best) * 100))), reasons, excluded };
 }
 
@@ -172,15 +239,21 @@ export function choosePalette(
   goals: SiteAssessment["answers"]["goals"] = [],
   max = { tree: 4, shrub: 3, groundcover: 2 },
 ): SpeciesScore[] {
-  const ok = ranked.filter((r) => !r.excluded);
+  const farming = goals.includes("agriculture");
+  // Vegetables and field crops only come in with an agriculture goal; cultivated fruit trees only via that goal too.
+  const ok = ranked.filter((r) => !r.excluded && (farming || (r.species.status !== "cultivated" && r.species.form !== "crop")));
   const picked: SpeciesScore[] = [];
-  if (goals.includes("agriculture")) picked.push(...ok.filter((r) => r.species.crop).slice(0, 2));
+  if (farming) picked.push(...ok.filter((r) => r.species.crop && r.species.form !== "crop").slice(0, 2));
   for (const form of ["tree", "shrub", "groundcover"] as const) {
     for (const r of ok) {
       if (picked.filter((p) => p.species.form === form).length >= max[form]) break;
       if (r.species.form === form && !picked.includes(r)) picked.push(r);
     }
   }
-  const order = { tree: 0, shrub: 1, groundcover: 2 };
+  if (farming) {
+    const bed = ok.find((r) => r.species.form === "crop");
+    if (bed) picked.push(bed);
+  }
+  const order = { tree: 0, shrub: 1, groundcover: 2, crop: 3 };
   return picked.sort((a, b) => order[a.species.form] - order[b.species.form] || b.score - a.score);
 }
