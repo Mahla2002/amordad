@@ -3,8 +3,7 @@
 import { getLabels } from "@/i18n/labels";
 import { formatNumber, type Lang } from "@/i18n/locales";
 import { getPlan } from "@/i18n/plan";
-import { LAND_USES, PRIORITIES } from "@/lib/plan";
-import type { MonthlyClimate, Priority, SiteAnswers, WaterSource, WaterSourceType } from "@/lib/types";
+import type { MonthlyClimate, SiteAnswers, WaterSource, WaterSourceType } from "@/lib/types";
 import { defaultSource, monthlySupply, SOURCE_TYPES } from "@/lib/water";
 
 type SetAnswers = (fn: (a: SiteAnswers) => SiteAnswers) => void;
@@ -147,58 +146,6 @@ export function WaterStep({
           )}
         </>
       )}
-    </div>
-  );
-}
-
-export function LandUseStep({ lang, answers, setAnswers }: { lang: Lang; answers: SiteAnswers; setAnswers: SetAnswers }) {
-  const t = getPlan(lang);
-  const n = (x: number) => formatNumber(x, lang);
-  const pr = answers.priorities ?? [];
-  const toggle = (p: Priority) =>
-    setAnswers((a) => {
-      const list = a.priorities ?? [];
-      return { ...a, priorities: list.includes(p) ? list.filter((x) => x !== p) : [...list, p] };
-    });
-  const use = answers.landUse ?? "residential";
-  return (
-    <div className="flex flex-col gap-3">
-      <span className="text-sm text-ink/75">{t.landUse}</span>
-      <div className="grid grid-cols-2 gap-2">
-        {LAND_USES.map((u) => (
-          <button
-            key={u}
-            onClick={() => setAnswers((a) => ({ ...a, landUse: u }))}
-            aria-pressed={use === u}
-            className={`rounded-xl px-3 py-2 text-start text-sm transition ${
-              use === u ? "bg-forest text-sand shadow-sm" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
-            }`}
-          >
-            {t.landUses[u]}
-          </button>
-        ))}
-      </div>
-      <p className="text-xs text-ink/60">{t.landUseNotes[use]}</p>
-      <span className="mt-1 text-sm text-ink/75">{t.prioritiesTitle}</span>
-      <p className="-mt-2 text-xs text-ink/55">{t.prioritiesHelp}</p>
-      <div className="flex flex-wrap gap-2">
-        {PRIORITIES.map((p) => {
-          const i = pr.indexOf(p);
-          return (
-            <button
-              key={p}
-              onClick={() => toggle(p)}
-              aria-pressed={i >= 0}
-              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition ${
-                i >= 0 ? "bg-sage text-paper" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
-              }`}
-            >
-              {i >= 0 && <span className="grid h-5 w-5 place-items-center rounded-full bg-paper text-[11px] font-bold text-sage">{n(i + 1)}</span>}
-              {t.priorities[p]}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 }

@@ -177,7 +177,8 @@ export interface WaterSource {
   months: number[];
 }
 
-export type LandUse = "residential" | "playground" | "hospital" | "commercial" | "agricultural" | "park";
+/** A purpose id from `purposes.ts` (older plans used six of them: residential, playground, hospital, commercial, agricultural, park). */
+export type LandUse = string;
 export type Priority =
   | "aesthetics"
   | "shade"

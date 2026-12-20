@@ -1,14 +1,14 @@
 "use client";
 
 import type { Feature, Polygon } from "geojson";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { SpeciesDetail } from "@/components/plants/SpeciesDetail";
 import { getLabels } from "@/i18n/labels";
 import { formatNumber, type Lang } from "@/i18n/locales";
 import { getMyLand } from "@/i18n/myland";
-import { crops, soilById, speciesById, zoneById } from "@/lib/data";
+import { getPlan } from "@/i18n/plan";
+import { getStudio } from "@/i18n/studio";
+import { crops, speciesById } from "@/lib/data";
 import {
   COOLING_COVER_THRESHOLD,
   forecastYear,
@@ -17,88 +17,52 @@ import {
   type PlantInstance,
   type Range,
 } from "@/lib/forecast";
-import type { LayoutId } from "@/lib/blueprint";
-import { plantingMonths } from "@/lib/calendar";
-import { waterShareFor, type PlanItem, type PlanSuggestion } from "@/lib/plan";
-import { savePlan, newPlanId } from "@/lib/plans";
-import { deriveConditions } from "@/lib/recommend";
-import type { Blueprint, ExistingPlant, SiteAnswers, SiteAssessment, Species, SpeciesScore } from "@/lib/types";
-import { getPlan } from "@/i18n/plan";
+import { waterShareFor } from "@/lib/plan";
+import { newPlanId, savePlan, type SavedPlan } from "@/lib/plans";
+import type { Blueprint, ExistingPlant, SiteAnswers, SiteAssessment, Species } from "@/lib/types";
 import { IrrigationDesign } from "./IrrigationDesign";
-import { LayoutPicker } from "./LayoutPicker";
-import { MonthChips } from "@/components/plants/MonthChips";
-import { PlanEditor } from "./PlanEditor";
-import type { Season } from "./Scene3D";
 
-const Scene3D = dynamic(() => import("./Scene3D"), {
-  ssr: false,
-  loading: () => <div className="h-full w-full animate-pulse bg-sand" />,
-});
+type Season = "spring" | "summer" | "autumn" | "winter";
+const SEASONS: Season[] = ["spring", "summer", "autumn", "winter"];
 
-export interface Result {
-  site: SiteAssessment;
-  ranked: SpeciesScore[];
-  palette: SpeciesScore[];
-}
-
-export interface PlanState {
-  blueprint: Blueprint;
-  suggestion: PlanSuggestion;
-  requested: Record<string, number>;
-  species: Species[];
-}
-
-interface PlanProps {
+interface SaveProps {
   id: string | null;
   name: string;
   setName: (n: string) => void;
   existing: ExistingPlant[];
   answers: SiteAnswers;
+  studio: NonNullable<SavedPlan["result"]>["studio"];
   onSaved: (id: string, list: ReturnType<typeof savePlan>) => void;
 }
 
-const SEASONS: Season[] = ["spring", "summer", "autumn", "winter"];
-const SEASON_MONTH: Record<Season, number> = { spring: 4, summer: 7, autumn: 11, winter: 1 };
-
+/** Growth, harvest and water outcomes of the current design, plus saving. */
 export function Results({
   lang,
-  result,
-  plan: planState,
-  items,
-  setItems,
-  layout,
-  setLayout,
+  site,
+  blueprint,
+  chosen,
   instances,
   colorFor,
   boundary,
   saved: plan,
 }: {
   lang: Lang;
-  result: Result;
-  plan: PlanState;
-  items: PlanItem[];
-  setItems: (fn: (items: PlanItem[]) => PlanItem[]) => void;
-  layout: LayoutId;
-  setLayout: (l: LayoutId) => void;
+  site: SiteAssessment;
+  blueprint: Blueprint;
+  chosen: Species[];
   instances: PlantInstance[];
   colorFor: (id: string) => string;
   boundary: Feature<Polygon>;
-  saved: PlanProps;
+  saved: SaveProps;
 }) {
   const t = getMyLand(lang);
   const tp = getPlan(lang);
+  const ts = getStudio(lang);
   const L = getLabels(lang);
+  void L;
   const n = (x: number, d = 0) => formatNumber(x, lang, d);
   const u = lang === "fa" ? { kg: "کیلوگرم", m: "متر", m2: "متر مربع" } : { kg: "kg", m: "m", m2: "m²" };
-  const { site, ranked, palette } = result;
-  const { blueprint } = planState;
-  const chosen = planState.species;
-  const cond = deriveConditions(site);
-  const zone = zoneById.get(site.zone)!;
-  const [detail, setDetail] = useState<Species | null>(null);
   const [year, setYear] = useState(10);
-  const [month, setMonth] = useState(7);
-  const season: Season = month >= 3 && month <= 5 ? "spring" : month >= 6 && month <= 8 ? "summer" : month >= 9 && month <= 11 ? "autumn" : "winter";
   const [savedFlash, setSavedFlash] = useState(false);
 
   const groundcover = useMemo(
@@ -119,13 +83,6 @@ export function Results({
     [instances, groundcover, site.areaM2],
   );
   const benefits = useMemo(() => seasonalBenefits(instances, site.climate.map((m) => m.et0Mm)), [instances, site.climate]);
-  const soilGroup = site.soil.wrbClass ? soilById.get(site.soil.wrbClass.toLowerCase()) : undefined;
-  const reasonText = (r: { key: string; value?: string | number }) =>
-    (t.reasons[r.key] ?? tp.reasons[r.key] ?? r.key).replace("{value}", r.value != null ? n(Number(r.value), 1) : "");
-  const others = ranked.filter((r) => !palette.includes(r));
-  const inPlan = (id: string) => items.some((i) => i.speciesId === id);
-  const toggleInPlan = (id: string) =>
-    setItems((list) => (list.some((i) => i.speciesId === id) ? list.filter((i) => i.speciesId !== id) : [...list, { speciesId: id, count: null }]));
   const saving = blueprint.lawnAnnualLitres ? Math.round((1 - blueprint.annualLitres / blueprint.lawnAnnualLitres) * 100) : 0;
   const existingCount = instances.filter((i) => i.existing).length;
 
@@ -138,7 +95,7 @@ export function Results({
       boundary,
       answers: plan.answers,
       existing: plan.existing,
-      result: { site, paletteIds: palette.map((p) => p.species.id), blueprint, items, layout },
+      result: { site, paletteIds: chosen.map((s) => s.id), blueprint, studio: plan.studio },
     });
     plan.onSaved(id, list);
     setSavedFlash(true);
@@ -147,209 +104,11 @@ export function Results({
 
   return (
     <div className="flex flex-col">
-      {/* Site */}
-      <section className="bg-forest text-sand">
-        <div className="mx-auto max-w-6xl px-5 py-12">
-          <h2 className="font-display text-3xl font-bold">{t.siteTitle}</h2>
-          {site.warnings.map((w) => (
-            <p key={w} className="mt-4 rounded-xl bg-ochre/20 p-3 text-sm text-sand">
-              {t[w as "outsideIran" | "climateUnavailable" | "soilUnavailable"]}
-            </p>
-          ))}
-          <div className="mt-6 grid gap-6 md:grid-cols-[1fr_2fr]">
-            <Link
-              href={`/${lang}/plants/${zone.id}`}
-              className="rounded-2xl bg-sand/10 p-5 transition hover:bg-sand/15"
-            >
-              <div className="text-xs text-sand/70">{t.zone}</div>
-              <div className="mt-1 flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full" style={{ backgroundColor: zone.color }} />
-                <span className="font-display text-xl font-semibold">{zone.name[lang]}</span>
-              </div>
-              <div className="mt-3 text-xs text-sand/70">{t.koppen}</div>
-              <div className="font-mono text-lg">{site.koppen ?? "—"}</div>
-            </Link>
-            <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-              <Stat label={t.area} value={`${n(site.areaM2)} m²`} />
-              {site.elevationM != null && <Stat label={t.elevation} value={`${n(site.elevationM)} m`} />}
-              <Stat label={t.hottest} value={`${n(cond.hottestMaxC, 1)} °C`} />
-              <Stat label={t.coldest} value={`${n(cond.coldestMinC, 1)} °C`} />
-              {site.absoluteMinC != null && site.absoluteMaxC != null && (
-                <Stat label={t.extremes} value={`${n(site.absoluteMinC, 1)} … ${n(site.absoluteMaxC, 1)} °C`} />
-              )}
-              <Stat label={t.rain} value={`${n(cond.annualPrecipMm)} mm`} />
-              <Stat label={t.et0} value={`${n(cond.annualEt0Mm)} mm`} />
-              <Stat label={t.aridity} value={n(cond.aridityIndex, 2)} />
-              {site.soil.clayPct != null && (
-                <Stat
-                  label={t.soil}
-                  value={`${n(site.soil.clayPct)}% ${t.clay} · ${n(site.soil.sandPct ?? 0)}% ${t.sand}${site.soil.ph != null ? ` · pH ${n(site.soil.ph, 1)}` : ""}`}
-                />
-              )}
-              {site.soil.wrbClass && (
-                <Stat
-                  label={t.soilClass}
-                  value={`${soilGroup ? soilGroup.name[lang] : site.soil.wrbClass}${site.soil.wrbProbability != null ? ` · ${n(site.soil.wrbProbability)}% ${t.probability}` : ""}`}
-                  href={soilGroup ? `/${lang}/soils#${soilGroup.id}` : undefined}
-                />
-              )}
-            </dl>
-          </div>
-          <p className="mt-5 text-xs text-sand/60">{t.dataNote}</p>
-        </div>
-      </section>
-
-      {/* Plants */}
-      <section className="mx-auto w-full max-w-6xl px-5 py-12">
-        <h2 className="font-display text-3xl font-bold text-forest">{t.plantsTitle}</h2>
-        <p className="mt-2 text-sm text-ink/65">{t.plantsNote}</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {palette.map((p) => {
-            const on = inPlan(p.species.id);
-            return (
-              <div
-                key={p.species.id}
-                className={`flex flex-col gap-2 rounded-2xl bg-paper p-5 text-start shadow-sm ring-1 transition hover:shadow-md ${on ? "ring-forest/25" : "ring-forest/10 opacity-70"}`}
-              >
-                <button onClick={() => setDetail(p.species)} className="flex items-start justify-between gap-3 text-start">
-                  <div className="flex items-center gap-2">
-                    <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ backgroundColor: colorFor(p.species.id) }} />
-                    <div>
-                      <div className="font-display font-semibold text-forest">{p.species.names[lang]}</div>
-                      <div className="text-xs italic text-ink/55" dir="ltr">
-                        {p.species.scientificName}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="text-end">
-                    <div className="font-display text-xl font-bold text-clay">{n(p.score)}</div>
-                    <div className="text-[10px] text-ink/50">{t.fit}</div>
-                  </div>
-                </button>
-                <div className="text-xs text-ink/60">
-                  {L.form[p.species.form]} ·{" "}
-                  {blueprint.bedsM2?.[p.species.id] != null
-                    ? `${n(blueprint.bedsM2[p.species.id])} m²`
-                    : `${n(blueprint.counts[p.species.id] ?? 0)} ${t.plants}`}
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-ink/60">
-                  <span>{tp.plantIn}:</span>
-                  <MonthChips months={plantingMonths(p.species, site.climate)} lang={lang} />
-                </div>
-                <ul className="mt-1 flex flex-wrap gap-1.5">
-                  {p.reasons.map((r) => (
-                    <li key={r.key} className="rounded-full bg-sand px-2 py-0.5 text-[11px] text-ink/75">
-                      {reasonText(r)}
-                    </li>
-                  ))}
-                </ul>
-                <button
-                  onClick={() => toggleInPlan(p.species.id)}
-                  aria-pressed={on}
-                  className={`no-print mt-auto self-start rounded-full px-3 py-1 text-xs transition ${on ? "bg-forest text-sand" : "text-forest ring-1 ring-forest/25 hover:bg-forest/5"}`}
-                >
-                  {on ? `✓ ${tp.selected}` : `+ ${tp.addPlant.replace("…", "")}`}
-                </button>
-              </div>
-            );
-          })}
-        </div>
-        <details className="no-print mt-6 text-sm">
-          <summary className="cursor-pointer text-forest">{t.otherSpecies}</summary>
-          <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
-            {others.map((o) => (
-              <li key={o.species.id} className={o.excluded ? "text-ink/40" : "text-ink/75"}>
-                {o.species.names[lang]} ·{" "}
-                {o.excluded
-                  ? `${t.notSuitable}: ${o.reasons
-                      .filter((r) => /fail|depth|\.ph$|tooArid|habitat|season\.none|rainOnly/.test(r.key))
-                      .map(reasonText)
-                      .join(lang === "fa" ? "، " : ", ")}`
-                  : `${t.fit} ${n(o.score)}`}
-              </li>
-            ))}
-          </ul>
-        </details>
-      </section>
-
-      {/* Plan and layout */}
-      <section className="mx-auto w-full max-w-6xl px-5 pb-12">
-        <PlanEditor
-          lang={lang}
-          site={site}
-          ranked={ranked}
-          items={items}
-          setItems={setItems}
-          plan={planState}
-          colorFor={colorFor}
-          water={water}
-          onDetail={setDetail}
-        />
-        <LayoutPicker lang={lang} site={site} layout={layout} setLayout={setLayout} />
-      </section>
-
-      {/* 3D and forecast */}
       <section className="bg-sand/60">
         <div className="mx-auto max-w-6xl px-5 py-12">
-          <h2 className="font-display text-3xl font-bold text-forest">{t.sceneTitle}</h2>
-          <p className="mt-1 text-sm text-ink/60">{t.sceneHelp}</p>
+          <h2 className="font-display text-3xl font-bold text-forest">{ts.outcomesTitle}</h2>
           <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
             <div className="flex flex-col gap-4">
-              <div className="h-[460px] overflow-hidden rounded-2xl bg-paper shadow-sm ring-1 ring-forest/10 md:h-[540px]">
-                <Scene3D
-                  plants={instances}
-                  groundcover={groundcover}
-                  boundary={boundary.geometry.coordinates[0] as [number, number][]}
-                  centroid={site.centroid}
-                  year={year}
-                  month={month}
-                  climate={site.climate}
-                  features={blueprint.features}
-                  bedsM2={blueprint.bedsM2 ?? {}}
-                  lang={lang}
-                  labels={{
-                    planned: t.planned,
-                    existing: t.existing,
-                    age: t.ageNow,
-                    height: t.heightNow,
-                    canopy: t.canopyNow,
-                    yrs: t.yearsShort,
-                    blossom: tp.legendBlossom,
-                    fruit: tp.legendFruit,
-                    bare: tp.legendBare,
-                  }}
-                />
-              </div>
-              <div className="no-print flex flex-col gap-2">
-                <div className="flex flex-wrap gap-2">
-                  {SEASONS.map((s) => (
-                    <button
-                      key={s}
-                      onClick={() => setMonth(SEASON_MONTH[s])}
-                      className={`flex-1 rounded-full px-4 py-2 text-sm transition ${
-                        season === s ? "bg-forest text-sand" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
-                      }`}
-                    >
-                      {t.seasons[s]}
-                    </button>
-                  ))}
-                </div>
-                <div className="grid grid-cols-12 gap-1" dir="ltr" role="group" aria-label={tp.month}>
-                  {L.months.map((m, i) => (
-                    <button
-                      key={m}
-                      onClick={() => setMonth(i + 1)}
-                      title={L.monthsAlt[i] || L.monthsLong[i]}
-                      aria-pressed={month === i + 1}
-                      className={`rounded-md py-1 text-[11px] transition ${
-                        month === i + 1 ? "bg-sage text-paper" : "bg-paper text-ink/60 ring-1 ring-forest/10 hover:text-forest"
-                      }`}
-                    >
-                      {m}
-                    </button>
-                  ))}
-                </div>
-              </div>
               <div className="no-print rounded-2xl bg-paper p-5 ring-1 ring-forest/10">
                 <div className="flex items-baseline justify-between">
                   <span className="text-sm text-ink/65">{t.year}</span>
@@ -562,24 +321,7 @@ export function Results({
         </div>
       </section>
 
-      {detail && <SpeciesDetail species={detail} lang={lang} onClose={() => setDetail(null)} />}
     </div>
-  );
-}
-
-function Stat({ label, value, href }: { label: string; value: string; href?: string }) {
-  const body = (
-    <>
-      <dt className="text-xs text-sand/65">{label}</dt>
-      <dd className="mt-0.5 font-medium">{value}</dd>
-    </>
-  );
-  return href ? (
-    <Link href={href} className="rounded-xl bg-sand/10 p-3 transition hover:bg-sand/15">
-      {body}
-    </Link>
-  ) : (
-    <div className="rounded-xl bg-sand/10 p-3">{body}</div>
   );
 }
 
