@@ -58,7 +58,7 @@ interface PlanProps {
 }
 
 const SEASONS: Season[] = ["spring", "summer", "autumn", "winter"];
-const SEASON_MONTH: Record<Season, number> = { spring: 4, summer: 7, autumn: 10, winter: 1 };
+const SEASON_MONTH: Record<Season, number> = { spring: 4, summer: 7, autumn: 11, winter: 1 };
 
 export function Results({
   lang,

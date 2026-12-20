@@ -11,6 +11,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     { href: `/${lang}/plants`, label: t.nav.plants },
     { href: `/${lang}/soils`, label: t.nav.soils },
     { href: `/${lang}/my-land`, label: t.nav.myLand },
+    { href: `/${lang}/my-city`, label: t.nav.myCity },
     { href: `/${lang}/contact`, label: t.nav.contact },
   ];
   return (

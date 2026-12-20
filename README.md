@@ -7,9 +7,10 @@ Amordad helps citizens, gardeners and planners across **Iran** plant **native, c
 | Page | What it does |
 | --- | --- |
 | Home (`/fa`, `/en`) | Introduces Amordad in the palette and identity of the vision deck. |
-| Native plants (`/plants`) | Seven climate zones of Iran on a map. Each zone lists its native trees, shrubs and groundcovers with distribution, water needs (WUCOLS), irrigation methods, soil needs and tolerances. |
+| Native plants (`/plants`) | Seven climate zones of Iran on a map. Each zone lists its native trees, shrubs and groundcovers with distribution, water needs (WUCOLS), irrigation methods, soil needs, tolerances and planting months. `/plants/all` lists all 126 plants, including fruit trees, citrus, vegetables and field crops, with planting calendars, varieties and harvest ranges. |
 | Soils (`/soils`) | Eleven WRB reference soil groups with USDA equivalents: where they occur in Iran, characteristics, suitable plants and irrigation. |
-| My land (`/my-land`) | Define land by drawing or by coordinates, add existing trees, choose goals, then get a site assessment, ranked species, a planting layout, an interactive low-poly 3D model with four seasons and a 50-year timeline, forecasts with uncertainty ranges, orchard yield ranges, and a watering schedule. Plans are saved in the browser. |
+| My land (`/my-land`) | Define land by drawing or by coordinates, add existing trees, declare water sources (well hours, network turns, municipal, seasonal, rainwater), pick a land use and priorities, then get a site assessment, ranked species, editable plant numbers with reasons, six explained layouts, a seasonal 3D model (blossom, fruit, autumn colour, bare winter) with a 50-year timeline, min–max harvest ranges, a monthly water balance and an irrigation design. Plans are saved in the browser. |
+| My city (`/my-city`) | Heat, air pollution, tree cover and greening-priority maps for five cities, the top hotspots, suitable street trees, live air quality, and a link to plan planting at any spot. |
 | Contact (`/contact`) | Collaboration message and placeholder contact details. |
 | Sources and methods (`/sources`) | Every reference, formula and limitation. |
 
@@ -17,9 +18,9 @@ Amordad helps citizens, gardeners and planners across **Iran** plant **native, c
 
 1. **Assess.** Climate from Open-Meteo (ERA5), last five full years: monthly temperatures, rainfall, reference evapotranspiration and record extremes; Köppen-Geiger class computed from them. Soil from ISRIC SoilGrids: clay, sand and pH at 5 to 15 cm plus the most likely WRB group. The climate zone is the nearest reference city. If a service is down, long-term zone normals are used and the page says so.
 2. **Recommend.** Each species is checked against hard limits (record cold, heat, salinity, soil depth, pH, water in very arid sites) and scored for the chosen goals. Every reason is shown.
-3. **Lay out.** Trees and shrubs are spread over the site by canopy size, kept clear of existing trees.
-4. **Forecast.** Growth follows a Chapman-Richards curve with slow, likely and fast scenarios. Canopy cover, pollution removal (Nowak et al. 2006) and carbon uptake (Nowak et al. 2013) are given as ranges. Orchard yields only cover pistachio, pomegranate, almond, fig and barberry, scaled from published Iranian averages, and are labelled as estimates, never guarantees.
-5. **Water.** FAO-56: ET0 × plant factor × canopy area minus effective rain, compared with a lawn of the same size.
+3. **Lay out.** Suggested numbers come from space and water, and can be edited. Six layouts are ranked by the chosen priorities and land use; open areas and paths stay clear.
+4. **Forecast.** Growth follows a Chapman-Richards curve with slow, likely and fast scenarios. Canopy cover, pollution removal (Nowak et al. 2006) and carbon uptake (Nowak et al. 2013) are given as ranges. Harvests are min–likely–max ranges per plant or per m², labelled as estimates, never guarantees.
+5. **Water.** FAO-56: ET0 × plant factor × canopy area minus effective rain, balanced month by month against the declared water sources and a rain tank, compared with a lawn of the same size.
 
 ## Running locally
 
@@ -40,7 +41,7 @@ There is no backend. Climate and soil data are fetched from the browser and plan
 | Path | What it holds |
 | --- | --- |
 | `src/app/[lang]/` | Pages, one tree per language (`fa`, `en`) |
-| `src/data/` | Species (86), zones, soils, irrigation methods, crops, sources, Iran outline |
+| `src/data/` | Species (126), cities, zones, soils, irrigation methods, crops, sources, Iran outline |
 | `src/lib/` | Pure TypeScript logic: climate, assessment, recommendations, layout, forecasts, saved plans |
 | `src/i18n/` | All Persian and English text |
 | `src/components/` | Site chrome, plant and soil explorers, and the My Land map, 3D scene and results |

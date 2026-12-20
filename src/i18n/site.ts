@@ -2,7 +2,7 @@ import type { Lang } from "./locales";
 
 const en = {
   name: "Amordad",
-  nav: { home: "Home", plants: "Native plants", soils: "Soils", myLand: "My land", contact: "Contact" },
+  nav: { home: "Home", plants: "Native plants", soils: "Soils", myLand: "My land", myCity: "My city", contact: "Contact" },
   footer: {
     tagline: "Native heritage and open data for climate-resilient green spaces.",
     sources: "Data sources and methods",
@@ -140,7 +140,7 @@ const en = {
 
 const fa: typeof en = {
   name: "امرداد",
-  nav: { home: "خانه", plants: "گیاهان بومی", soils: "خاک‌ها", myLand: "زمین من", contact: "ارتباط با ما" },
+  nav: { home: "خانه", plants: "گیاهان بومی", soils: "خاک‌ها", myLand: "زمین من", myCity: "شهر من", contact: "ارتباط با ما" },
   footer: {
     tagline: "میراث بومی و دادهٔ باز برای فضاهای سبز تاب‌آور در برابر اقلیم.",
     sources: "منابع داده و روش‌ها",
