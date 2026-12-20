@@ -5,6 +5,9 @@ export interface SavedResult {
   site: SiteAssessment;
   paletteIds: string[];
   blueprint: Blueprint;
+  /** Chosen plants and counts (null = suggested); missing in plans saved before v3. */
+  items?: { speciesId: string; count: number | null }[];
+  layout?: string;
 }
 
 export interface SavedPlan {

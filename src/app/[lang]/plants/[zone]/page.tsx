@@ -75,7 +75,7 @@ export default async function ZonePage({ params }: PageProps<"/[lang]/plants/[zo
         </div>
       </section>
       <section className="mx-auto max-w-6xl px-5 py-12">
-        <SpeciesExplorer species={list} lang={lang} accent={z.color} />
+        <SpeciesExplorer species={list} lang={lang} accent={z.color} zone={z.id} />
       </section>
     </main>
   );

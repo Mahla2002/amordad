@@ -190,3 +190,26 @@ export function buildPlan(
   const blueprint = buildBlueprint(site, chosen, { layout, obstacles, counts: requested });
   return { blueprint, suggestion, requested };
 }
+
+/**
+ * Share of a plan's water need that the person's sources can meet in the tightest month (1 when water is unknown or
+ * sufficient), with that month and the shortfall in m³.
+ */
+export function waterShareFor(site: SiteAssessment, species: Species[], counts: Record<string, number>) {
+  if (!waterKnown(site)) return { share: 1, month: null as number | null, shortM3: 0 };
+  const demand = monthlyDemand(site, species, counts);
+  const bal = waterBalance(demand, site.answers.water!.sources, site.climate);
+  let share = 1;
+  let month: number | null = null;
+  let shortM3 = 0;
+  for (const b of bal) {
+    if (b.demandM3 <= 0) continue;
+    const r = Math.min(1, (b.supplyM3 + b.fromTankM3) / b.demandM3);
+    if (r < share) {
+      share = r;
+      month = b.month;
+      shortM3 = b.deficitM3;
+    }
+  }
+  return { share, month, shortM3 };
+}

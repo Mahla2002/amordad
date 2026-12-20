@@ -69,6 +69,12 @@ const en = {
     soils: "Common soils",
     caution: "Caution",
     phyto: "Phytogeographic region",
+    search: "Search by name",
+    origins: { all: "All", native: "Native", cultivated: "Fruit trees and crops", harvest: "With a harvest" },
+    allTitle: "All plants, fruit trees and crops",
+    allIntro:
+      "Every plant in Amordad: native trees, shrubs and groundcovers, plus fruit trees, grafted varieties, citrus, vegetables and field crops. Open any plant for its planting calendar by zone, harvest range and varieties.",
+    allCard: "Browse all plants, fruit trees, vegetables and field crops, with planting calendars and harvest ranges.",
   },
   species: {
     distribution: "Where it grows",
@@ -191,6 +197,12 @@ const fa: typeof en = {
     soils: "خاک‌های رایج",
     caution: "هشدار",
     phyto: "ناحیهٔ رویشی",
+    search: "جستجو با نام",
+    origins: { all: "همه", native: "بومی", cultivated: "درختان میوه و محصولات", harvest: "دارای محصول" },
+    allTitle: "همهٔ گیاهان، درختان میوه و محصولات",
+    allIntro:
+      "همهٔ گیاهان امرداد: درختان، درختچه‌ها و پوشش‌های زمینی بومی، به همراه درختان میوه، رقم‌های پیوندی، مرکبات، سبزی‌ها و محصولات زراعی. هر گیاه را باز کنید تا تقویم کاشت به تفکیک پهنه، بازهٔ برداشت و رقم‌ها را ببینید.",
+    allCard: "همهٔ گیاهان، درختان میوه، سبزی‌ها و محصولات زراعی را با تقویم کاشت و بازهٔ برداشت ببینید.",
   },
   species: {
     distribution: "پراکنش",

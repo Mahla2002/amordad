@@ -245,8 +245,10 @@ function placeLayer(
 }
 
 /**
- * Orchard rows: the site is split into east-west bands, one per species, ordered by water need so that each band can
- * be one irrigation zone. Plants sit on a square or triangular (offset) grid at the species' planting distance.
+ * Orchard rows: rows run east–west from the south edge northwards. Each row holds one species at its own planting
+ * distance, and species take whole rows in turn (the one furthest behind its share goes next), ordered by water need,
+ * so neighbouring rows of one species can share an irrigation line. Triangular layouts shift every other row by half
+ * a space and bring rows closer (√3/2 of the spacing).
  */
 function placeRows(
   ring: XY[],
@@ -262,31 +264,44 @@ function placeRows(
   const rowK = triangular ? Math.sqrt(3) / 2 : 1;
   const waterRank = { very_low: 0, low: 1, medium: 2, high: 3 } as const;
   const sorted = [...species].sort((a, b) => waterRank[a.waterNeed] - waterRank[b.waterNeed]);
-  const weight = (s: Species) => (counts ? (counts[s.id] ?? 0) : 1) * s.spacingM ** 2 * rowK;
-  const total = sorted.reduce((t, s) => t + weight(s), 0) || 1;
-  let y0 = minY;
-  for (const sp of sorted) {
-    const share = weight(sp) / total;
-    // Bands are sized by area need; the last band runs to the northern edge.
-    const y1 = sp === sorted[sorted.length - 1] ? maxY : y0 + (maxY - minY) * share;
+  const left: Record<string, number> = {};
+  const area: Record<string, number> = {};
+  for (const s of sorted) {
+    left[s.id] = counts ? (counts[s.id] ?? 0) : Infinity;
+    area[s.id] = 0;
+  }
+  const rowsOf: Record<string, number> = {};
+  let y = minY;
+  let prevHalf = 0;
+  let guard = 0;
+  while (guard++ < 5000) {
+    const pending = sorted.filter((s) => left[s.id] > 0);
+    if (!pending.length) break;
+    // The species with the least ground so far gets the next row (ties keep water-need order).
+    const sp = pending.reduce((best, s) => (area[s.id] < area[best.id] - 1e-6 ? s : best), pending[0]);
     const s = Math.max(0.3, sp.spacingM);
+    const half = (s * rowK) / 2;
+    const yRow = y + (prevHalf === 0 ? half : prevHalf + half);
+    if (yRow > maxY) break;
     const r = sp.canopyDiameterM / 2;
-    const want = counts ? (counts[sp.id] ?? 0) : Infinity;
+    const offset = triangular && (rowsOf[sp.id] ?? 0) % 2 ? s / 2 : 0;
     let n = 0;
-    let row = 0;
-    for (let y = y0 + (s * rowK) / 2; y < y1 && n < want; y += s * rowK, row++) {
-      const offset = triangular && row % 2 ? s / 2 : 0;
-      for (let x = minX + s / 2 + offset; x < maxX && n < want; x += s) {
-        const xy: XY = [x, y];
-        if (!pointInRing(xy, ring)) continue;
-        if (distToLine(xy, ring) < Math.min(r * 0.5, 1.5)) continue;
-        if (blockedBy(features, xy, r)) continue;
-        if (occupied.some((o) => Math.hypot(o.xy[0] - x, o.xy[1] - y) < (o.r + r) * 0.9)) continue;
-        placed.push({ xy, species: sp });
-        n++;
-      }
+    for (let x = minX + s / 2 + offset; x < maxX && left[sp.id] > 0; x += s) {
+      const xy: XY = [x, yRow];
+      if (!pointInRing(xy, ring)) continue;
+      if (distToLine(xy, ring) < Math.min(r * 0.5, 1.5)) continue;
+      if (blockedBy(features, xy, r)) continue;
+      if (occupied.some((o) => Math.hypot(o.xy[0] - x, o.xy[1] - yRow) < (o.r + r) * 0.9)) continue;
+      if (placed.some((o) => Math.hypot(o.xy[0] - x, o.xy[1] - yRow) < (o.species.spacingM + s) * 0.45 * rowK)) continue;
+      placed.push({ xy, species: sp });
+      left[sp.id]--;
+      n++;
     }
-    y0 = y1;
+    rowsOf[sp.id] = (rowsOf[sp.id] ?? 0) + 1;
+    // Rows that fall on a path or outside the plot do not count against the species' share.
+    area[sp.id] += n * s * s * rowK + (n === 0 ? 1e-3 : 0);
+    y = yRow;
+    prevHalf = half;
   }
   occupied.push(...placed.map((p) => ({ xy: p.xy, r: p.species.canopyDiameterM / 2 })));
   return placed;

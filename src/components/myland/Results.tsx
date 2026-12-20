@@ -8,7 +8,7 @@ import { SpeciesDetail } from "@/components/plants/SpeciesDetail";
 import { getLabels } from "@/i18n/labels";
 import { formatNumber, type Lang } from "@/i18n/locales";
 import { getMyLand } from "@/i18n/myland";
-import { crops, soilById, zoneById } from "@/lib/data";
+import { crops, soilById, speciesById, zoneById } from "@/lib/data";
 import {
   COOLING_COVER_THRESHOLD,
   forecastYear,
@@ -17,9 +17,17 @@ import {
   type PlantInstance,
   type Range,
 } from "@/lib/forecast";
+import type { LayoutId } from "@/lib/blueprint";
+import { plantingMonths } from "@/lib/calendar";
+import { waterShareFor, type PlanItem, type PlanSuggestion } from "@/lib/plan";
 import { savePlan, newPlanId } from "@/lib/plans";
 import { deriveConditions } from "@/lib/recommend";
 import type { Blueprint, ExistingPlant, SiteAnswers, SiteAssessment, Species, SpeciesScore } from "@/lib/types";
+import { getPlan } from "@/i18n/plan";
+import { IrrigationDesign } from "./IrrigationDesign";
+import { LayoutPicker } from "./LayoutPicker";
+import { MonthChips } from "@/components/plants/MonthChips";
+import { PlanEditor } from "./PlanEditor";
 import type { Season } from "./Scene3D";
 
 const Scene3D = dynamic(() => import("./Scene3D"), {
@@ -31,7 +39,13 @@ export interface Result {
   site: SiteAssessment;
   ranked: SpeciesScore[];
   palette: SpeciesScore[];
+}
+
+export interface PlanState {
   blueprint: Blueprint;
+  suggestion: PlanSuggestion;
+  requested: Record<string, number>;
+  species: Species[];
 }
 
 interface PlanProps {
@@ -44,42 +58,62 @@ interface PlanProps {
 }
 
 const SEASONS: Season[] = ["spring", "summer", "autumn", "winter"];
+const SEASON_MONTH: Record<Season, number> = { spring: 4, summer: 7, autumn: 10, winter: 1 };
 
 export function Results({
   lang,
   result,
+  plan: planState,
+  items,
+  setItems,
+  layout,
+  setLayout,
   instances,
   colorFor,
   boundary,
-  plan,
+  saved: plan,
 }: {
   lang: Lang;
   result: Result;
+  plan: PlanState;
+  items: PlanItem[];
+  setItems: (fn: (items: PlanItem[]) => PlanItem[]) => void;
+  layout: LayoutId;
+  setLayout: (l: LayoutId) => void;
   instances: PlantInstance[];
   colorFor: (id: string) => string;
   boundary: Feature<Polygon>;
-  plan: PlanProps;
+  saved: PlanProps;
 }) {
   const t = getMyLand(lang);
+  const tp = getPlan(lang);
   const L = getLabels(lang);
   const n = (x: number, d = 0) => formatNumber(x, lang, d);
   const u = lang === "fa" ? { kg: "کیلوگرم", m: "متر", m2: "متر مربع" } : { kg: "kg", m: "m", m2: "m²" };
-  const { site, ranked, palette, blueprint } = result;
+  const { site, ranked, palette } = result;
+  const { blueprint } = planState;
+  const chosen = planState.species;
   const cond = deriveConditions(site);
   const zone = zoneById.get(site.zone)!;
   const [detail, setDetail] = useState<Species | null>(null);
   const [year, setYear] = useState(10);
-  const [season, setSeason] = useState<Season>("summer");
+  const [month, setMonth] = useState(7);
+  const season: Season = month >= 3 && month <= 5 ? "spring" : month >= 6 && month <= 8 ? "summer" : month >= 9 && month <= 11 ? "autumn" : "winter";
   const [savedFlash, setSavedFlash] = useState(false);
 
   const groundcover = useMemo(
     () =>
-      palette
-        .filter((p) => p.species.form === "groundcover")
-        .map((p) => ({ species: p.species, count: blueprint.counts[p.species.id] ?? 0 })),
-    [palette, blueprint],
+      chosen
+        .filter((s) => s.form === "groundcover" || s.form === "crop")
+        .map((s) => ({ species: s, count: blueprint.counts[s.id] ?? 0 })),
+    [chosen, blueprint],
   );
-  const forecast = useMemo(() => forecastYear(instances, groundcover, site.areaM2, year), [instances, groundcover, site.areaM2, year]);
+  const water = useMemo(() => waterShareFor(site, chosen, blueprint.counts), [site, chosen, blueprint]);
+  const waterShare = water.share;
+  const forecast = useMemo(
+    () => forecastYear(instances, groundcover, site.areaM2, year, waterShare),
+    [instances, groundcover, site.areaM2, year, waterShare],
+  );
   const series = useMemo(
     () => Array.from({ length: 51 }, (_, y) => forecastYear(instances, groundcover, site.areaM2, y).canopyCoverPct),
     [instances, groundcover, site.areaM2],
@@ -87,8 +121,11 @@ export function Results({
   const benefits = useMemo(() => seasonalBenefits(instances, site.climate.map((m) => m.et0Mm)), [instances, site.climate]);
   const soilGroup = site.soil.wrbClass ? soilById.get(site.soil.wrbClass.toLowerCase()) : undefined;
   const reasonText = (r: { key: string; value?: string | number }) =>
-    (t.reasons[r.key] ?? r.key).replace("{value}", r.value != null ? n(Number(r.value), 1) : "");
+    (t.reasons[r.key] ?? tp.reasons[r.key] ?? r.key).replace("{value}", r.value != null ? n(Number(r.value), 1) : "");
   const others = ranked.filter((r) => !palette.includes(r));
+  const inPlan = (id: string) => items.some((i) => i.speciesId === id);
+  const toggleInPlan = (id: string) =>
+    setItems((list) => (list.some((i) => i.speciesId === id) ? list.filter((i) => i.speciesId !== id) : [...list, { speciesId: id, count: null }]));
   const saving = blueprint.lawnAnnualLitres ? Math.round((1 - blueprint.annualLitres / blueprint.lawnAnnualLitres) * 100) : 0;
   const existingCount = instances.filter((i) => i.existing).length;
 
@@ -101,7 +138,7 @@ export function Results({
       boundary,
       answers: plan.answers,
       existing: plan.existing,
-      result: { site, paletteIds: palette.map((p) => p.species.id), blueprint },
+      result: { site, paletteIds: palette.map((p) => p.species.id), blueprint, items, layout },
     });
     plan.onSaved(id, list);
     setSavedFlash(true);
@@ -167,39 +204,55 @@ export function Results({
         <h2 className="font-display text-3xl font-bold text-forest">{t.plantsTitle}</h2>
         <p className="mt-2 text-sm text-ink/65">{t.plantsNote}</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {palette.map((p) => (
-            <button
-              key={p.species.id}
-              onClick={() => setDetail(p.species)}
-              className="flex flex-col gap-2 rounded-2xl bg-paper p-5 text-start shadow-sm ring-1 ring-forest/10 transition hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ backgroundColor: colorFor(p.species.id) }} />
-                  <div>
-                    <div className="font-display font-semibold text-forest">{p.species.names[lang]}</div>
-                    <div className="text-xs italic text-ink/55" dir="ltr">
-                      {p.species.scientificName}
+          {palette.map((p) => {
+            const on = inPlan(p.species.id);
+            return (
+              <div
+                key={p.species.id}
+                className={`flex flex-col gap-2 rounded-2xl bg-paper p-5 text-start shadow-sm ring-1 transition hover:shadow-md ${on ? "ring-forest/25" : "ring-forest/10 opacity-70"}`}
+              >
+                <button onClick={() => setDetail(p.species)} className="flex items-start justify-between gap-3 text-start">
+                  <div className="flex items-center gap-2">
+                    <span className="h-3.5 w-3.5 shrink-0 rounded-full" style={{ backgroundColor: colorFor(p.species.id) }} />
+                    <div>
+                      <div className="font-display font-semibold text-forest">{p.species.names[lang]}</div>
+                      <div className="text-xs italic text-ink/55" dir="ltr">
+                        {p.species.scientificName}
+                      </div>
                     </div>
                   </div>
+                  <div className="text-end">
+                    <div className="font-display text-xl font-bold text-clay">{n(p.score)}</div>
+                    <div className="text-[10px] text-ink/50">{t.fit}</div>
+                  </div>
+                </button>
+                <div className="text-xs text-ink/60">
+                  {L.form[p.species.form]} ·{" "}
+                  {blueprint.bedsM2?.[p.species.id] != null
+                    ? `${n(blueprint.bedsM2[p.species.id])} m²`
+                    : `${n(blueprint.counts[p.species.id] ?? 0)} ${t.plants}`}
                 </div>
-                <div className="text-end">
-                  <div className="font-display text-xl font-bold text-clay">{n(p.score)}</div>
-                  <div className="text-[10px] text-ink/50">{t.fit}</div>
+                <div className="flex items-center gap-2 text-[11px] text-ink/60">
+                  <span>{tp.plantIn}:</span>
+                  <MonthChips months={plantingMonths(p.species, site.climate)} lang={lang} />
                 </div>
+                <ul className="mt-1 flex flex-wrap gap-1.5">
+                  {p.reasons.map((r) => (
+                    <li key={r.key} className="rounded-full bg-sand px-2 py-0.5 text-[11px] text-ink/75">
+                      {reasonText(r)}
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  onClick={() => toggleInPlan(p.species.id)}
+                  aria-pressed={on}
+                  className={`no-print mt-auto self-start rounded-full px-3 py-1 text-xs transition ${on ? "bg-forest text-sand" : "text-forest ring-1 ring-forest/25 hover:bg-forest/5"}`}
+                >
+                  {on ? `✓ ${tp.selected}` : `+ ${tp.addPlant.replace("…", "")}`}
+                </button>
               </div>
-              <div className="text-xs text-ink/60">
-                {L.form[p.species.form]} · {n(blueprint.counts[p.species.id] ?? 0)} {t.plants}
-              </div>
-              <ul className="mt-1 flex flex-wrap gap-1.5">
-                {p.reasons.map((r) => (
-                  <li key={r.key} className="rounded-full bg-sand px-2 py-0.5 text-[11px] text-ink/75">
-                    {reasonText(r)}
-                  </li>
-                ))}
-              </ul>
-            </button>
-          ))}
+            );
+          })}
         </div>
         <details className="no-print mt-6 text-sm">
           <summary className="cursor-pointer text-forest">{t.otherSpecies}</summary>
@@ -209,7 +262,7 @@ export function Results({
                 {o.species.names[lang]} ·{" "}
                 {o.excluded
                   ? `${t.notSuitable}: ${o.reasons
-                      .filter((r) => /fail|depth|\.ph$|tooArid|habitat/.test(r.key))
+                      .filter((r) => /fail|depth|\.ph$|tooArid|habitat|season\.none|rainOnly/.test(r.key))
                       .map(reasonText)
                       .join(lang === "fa" ? "، " : ", ")}`
                   : `${t.fit} ${n(o.score)}`}
@@ -217,6 +270,22 @@ export function Results({
             ))}
           </ul>
         </details>
+      </section>
+
+      {/* Plan and layout */}
+      <section className="mx-auto w-full max-w-6xl px-5 pb-12">
+        <PlanEditor
+          lang={lang}
+          site={site}
+          ranked={ranked}
+          items={items}
+          setItems={setItems}
+          plan={planState}
+          colorFor={colorFor}
+          water={water}
+          onDetail={setDetail}
+        />
+        <LayoutPicker lang={lang} site={site} layout={layout} setLayout={setLayout} />
       </section>
 
       {/* 3D and forecast */}
@@ -233,7 +302,10 @@ export function Results({
                   boundary={boundary.geometry.coordinates[0] as [number, number][]}
                   centroid={site.centroid}
                   year={year}
-                  season={season}
+                  month={month}
+                  climate={site.climate}
+                  features={blueprint.features}
+                  bedsM2={blueprint.bedsM2 ?? {}}
                   lang={lang}
                   labels={{
                     planned: t.planned,
@@ -242,21 +314,41 @@ export function Results({
                     height: t.heightNow,
                     canopy: t.canopyNow,
                     yrs: t.yearsShort,
+                    blossom: tp.legendBlossom,
+                    fruit: tp.legendFruit,
+                    bare: tp.legendBare,
                   }}
                 />
               </div>
-              <div className="no-print flex flex-wrap gap-2">
-                {SEASONS.map((s) => (
-                  <button
-                    key={s}
-                    onClick={() => setSeason(s)}
-                    className={`flex-1 rounded-full px-4 py-2 text-sm transition ${
-                      season === s ? "bg-forest text-sand" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
-                    }`}
-                  >
-                    {t.seasons[s]}
-                  </button>
-                ))}
+              <div className="no-print flex flex-col gap-2">
+                <div className="flex flex-wrap gap-2">
+                  {SEASONS.map((s) => (
+                    <button
+                      key={s}
+                      onClick={() => setMonth(SEASON_MONTH[s])}
+                      className={`flex-1 rounded-full px-4 py-2 text-sm transition ${
+                        season === s ? "bg-forest text-sand" : "bg-paper text-forest ring-1 ring-forest/15 hover:bg-forest/5"
+                      }`}
+                    >
+                      {t.seasons[s]}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-12 gap-1" dir="ltr" role="group" aria-label={tp.month}>
+                  {L.months.map((m, i) => (
+                    <button
+                      key={m}
+                      onClick={() => setMonth(i + 1)}
+                      title={L.monthsAlt[i] || L.monthsLong[i]}
+                      aria-pressed={month === i + 1}
+                      className={`rounded-md py-1 text-[11px] transition ${
+                        month === i + 1 ? "bg-sage text-paper" : "bg-paper text-ink/60 ring-1 ring-forest/10 hover:text-forest"
+                      }`}
+                    >
+                      {m}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="no-print rounded-2xl bg-paper p-5 ring-1 ring-forest/10">
                 <div className="flex items-baseline justify-between">
@@ -316,21 +408,60 @@ export function Results({
               {forecast.yields.length > 0 && (
                 <div className="rounded-2xl bg-paper p-5 ring-1 ring-forest/10">
                   <h3 className="font-display text-lg font-semibold text-forest">
-                    {t.yields} · {t.forecastAt} {n(year)}
+                    {tp.yieldTitle} · {t.forecastAt} {n(year)}
                   </h3>
-                  <div className="mt-3 flex flex-col gap-3">
-                    {forecast.yields.map((y) => (
-                      <div key={y.crop}>
-                        <RangeRow
-                          label={`${crops[y.crop].product[lang]} (${n(y.plants)} ${t.plants})`}
-                          r={{ low: y.tonnes.low * 1000, likely: y.tonnes.likely * 1000, high: y.tonnes.high * 1000 }}
-                          unit={u.kg}
-                          n={n}
-                        />
-                        <p className="mt-1 text-[11px] leading-snug text-ink/55">{crops[y.crop].note[lang]}</p>
-                      </div>
-                    ))}
+                  <div className="mt-3 flex flex-col gap-4">
+                    {forecast.yields.map((y) => {
+                      const c = crops[y.crop];
+                      const fmt = (v: number) => (v >= 10 ? n(v) : v >= 0.1 ? n(v, 1) : n(v * 1000, 1));
+                      const unit = y.kg.high > 0 && y.kg.high < 0.1 ? (lang === "fa" ? "گرم" : "g") : u.kg;
+                      return (
+                        <div key={y.crop}>
+                          <div className="text-xs text-ink/60">
+                            {c.product[lang]} (
+                            {c.unit === "m2"
+                              ? `${n(Math.round(y.plants * (speciesById.get(c.species)?.spacingM ?? 1) ** 2))} m²`
+                              : `${n(y.plants)} ${t.plants}`}
+                            )
+                          </div>
+                          <div className="mt-1 grid grid-cols-3 gap-1.5 text-center">
+                            {(
+                              [
+                                [tp.yieldMin, y.kg.low],
+                                [tp.yieldLikely, y.kg.likely],
+                                [tp.yieldMax, y.kg.high],
+                              ] as const
+                            ).map(([label, v], i) => (
+                              <div key={label} className={`rounded-lg px-1 py-1.5 ${i === 1 ? "bg-forest text-sand" : "bg-sand/70"}`}>
+                                <div className={`text-[10px] ${i === 1 ? "text-sand/75" : "text-ink/55"}`}>{label}</div>
+                                <div className="font-display text-sm font-bold">
+                                  {fmt(v)} <span className="text-[10px] font-medium">{unit}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <p className="mt-1.5 text-[11px] leading-snug text-ink/60">
+                            {c.firstBearing > 0 && c.unit === "plant"
+                              ? tp.firstHarvest.replace("{n}", n(c.firstBearing)).replace("{m}", n(c.fullBearing))
+                              : tp.seasonHarvest}{" "}
+                            {c.note[lang]}
+                          </p>
+                          <div className="mt-1.5 flex flex-wrap gap-1">
+                            {c.factors.map((f) => (
+                              <span key={f} className="rounded-full bg-sage/10 px-2 py-0.5 text-[10px] text-forest">
+                                {tp.factors[f]}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
+                  {waterShare < 1 && (
+                    <p className="mt-3 rounded-lg bg-ochre/15 p-2 text-[11px] leading-snug text-ink/75">
+                      {tp.yieldWaterCut.replace("{pct}", n(Math.round(waterShare * 100)))}
+                    </p>
+                  )}
                   <p className="mt-3 text-[11px] leading-snug text-clay">{t.yieldNote}</p>
                 </div>
               )}
@@ -380,10 +511,10 @@ export function Results({
             <thead>
               <tr className="border-b border-forest/10 bg-sand/60">
                 <th className="p-2 text-start font-medium">{t.month}</th>
-                {palette.map((p) => (
-                  <th key={p.species.id} className="p-2 text-start font-normal">
-                    <span className="me-1 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: colorFor(p.species.id) }} />
-                    {p.species.names[lang]}
+                {chosen.map((sp) => (
+                  <th key={sp.id} className="p-2 text-start font-normal">
+                    <span className="me-1 inline-block h-2 w-2 rounded-full" style={{ backgroundColor: colorFor(sp.id) }} />
+                    {sp.names[lang]}
                   </th>
                 ))}
                 <th className="p-2 text-start font-medium">{t.every}</th>
@@ -393,9 +524,9 @@ export function Results({
               {blueprint.watering.map((m) => (
                 <tr key={m.month} className="border-b border-forest/5">
                   <td className="p-2 font-medium">{t.months[m.month - 1]}</td>
-                  {palette.map((p) => (
-                    <td key={p.species.id} className="p-2 tabular-nums">
-                      {n(m.litresPerPlant[p.species.id] ?? 0)}
+                  {chosen.map((sp) => (
+                    <td key={sp.id} className="p-2 tabular-nums">
+                      {n(m.litresPerPlant[sp.id] ?? 0)}
                     </td>
                   ))}
                   <td className="whitespace-nowrap p-2">{m.intervalDays ? `${n(m.intervalDays)} ${t.days}` : t.none}</td>
@@ -405,6 +536,8 @@ export function Results({
           </table>
         </div>
         <p className="mt-3 text-sm text-ink/65">{t.firstYear}</p>
+
+        <IrrigationDesign lang={lang} site={site} species={chosen} blueprint={blueprint} colorFor={colorFor} />
 
         <div className="no-print mt-10 flex flex-wrap items-end gap-3 rounded-2xl bg-sand/60 p-5">
           <label className="flex flex-col gap-1 text-sm">

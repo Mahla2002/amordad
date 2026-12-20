@@ -1,27 +1,84 @@
 "use client";
 
 import { useState } from "react";
+import { MonthChips } from "./MonthChips";
 import { getLabels } from "@/i18n/labels";
 import { formatNumber, type Lang } from "@/i18n/locales";
+import { getPlan } from "@/i18n/plan";
 import { getSite } from "@/i18n/site";
-import type { PlantForm, Species } from "@/lib/types";
+import { FALLBACK_CLIMATE } from "@/lib/assessment";
+import { plantingMonths } from "@/lib/calendar";
+import { crops } from "@/lib/data";
+import type { PlantForm, Species, ZoneId } from "@/lib/types";
 import { SpeciesDetail } from "./SpeciesDetail";
 
-const FORMS: PlantForm[] = ["tree", "shrub", "groundcover"];
+const FORMS: PlantForm[] = ["tree", "shrub", "groundcover", "crop"];
+type Origin = "all" | "native" | "cultivated" | "harvest";
 const WATER_DROPS = { very_low: 1, low: 2, medium: 3, high: 4 } as const;
 
-export function SpeciesExplorer({ species, lang, accent }: { species: Species[]; lang: Lang; accent: string }) {
+export function SpeciesExplorer({
+  species,
+  lang,
+  accent,
+  zone,
+  filters = false,
+}: {
+  species: Species[];
+  lang: Lang;
+  accent: string;
+  /** Show planting months for this zone on each card. */
+  zone?: ZoneId;
+  /** Show search and origin filters (used on the all-plants page). */
+  filters?: boolean;
+}) {
   const t = getSite(lang).plants;
   const L = getLabels(lang);
+  const tp = getPlan(lang);
   const [form, setForm] = useState<PlantForm | "all">("all");
+  const [origin, setOrigin] = useState<Origin>("all");
+  const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Species | null>(null);
-  const shown = species.filter((s) => form === "all" || s.form === form);
+  const q = query.trim().toLowerCase();
+  const byOrigin = species.filter((s) =>
+    origin === "all"
+      ? true
+      : origin === "harvest"
+        ? Boolean(s.crop)
+        : origin === "cultivated"
+          ? s.status === "cultivated" || s.form === "crop"
+          : s.status !== "cultivated" && s.form !== "crop",
+  );
+  const matching = byOrigin.filter(
+    (s) => !q || s.names.fa.includes(query.trim()) || s.names.en.toLowerCase().includes(q) || s.scientificName.toLowerCase().includes(q),
+  );
+  const shown = matching.filter((s) => form === "all" || s.form === form);
 
   return (
     <div>
+      {filters && (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.search}
+            className="w-64 rounded-full border border-forest/20 bg-paper px-4 py-1.5 text-sm"
+          />
+          {(["all", "native", "cultivated", "harvest"] as const).map((o) => (
+            <button
+              key={o}
+              onClick={() => setOrigin(o)}
+              className={`rounded-full px-3 py-1.5 text-sm transition ${origin === o ? "bg-sage text-paper" : "bg-paper text-forest ring-1 ring-forest/15"}`}
+            >
+              {t.origins[o]}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="flex flex-wrap gap-2">
         {(["all", ...FORMS] as const).map((f) => {
-          const count = f === "all" ? species.length : species.filter((s) => s.form === f).length;
+          const count = f === "all" ? matching.length : matching.filter((s) => s.form === f).length;
+          if (f !== "all" && !count) return null;
           return (
             <button
               key={f}
@@ -53,6 +110,22 @@ export function SpeciesExplorer({ species, lang, accent }: { species: Species[];
               <span className="mt-1 h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: accent }} />
             </div>
             <p className="line-clamp-2 text-sm leading-relaxed text-ink/75">{s.notes[lang]}</p>
+            {zone && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink/60">
+                <span>{tp.plantIn}:</span>
+                <MonthChips months={plantingMonths(s, FALLBACK_CLIMATE[zone])} lang={lang} />
+              </div>
+            )}
+            {s.crop && crops[s.crop] && (
+              <div className="text-[11px] text-ink/60">
+                {tp.yieldTitle}:{" "}
+                <strong className="text-forest">
+                  {crops[s.crop].unit === "m2" && crops[s.crop].max < 0.01
+                    ? `${formatNumber(crops[s.crop].min * 1000, lang, 1)}–${formatNumber(crops[s.crop].max * 1000, lang, 1)} g/m²`
+                    : `${formatNumber(crops[s.crop].min, lang, 1)}–${formatNumber(crops[s.crop].max, lang, 1)} kg${crops[s.crop].unit === "m2" ? "/m²" : ""}`}
+                </strong>
+              </div>
+            )}
             <div className="mt-auto flex items-center justify-between text-xs text-ink/60">
               <span>
                 {L.form[s.form]} · {L.leafHabit[s.leafHabit]}

@@ -44,6 +44,15 @@ describe("layouts", () => {
     expect(ys.size).toBeLessThan(bp.placements.length / 2);
   });
 
+  it("gives every species its rows in an orchard", () => {
+    const s = site({ goals: ["agriculture"], landUse: "agricultural" });
+    const list = ["pistacia-vera", "ficus-carica", "ziziphus-jujuba", "punica-granatum"].map((id) => speciesById.get(id)!);
+    const bp = buildBlueprint(s, list, { layout: "triangular", counts: Object.fromEntries(list.map((x) => [x.id, 5])) });
+    for (const x of list) expect(bp.counts[x.id], x.id).toBe(5);
+    const auto = buildBlueprint(s, list, { layout: "grid" });
+    for (const x of list) expect(auto.counts[x.id] ?? 0, x.id).toBeGreaterThan(2);
+  });
+
   it("honours requested counts", () => {
     const { s, list } = palette({});
     const trees = list.filter((x) => x.form === "tree");
